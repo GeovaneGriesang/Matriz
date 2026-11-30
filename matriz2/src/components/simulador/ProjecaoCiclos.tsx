@@ -26,6 +26,7 @@ import { SinalMaisMenos } from "@/components/SinalMaisMenos";
 import { ajusteParaManterMooc, repartirMooc, type MoocDoAno } from "@/lib/mdo/manterMooc";
 import { decomporVariacoes, type TurmaNoTempo } from "@/lib/mdo/porQueMuda";
 import { PorQueMuda } from "@/components/simulador/PorQueMuda";
+import { buscarCursos } from "@/lib/buscaDeCurso";
 import { CONFIG_DISTRIBUICAO_PADRAO, DistribuicaoProjetada, normalizarConfigDaDistribuicao, type ConfigDaDistribuicao } from "@/components/simulador/DistribuicaoProjetada";
 
 /** Um ciclo como vem do servidor: datas em texto, porque Date não atravessa para o componente de cliente. */
@@ -1399,6 +1400,11 @@ export function ProjecaoCiclos({
 const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
 /** O formulário de um curso novo ou reformulado, aberto logo abaixo da linha (ou no fim da tabela, para um curso que ainda não está nela). Só vale ao salvar. */
+/** O nome do curso como aparece na lista: o item genérico "*" ganha um nome que se entende. */
+function nomeNoCatalogo(it: ItemCatalogo): string {
+  return it.curso === "*" ? "Qualquer FIC fora do catálogo" : it.curso;
+}
+
 function FormularioCursoNovo({
   dados,
   novo,
@@ -1423,13 +1429,18 @@ function FormularioCursoNovo({
   onCancelar: () => void;
 }) {
   const item = dados.catalogoIdx >= 0 ? catalogo[dados.catalogoIdx] : undefined;
-  const busca = dados.busca.trim().toLowerCase();
-  const resultados = busca
-    ? catalogo
-        .map((it, idx) => ({ it, idx }))
-        .filter(({ it }) => it.curso.toLowerCase().includes(busca))
-        .slice(0, 40)
-    : [];
+  const [listaAberta, setListaAberta] = useState(false);
+  const [ativo, setAtivo] = useState(0);
+  const todosAchados = useMemo(
+    () => buscarCursos(catalogo.map((it, idx) => ({ it, idx })), dados.busca, ({ it }) => nomeNoCatalogo(it)),
+    [catalogo, dados.busca],
+  );
+  const resultados = todosAchados.slice(0, 60);
+  function escolherDaLista(idx: number) {
+    escolher(idx);
+    setListaAberta(false);
+    setAtivo(0);
+  }
   const rotulo = "flex flex-col gap-1 text-xs font-medium text-neutral-600 dark:text-neutral-400";
   return (
     <form
@@ -1465,25 +1476,63 @@ function FormularioCursoNovo({
           <input
             id={`busca-${dados.id}`}
             autoFocus
+            role="combobox"
+            aria-expanded={listaAberta}
+            aria-autocomplete="list"
+            autoComplete="off"
             value={dados.busca}
-            onChange={(e) => mudar({ busca: e.target.value })}
-            placeholder={item ? "para trocar, digite parte de outro nome" : "digite parte do nome"}
+            onFocus={() => setListaAberta(true)}
+            onBlur={() => setListaAberta(false)}
+            onChange={(e) => {
+              mudar({ busca: e.target.value });
+              setListaAberta(true);
+              setAtivo(0);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                e.preventDefault();
+                setListaAberta(true);
+                setAtivo((a) => Math.max(0, Math.min(resultados.length - 1, a + (e.key === "ArrowDown" ? 1 : -1))));
+              } else if (e.key === "Enter" && listaAberta && resultados[ativo]) {
+                e.preventDefault();
+                escolherDaLista(resultados[ativo]!.idx);
+              } else if (e.key === "Escape") setListaAberta(false);
+            }}
+            placeholder={item ? "para trocar, clique e digite parte de outro nome" : "clique para ver a lista ou digite parte do nome, ex.: mecânica"}
             className={campo}
           />
-          {resultados.length > 0 && (
-            <ul className="absolute left-0 right-0 top-full z-20 mt-1 max-h-64 overflow-auto rounded border border-neutral-300 bg-white text-xs font-normal shadow-lg dark:border-neutral-700 dark:bg-neutral-900">
-              {resultados.map(({ it, idx }) => (
-                <li key={idx}>
-                  <button type="button" className="w-full px-2 py-1.5 text-left hover:bg-if-green/10" onClick={() => escolher(idx)}>
-                    <span className="font-medium text-neutral-900 dark:text-neutral-100">{it.curso === "*" ? "Qualquer FIC fora do catálogo" : it.curso}</span>
-                    <span className="block text-neutral-500">
-                      {it.tipoCurso.toLowerCase()}
-                      {it.tipoOferta !== "*" && it.tipoOferta !== "NÃO SE APLICA" ? `, ${it.tipoOferta.toLowerCase()}` : ""}, mínima {inteiro.format(it.chMinimaMec)} h, peso {decimal.format(it.pesoEfetivo)}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+          {listaAberta && (
+            <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded border border-neutral-300 bg-white text-xs font-normal shadow-lg dark:border-neutral-700 dark:bg-neutral-900">
+              <p className="border-b border-neutral-200 px-2 py-1 text-neutral-500 dark:border-neutral-800">
+                {todosAchados.length === 0
+                  ? "Nenhum curso parecido. Tente uma palavra só, como \"mecânica\" ou \"informática\"."
+                  : dados.busca.trim()
+                    ? `${todosAchados.length} curso(s) parecido(s)${todosAchados.length > resultados.length ? `, mostrando os ${resultados.length} mais próximos` : ""}. Use as setas e Enter, ou clique.`
+                    : `${todosAchados.length} cursos na tabela de pesos. Digite parte do nome para filtrar.`}
+              </p>
+              <ul className="max-h-72 overflow-auto">
+                {resultados.map(({ it, idx }, pos) => (
+                  <li key={idx}>
+                    <button
+                      type="button"
+                      // mousedown, e não click: o click viria depois de o campo perder o foco e a lista fechar.
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        escolherDaLista(idx);
+                      }}
+                      onMouseEnter={() => setAtivo(pos)}
+                      className={`w-full px-2 py-1.5 text-left ${pos === ativo ? "bg-if-green/15" : ""}`}
+                    >
+                      <span className="font-medium text-neutral-900 dark:text-neutral-100">{nomeNoCatalogo(it)}</span>
+                      <span className="block text-neutral-500">
+                        {it.tipoCurso.toLowerCase()}
+                        {it.tipoOferta !== "*" && it.tipoOferta !== "NÃO SE APLICA" ? `, ${it.tipoOferta.toLowerCase()}` : ""}, mínima {inteiro.format(it.chMinimaMec)} h, peso {decimal.format(it.pesoEfetivo)}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </div>
         <label className={rotulo}>
@@ -1591,7 +1640,7 @@ function FormularioCursoNovo({
           )}
         </div>
       </div>
-      {!item && <p className="text-xs text-if-red">Escolha o curso na lista: sem ele, o curso não entra na conta e não pode ser salvo.</p>}
+      {!item && <p className="text-xs text-if-red">Escolha o curso na lista que abre ao clicar no campo Curso (digitar só o nome não basta): sem ele, o curso não entra na conta e não pode ser salvo.</p>}
       <div className="flex flex-wrap gap-2">
         <button type="submit" disabled={!item} className="rounded bg-if-green px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50">
           {novo ? "Incluir no cenário" : "Salvar alteração"}
