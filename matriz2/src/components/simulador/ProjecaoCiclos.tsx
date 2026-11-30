@@ -1593,7 +1593,7 @@ function FormularioCursoNovo({
             type="number"
             min={0.1}
             max={10}
-            step={0.5}
+            step="any"
             value={dados.duracao}
             onChange={(e) => {
               const v = Number(e.target.value);
