@@ -11,6 +11,7 @@ import {
   getAdminSession,
 } from "@/server/auth/session";
 import { registrarAuditoria } from "@/server/auth/auditoria";
+import { VER_COMO_COOKIE_NAME } from "@/lib/verComo";
 
 export interface LoginActionResult {
   ok: boolean;
@@ -69,6 +70,7 @@ export async function logoutAction(): Promise<void> {
   await apagarSessaoAtual();
   const cookieStore = await cookies();
   cookieStore.delete(ADMIN_SESSION_COOKIE_NAME);
+  cookieStore.delete(VER_COMO_COOKIE_NAME);
   if (usuario) await registrarAuditoria(usuario.id, "logout");
   redirect("/admin/login");
 }

@@ -1,4 +1,5 @@
 import { podeVerTelaDoCampus } from "@/lib/campusDoUsuario";
+import { lerVerComo, VER_COMO_COOKIE_NAME, type VerComo } from "@/lib/verComo";
 import { podeGerirUsuarios, podeVerValores, temAcessoPleno } from "@/lib/permissoes";
 import { randomBytes, createHash } from "node:crypto";
 import { cookies, headers } from "next/headers";
@@ -73,6 +74,11 @@ export interface UsuarioLogado {
   precisaTrocarSenha: boolean;
   /** O nome do câmpus a que a pessoa pertence (ex.: "CAMPUS VENÂNCIO AIRES"), ou null. Abre as telas próprias do câmpus. */
   campus: string | null;
+  /**
+   * Presente quando um super-admin está usando "Ver como": `papel` e `campus` acima já são os da simulação (o que o resto do sistema
+   * usa para menu, telas e bloqueios) e aqui ficam os verdadeiros, para a faixa do topo e para voltar.
+   */
+  vendoComo?: { simulado: VerComo; papelReal: Papel; campusReal: string | null };
 }
 
 /**
@@ -81,6 +87,21 @@ export interface UsuarioLogado {
  * que remove as expiradas do mesmo usuário antes de criar uma nova.
  */
 export async function getAdminSession(): Promise<UsuarioLogado | null> {
+  const real = await getSessaoReal();
+  if (!real || real.papel !== "SUPER_ADMIN") return real;
+  // "Ver como": só o super-admin de verdade usa, e o cookie só muda o que ele vê, nunca dá mais acesso do que ele já tem.
+  const simulado = lerVerComo((await cookies()).get(VER_COMO_COOKIE_NAME)?.value);
+  if (!simulado) return real;
+  return {
+    ...real,
+    papel: simulado.papel,
+    campus: simulado.campus === "proprio" ? real.campus : simulado.campus,
+    vendoComo: { simulado, papelReal: real.papel, campusReal: real.campus },
+  };
+}
+
+/** A sessão como ela é, sem o "Ver como": para as ações que ligam e desligam a simulação. */
+export async function getSessaoReal(): Promise<UsuarioLogado | null> {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   if (!token) return null;

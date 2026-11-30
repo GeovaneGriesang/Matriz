@@ -9,6 +9,8 @@ import { logoutAction } from "@/server/actions/adminAuth";
 import { carregarAjustesDeTelas } from "@/server/queries/ajustesDeTelas";
 import { quantosAvisosNovos } from "@/server/avisos/avisos";
 import { RoboAzul } from "@/components/icons/RoboAzul";
+import { SeletorVerComo, VoltarDoVerComo } from "./VerComo";
+import { descreverVerComo, gravarVerComo } from "@/lib/verComo";
 
 const LINK_CLASS = "text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100";
 
@@ -56,6 +58,9 @@ export async function SiteHeader() {
         )}
         {usuario && (
           <div className="ml-auto flex items-center gap-3 text-sm print:hidden">
+            {(usuario.papel === "SUPER_ADMIN" || usuario.vendoComo) && (
+              <SeletorVerComo atual={usuario.vendoComo ? gravarVerComo(usuario.vendoComo.simulado) : ""} />
+            )}
             {acessoPleno && (
               <Link
                 href="/avisos"
@@ -89,6 +94,15 @@ export async function SiteHeader() {
           <ThemeToggle />
         </div>
       </div>
+      {usuario?.vendoComo && (
+        <div className={`mx-auto mt-3 flex ${TABLE_MAX_WIDTH} flex-wrap items-center gap-2 rounded-md bg-orange-100 px-3 py-1.5 text-sm text-orange-950 ring-1 ring-inset ring-orange-300 print:hidden dark:bg-orange-950/60 dark:text-orange-100 dark:ring-orange-800`}>
+          <span>
+            <strong>Ver como:</strong> você está vendo o sistema como <strong>{descreverVerComo(usuario.vendoComo.simulado, usuario.vendoComo.campusReal)}</strong>.
+            Menu, telas e bloqueios são os desse perfil; nenhuma conta foi alterada, e o que você gravar agora vale com as permissões desse perfil.
+          </span>
+          <VoltarDoVerComo />
+        </div>
+      )}
     </header>
   );
 }

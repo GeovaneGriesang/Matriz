@@ -28,6 +28,11 @@ export default async function TelasPorPerfilPage() {
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Telas por perfil</h1>
         <p className="text-neutral-600 dark:text-neutral-400">Marque as telas que cada perfil vê no menu e clique em Salvar. A pré-configuração é a que o sistema já usava.</p>
+        <p className="text-neutral-600 dark:text-neutral-400">
+          Para conferir o resultado, use <strong>Ver como</strong>, no canto direito do topo: escolha Administrador ou Padrão, de Venâncio Aires ou de outro
+          câmpus, e o sistema passa a aparecer para você como para essa pessoa (menu, telas abertas e bloqueadas), até você voltar a super-admin pela faixa
+          laranja. Nenhuma conta é alterada.
+        </p>
       </div>
 
       <ComoLerEstaTela>
