@@ -3,9 +3,10 @@
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { ContextoDaTela } from "@/components/chat/ChatDaTela";
 import { useConfiguracaoSalvavel } from "@/components/configuracoes/ConfiguracoesSalvas";
-import { PESO_REPASSE_PADRAO, type Repasse } from "@/lib/mdo/matriculaTotal";
+import { CH_REFERENCIA_ANUAL, PESO_REPASSE_PADRAO, type Repasse } from "@/lib/mdo/matriculaTotal";
 import { VAGAS_POR_ANO_PADRAO } from "@/lib/mdo/padroesCurso";
-import { chDaMatrizDoCurso } from "@/lib/mdo/valorDoCurso";
+import { chDaMatrizDoCurso, usaCargaHorariaDoCurso } from "@/lib/mdo/valorDoCurso";
+import { CH_MINIMA_FIC_SEM_CATALOGO, ehQualificacaoProfissional } from "@/lib/mdo/regrasCiclo";
 import {
   projetarMatriculados,
   situacaoDoCiclo,
@@ -102,6 +103,8 @@ interface NovoCursoUI {
   continua?: boolean;
   ingressantes: number;
   duracao: number;
+  /** Carga horária do curso em horas, para FIC e doutorado, que valem pela carga do próprio curso. Cenários salvos antes de 2026-12-01 não têm o campo: o FIC passa a valer duração x 800 h. */
+  cargaHoraria?: number;
   repasse: Repasse;
   /** Reformulação de um curso que o câmpus já oferta (currículo novo): as turmas contam como continuidade, na Reposição, e não como curso novo. */
   reformulado?: boolean;
@@ -153,6 +156,7 @@ const MAX_ANOS = 20;
 const reais = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const inteiro = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
 const decimal = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const decimal2 = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
 const pct = (x: number) => `${decimal.format(x * 100)}%`;
 const comSinal = (v: number) => (Math.abs(v) < 1 ? reais.format(0) : `${v > 0 ? "+" : "-"}${reais.format(Math.abs(v))}`);
 
@@ -185,6 +189,26 @@ function duracaoPadrao(tipoCurso: string, tipoOferta: string): number {
   if (t.includes("DOUTORADO")) return 4;
   if (t.includes("LICENCIATURA") || t.includes("BACHARELADO")) return 4;
   return 3;
+}
+
+/** A menor duração aceita, em anos (pouco menos de quatro dias): um FIC de 40 h dura 0,05 ano. */
+const DURACAO_MINIMA = 0.01;
+/** Carga horária de partida de um FIC sem carga própria na tabela de pesos. */
+const CH_FIC_PADRAO = 200;
+/** 800 h são um ano de curso: 200 h dão 0,25 ano. */
+const duracaoDasHoras = (h: number) => Math.min(10, Math.max(DURACAO_MINIMA, Math.round((h / CH_REFERENCIA_ANUAL) * 100) / 100));
+
+/** A carga horária própria de um curso novo, quando o tipo de curso vale por ela (FIC e doutorado). FIC salvo sem o campo vale a duração x 800 h. */
+function cargaHorariaDoNovo(n: Pick<NovoCursoUI, "cargaHoraria" | "duracao">, item: Pick<ItemCatalogo, "tipoCurso" | "chMinimaMec">): number | undefined {
+  if (!usaCargaHorariaDoCurso(item.tipoCurso)) return undefined;
+  if (n.cargaHoraria && n.cargaHoraria > 0) return n.cargaHoraria;
+  return ehQualificacaoProfissional(item.tipoCurso) ? Math.round(n.duracao * CH_REFERENCIA_ANUAL) : item.chMinimaMec;
+}
+
+/** O que a lista mostra da carga horária: no FIC vale a do curso, e a mínima de 3.200 h do FIC fora do catálogo engana. */
+function textoDaCarga(it: Pick<ItemCatalogo, "tipoCurso" | "chMinimaMec">): string {
+  if (ehQualificacaoProfissional(it.tipoCurso)) return it.chMinimaMec < CH_MINIMA_FIC_SEM_CATALOGO ? `em geral ${inteiro.format(it.chMinimaMec)} h (vale a do curso)` : "vale a carga horária do curso";
+  return `mínima ${inteiro.format(it.chMinimaMec)} h`;
 }
 
 function mediana(v: number[]): number {
@@ -322,7 +346,7 @@ export function ProjecaoCiclos({
       novos.map((n) => {
         const item = n.catalogoIdx >= 0 ? catalogo[n.catalogoIdx] : undefined;
         if (!item) return { ui: n, item: undefined, spec: undefined, filtravel: undefined, fatorMateq: 0 };
-        const chMatriz = chDaMatrizDoCurso(item.tipoCurso, item.tipoOferta, item.chMinimaMec);
+        const chMatriz = chDaMatrizDoCurso(item.tipoCurso, item.tipoOferta, item.chMinimaMec, cargaHorariaDoNovo(n, item));
         const spec: CursoNovo = {
           tipoCurso: item.tipoCurso,
           repasse: n.repasse,
@@ -334,7 +358,7 @@ export function ProjecaoCiclos({
           mesInicio: n.mes,
           entradasPorAno: n.entradas === 2 ? 2 : 1,
           ingressantes: Math.max(0, n.ingressantes),
-          duracaoAnos: Math.max(0.1, n.duracao),
+          duracaoAnos: Math.max(DURACAO_MINIMA, n.duracao),
         };
         const filtravel: TurmaFiltravel = { repasse: n.repasse, tipoCurso: item.tipoCurso, tipoOferta: item.tipoOferta, fonteFinanciamento: "SEM PROGRAMA ASSOCIADO", retida: false };
         const fatorMateq = fatorMatriculaEquivalente({ tipoCurso: item.tipoCurso, fatorEsforco: item.fatorEsforco, cargaHoraria: chMatriz });
@@ -676,8 +700,14 @@ export function ProjecaoCiclos({
   function escolherDoCatalogo(idx: number) {
     const item = catalogo[idx];
     if (!item) return;
+    if (ehQualificacaoProfissional(item.tipoCurso)) {
+      // FIC: vale a carga horária do curso. A tabela só traz a mínima, e a do FIC fora do catálogo (3.200 h) não serve de ponto de partida.
+      const ch = item.chMinimaMec > 0 && item.chMinimaMec < CH_MINIMA_FIC_SEM_CATALOGO ? item.chMinimaMec : CH_FIC_PADRAO;
+      mudarRascunho({ catalogoIdx: idx, cargaHoraria: ch, duracao: duracaoDasHoras(ch), busca: "" });
+      return;
+    }
     const sugerida = duracaoObservada.get(`${item.curso}|${item.tipoOferta}`) || duracaoPadrao(item.tipoCurso, item.tipoOferta);
-    mudarRascunho({ catalogoIdx: idx, duracao: sugerida, busca: "" });
+    mudarRascunho({ catalogoIdx: idx, duracao: sugerida, cargaHoraria: usaCargaHorariaDoCurso(item.tipoCurso) ? item.chMinimaMec : undefined, busca: "" });
   }
   function salvarFormulario() {
     if (!formulario || formulario.dados.catalogoIdx < 0) return;
@@ -1258,7 +1288,8 @@ export function ProjecaoCiclos({
                       <td className={celula}>{ui.entradas === 2 ? "2 por ano" : "1 por ano"}</td>
                       <td className={`${celula} text-right tabular-nums`}>{inteiro.format(ui.ingressantes)}</td>
                       <td className={`${celula} text-right tabular-nums`}>
-                        {decimal.format(ui.duracao)} {ui.duracao === 1 ? "ano" : "anos"}
+                        {decimal2.format(ui.duracao)} {ui.duracao === 1 ? "ano" : "anos"}
+                        {spec && item && usaCargaHorariaDoCurso(item.tipoCurso) ? <span className="block text-xs text-neutral-500">{inteiro.format(spec.chMatriz)} h</span> : null}
                       </td>
                       <td className={celula}>{ui.continua === true ? "todo ano" : ui.anoFim === ui.anoInicio ? "uma turma só" : `até ${ui.anoFim}`}</td>
                       <td
@@ -1362,6 +1393,15 @@ export function ProjecaoCiclos({
           <p>
             <strong>Os anos.</strong> Os anos que você digita são anos reais (quando a turma entra). A matriz de um ano usa a PNP de dois anos antes, por isso a tabela mostra o ciclo
             orçamentário (o ano real mais dois). Um aluno que termina em 2031 só deixa de pesar na matriz de 2033 em diante.
+          </p>
+          <p>
+            <strong>Carga horária e FIC.</strong> Cada aluno vale o peso do curso vezes a carga horária que conta na matriz dividida por 800 h. Nos cursos regulares essa carga é a
+            mínima do MEC (no integrado, 3.000 a 3.200 h). No FIC e no doutorado é a carga do próprio curso, por isso o formulário pede as horas: um FIC de 200 h vale 0,25 aluno
+            vezes o peso, e a duração é preenchida com as horas convertidas (800 h por ano, 200 h dão 0,25 ano), podendo ser mudada. O FIC fora do catálogo da MDO tem peso 2,5.
+          </p>
+          <p>
+            <strong>Modalidade.</strong> O aluno presencial vale uma matrícula inteira. A distância, com financiamento próprio, vale 80%; com financiamento externo (fomento), 25%; e o
+            MOOC, 8%. Escolha a modalidade no formulário de cada curso novo.
           </p>
           <p>
             <strong>Evasão e retidos.</strong> Até o término, os alunos diminuem pela evasão anual do instituto na modalidade (você pode trocar). Depois do término a maioria se forma e só uma
@@ -1469,7 +1509,7 @@ function FormularioCursoNovo({
               <strong>{item.curso === "*" ? "Qualquer FIC fora do catálogo" : item.curso}</strong>{" "}
               <span className="text-xs text-neutral-500">
                 {item.tipoCurso.toLowerCase()}
-                {item.tipoOferta !== "*" && item.tipoOferta !== "NÃO SE APLICA" ? `, ${item.tipoOferta.toLowerCase()}` : ""}, mínima {inteiro.format(item.chMinimaMec)} h, peso {decimal.format(item.pesoEfetivo)}
+                {item.tipoOferta !== "*" && item.tipoOferta !== "NÃO SE APLICA" ? `, ${item.tipoOferta.toLowerCase()}` : ""}, {textoDaCarga(item)}, peso {decimal.format(item.pesoEfetivo)}
               </span>
             </p>
           )}
@@ -1526,7 +1566,7 @@ function FormularioCursoNovo({
                       <span className="font-medium text-neutral-900 dark:text-neutral-100">{nomeNoCatalogo(it)}</span>
                       <span className="block text-neutral-500">
                         {it.tipoCurso.toLowerCase()}
-                        {it.tipoOferta !== "*" && it.tipoOferta !== "NÃO SE APLICA" ? `, ${it.tipoOferta.toLowerCase()}` : ""}, mínima {inteiro.format(it.chMinimaMec)} h, peso {decimal.format(it.pesoEfetivo)}
+                        {it.tipoOferta !== "*" && it.tipoOferta !== "NÃO SE APLICA" ? `, ${it.tipoOferta.toLowerCase()}` : ""}, {textoDaCarga(it)}, peso {decimal.format(it.pesoEfetivo)}
                       </span>
                     </button>
                   </li>
@@ -1587,17 +1627,42 @@ function FormularioCursoNovo({
             className={`${campo} tabular-nums`}
           />
         </label>
+        {item && usaCargaHorariaDoCurso(item.tipoCurso) && (
+          <label className={rotulo}>
+            Carga horária do curso (horas)
+            <input
+              type="number"
+              min={1}
+              max={10000}
+              step="any"
+              value={dados.cargaHoraria ?? ""}
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                if (!Number.isFinite(v) || v <= 0) return mudar({ cargaHoraria: undefined });
+                const h = Math.min(10000, v);
+                // No FIC a duração acompanha as horas (800 h por ano); continua dando para mudar a duração depois.
+                mudar(ehQualificacaoProfissional(item.tipoCurso) ? { cargaHoraria: h, duracao: duracaoDasHoras(h) } : { cargaHoraria: h });
+              }}
+              className={`${campo} tabular-nums`}
+            />
+            {ehQualificacaoProfissional(item.tipoCurso) && dados.cargaHoraria ? (
+              <span className="text-xs font-normal text-neutral-500">
+                Cada 800 h valem um aluno: {inteiro.format(dados.cargaHoraria)} h = {decimal2.format(dados.cargaHoraria / CH_REFERENCIA_ANUAL)} aluno no curso, vezes o peso {decimal.format(item.pesoEfetivo)}.
+              </span>
+            ) : null}
+          </label>
+        )}
         <label className={rotulo}>
           Duração em anos (0,5 é um semestre)
           <input
             type="number"
-            min={0.1}
+            min={DURACAO_MINIMA}
             max={10}
             step="any"
             value={dados.duracao}
             onChange={(e) => {
               const v = Number(e.target.value);
-              if (Number.isFinite(v)) mudar({ duracao: Math.min(10, Math.max(0.1, v)) });
+              if (Number.isFinite(v)) mudar({ duracao: Math.min(10, Math.max(DURACAO_MINIMA, v)) });
             }}
             className={`${campo} tabular-nums`}
           />

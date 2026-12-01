@@ -1,5 +1,5 @@
 import { CH_REFERENCIA_ANUAL, PESO_REPASSE_PADRAO, type Repasse } from "./matriculaTotal";
-import { chMatrizPorRegra } from "./regrasCiclo";
+import { chMatrizPorRegra, ehQualificacaoProfissional } from "./regrasCiclo";
 
 /**
  * O que a MDO paga por UM aluno de um curso, a partir do peso e da carga horária do curso.
@@ -41,12 +41,19 @@ export interface ValorDoCurso {
   valorPorAlunoPorAno: number | null;
 }
 
+/** Qualificação profissional (FIC) e doutorado valem pela carga horária do próprio curso, e não pela mínima do MEC. */
+export function usaCargaHorariaDoCurso(tipoCurso: string): boolean {
+  const t = tipoCurso.toUpperCase();
+  return ehQualificacaoProfissional(t) || t === "DOUTORADO";
+}
+
 /**
- * A carga horária que vale na matriz. Para qualificação profissional (FIC) e doutorado a regra é a carga horária do próprio ciclo; sem ela,
- * usa-se a mínima do MEC como aproximação.
+ * A carga horária que vale na matriz. Para qualificação profissional (FIC) e doutorado a regra é a carga horária do próprio ciclo
+ * (`chDoCurso`, quando se sabe); sem ela, usa-se a mínima do MEC como aproximação.
  */
-export function chDaMatrizDoCurso(tipoCurso: string, tipoOferta: string, chMinimaMec: number): number {
-  return chMatrizPorRegra(tipoCurso, tipoOferta, chMinimaMec, chMinimaMec);
+export function chDaMatrizDoCurso(tipoCurso: string, tipoOferta: string, chMinimaMec: number, chDoCurso?: number): number {
+  const ch = chDoCurso !== undefined && chDoCurso > 0 && usaCargaHorariaDoCurso(tipoCurso) ? chDoCurso : chMinimaMec;
+  return chMatrizPorRegra(tipoCurso, tipoOferta, ch, chMinimaMec);
 }
 
 export function valorDoCurso(e: EntradaValorDoCurso): ValorDoCurso {

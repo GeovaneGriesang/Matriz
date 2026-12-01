@@ -16,6 +16,11 @@ describe("chDaMatrizDoCurso", () => {
   it("FIC usa a carga horária do ciclo (aqui, a mínima informada)", () => {
     expect(chDaMatrizDoCurso("QUALIFICACAO PROFISSIONAL (FIC)", "NÃO SE APLICA", 160)).toBe(160);
   });
+  it("FIC e doutorado com carga horária informada usam a informada; os demais cursos a ignoram", () => {
+    expect(chDaMatrizDoCurso("QUALIFICACAO PROFISSIONAL (FIC)", "*", 3200, 200)).toBe(200);
+    expect(chDaMatrizDoCurso("DOUTORADO", "NÃO SE APLICA", 2000, 3000)).toBe(3000);
+    expect(chDaMatrizDoCurso("TECNICO", "INTEGRADO", 1200, 200)).toBe(3200);
+  });
 });
 
 describe("valorDoCurso", () => {
