@@ -28,6 +28,7 @@ import { ajusteParaManterMooc, repartirMooc, type MoocDoAno } from "@/lib/mdo/ma
 import { decomporVariacoes, type TurmaNoTempo } from "@/lib/mdo/porQueMuda";
 import { PorQueMuda } from "@/components/simulador/PorQueMuda";
 import { buscarCursos } from "@/lib/buscaDeCurso";
+import { CampoNumero } from "@/components/CampoNumero";
 import { CONFIG_DISTRIBUICAO_PADRAO, DistribuicaoProjetada, normalizarConfigDaDistribuicao, type ConfigDaDistribuicao } from "@/components/simulador/DistribuicaoProjetada";
 
 /** Um ciclo como vem do servidor: datas em texto, porque Date não atravessa para o componente de cliente. */
@@ -295,17 +296,34 @@ export function ProjecaoCiclos({
     setDistribuicao(normalizarConfigDaDistribuicao(c.distribuicao));
   }
 
-  // O cenário fica guardado neste navegador, para a pessoa voltar e continuar de onde parou.
+  // A tela abre sempre vazia; o que se fez da última vez fica guardado neste navegador como rascunho, e só volta se a pessoa pedir.
+  // O rascunho é lido antes de começar a gravar o estado novo, senão a tela vazia apagaria o anterior.
+  const [rascunho, setRascunho] = useState<unknown>(null);
   useEffect(() => {
     try {
       const bruto = window.localStorage.getItem(chaveSalva);
-      if (bruto) aplicarCenario(JSON.parse(bruto));
+      const r = bruto ? (JSON.parse(bruto) as Partial<CenarioSalvo>) : null;
+      setRascunho(r && ((Array.isArray(r.novos) && r.novos.length > 0) || (r.encerramentos && Object.keys(r.encerramentos).length > 0)) ? r : null);
     } catch {
       /* navegador sem armazenamento: o cenário só vale enquanto a página estiver aberta */
     }
+  }, [chaveSalva]);
+  function retomarRascunho() {
+    if (rascunho) aplicarCenario(rascunho);
+    setRascunho(null);
     setRestaurado(true);
+  }
+  function descartarRascunho() {
+    setRascunho(null);
+    setRestaurado(true);
+  }
+  // Grava o rascunho a partir da primeira mudança na tela (ou de retomar/descartar), para não perder o anterior só por abrir a página.
+  const [primeiraMudanca, setPrimeiraMudanca] = useState(true);
+  useEffect(() => {
+    if (primeiraMudanca) return setPrimeiraMudanca(false);
+    if (!restaurado) setRestaurado(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chaveSalva, campi]);
+  }, [anos, evPresencial, evEad, reporExistentes, encerramentos, novos, filtros, medida, mooc, distribuicao]);
 
   useEffect(() => {
     if (!restaurado) return;
@@ -777,6 +795,18 @@ export function ProjecaoCiclos({
     <div className="flex flex-col gap-6">
       <ContextoDaTela texto={textoParaOChat} />
 
+      {rascunho !== null && !restaurado && (
+        <div className="flex flex-wrap items-center gap-2 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-950 ring-1 ring-inset ring-amber-200 print:hidden dark:bg-amber-950/40 dark:text-amber-100 dark:ring-amber-800">
+          <span>A tela abriu vazia. Há um rascunho da última vez neste navegador, com cursos novos ou paradas.</span>
+          <button type="button" onClick={retomarRascunho} className="rounded border border-amber-400 bg-white px-2 py-1 text-xs font-medium hover:bg-amber-100 dark:bg-transparent">
+            Retomar o rascunho
+          </button>
+          <button type="button" onClick={descartarRascunho} className="rounded px-2 py-1 text-xs underline">
+            Começar do zero
+          </button>
+        </div>
+      )}
+
       <section className="flex flex-wrap items-start gap-4 rounded-lg border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-neutral-900">
         <div className="flex min-w-64 flex-1 flex-col gap-1">
           <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Instituição</span>
@@ -1028,15 +1058,7 @@ export function ProjecaoCiclos({
           <label htmlFor="anos" className="font-medium text-neutral-700 dark:text-neutral-300">
             Anos à frente
           </label>
-          <input
-            id="anos"
-            type="number"
-            min={1}
-            max={MAX_ANOS}
-            value={anos}
-            onChange={(e) => setAnos(Math.min(MAX_ANOS, Math.max(1, Math.round(Number(e.target.value) || 1))))}
-            className={campo}
-          />
+          <CampoNumero id="anos" inteiro min={1} max={MAX_ANOS} valor={anos} aoMudar={(v) => v !== undefined && setAnos(v)} className={campo} />
           <span className="text-xs text-neutral-500">
             Matrizes de {anoCiclo} a {anoCiclo + anos - 1}. De 1 a {MAX_ANOS}.{" "}
             <button
@@ -1367,7 +1389,9 @@ export function ProjecaoCiclos({
             Limpar o cenário (cursos novos e paradas)
           </button>
         </div>
-        <p className="text-xs text-neutral-500">O cenário fica guardado neste navegador: ao voltar, você continua de onde parou.</p>
+        <p className="text-xs text-neutral-500">
+          A tela abre vazia. Para voltar a um cenário, carregue uma simulação salva (no alto da página). O que você mexe aqui também fica guardado neste navegador como rascunho, que a tela oferece retomar na próxima vez.
+        </p>
         </div>
       </details>
 
@@ -1587,15 +1611,12 @@ function FormularioCursoNovo({
         </label>
         <label className={rotulo}>
           Ano da 1ª turma
-          <input
-            type="number"
+          <CampoNumero
+            inteiro
             min={anoBase0 + 1}
             max={anoBase0 + MAX_ANOS}
-            value={dados.anoInicio}
-            onChange={(e) => {
-              const v = Math.min(anoBase0 + MAX_ANOS, Math.max(anoBase0 + 1, Math.round(Number(e.target.value) || dados.anoInicio)));
-              mudar({ anoInicio: v, anoFim: Math.max(dados.anoFim, v) });
-            }}
+            valor={dados.anoInicio}
+            aoMudar={(v) => v !== undefined && mudar({ anoInicio: v, anoFim: Math.max(dados.anoFim, v) })}
             className={`${campo} tabular-nums`}
           />
         </label>
@@ -1618,31 +1639,20 @@ function FormularioCursoNovo({
         </label>
         <label className={rotulo}>
           Ingressantes por turma
-          <input
-            type="number"
-            min={1}
-            max={2000}
-            value={dados.ingressantes}
-            onChange={(e) => mudar({ ingressantes: Math.min(2000, Math.max(1, Math.round(Number(e.target.value) || 1))) })}
-            className={`${campo} tabular-nums`}
-          />
+          <CampoNumero inteiro min={1} max={2000} valor={dados.ingressantes} aoMudar={(v) => v !== undefined && mudar({ ingressantes: v })} className={`${campo} tabular-nums`} />
         </label>
         {item && usaCargaHorariaDoCurso(item.tipoCurso) && (
           <label className={rotulo}>
             Carga horária do curso (horas)
-            <input
-              type="number"
+            <CampoNumero
               min={1}
               max={10000}
-              step="any"
-              value={dados.cargaHoraria ?? ""}
-              onChange={(e) => {
-                const v = Number(e.target.value);
-                if (!Number.isFinite(v) || v <= 0) return mudar({ cargaHoraria: undefined });
-                const h = Math.min(10000, v);
+              vazioAceito
+              valor={dados.cargaHoraria}
+              aoMudar={(h) =>
                 // No FIC a duração acompanha as horas (800 h por ano); continua dando para mudar a duração depois.
-                mudar(ehQualificacaoProfissional(item.tipoCurso) ? { cargaHoraria: h, duracao: duracaoDasHoras(h) } : { cargaHoraria: h });
-              }}
+                mudar(h !== undefined && ehQualificacaoProfissional(item.tipoCurso) ? { cargaHoraria: h, duracao: duracaoDasHoras(h) } : { cargaHoraria: h })
+              }
               className={`${campo} tabular-nums`}
             />
             {ehQualificacaoProfissional(item.tipoCurso) && dados.cargaHoraria ? (
@@ -1654,18 +1664,7 @@ function FormularioCursoNovo({
         )}
         <label className={rotulo}>
           Duração em anos (0,5 é um semestre)
-          <input
-            type="number"
-            min={DURACAO_MINIMA}
-            max={10}
-            step="any"
-            value={dados.duracao}
-            onChange={(e) => {
-              const v = Number(e.target.value);
-              if (Number.isFinite(v)) mudar({ duracao: Math.min(10, Math.max(DURACAO_MINIMA, v)) });
-            }}
-            className={`${campo} tabular-nums`}
-          />
+          <CampoNumero min={DURACAO_MINIMA} max={10} valor={dados.duracao} aoMudar={(v) => v !== undefined && mudar({ duracao: v })} className={`${campo} tabular-nums`} />
         </label>
         <label className={rotulo}>
           Oferta
@@ -1677,12 +1676,12 @@ function FormularioCursoNovo({
         {dados.continua !== true && (
           <label className={rotulo} title="Igual ao ano da primeira: uma turma só">
             Ano da última turma
-            <input
-              type="number"
+            <CampoNumero
+              inteiro
               min={dados.anoInicio}
               max={anoBase0 + MAX_ANOS}
-              value={dados.anoFim}
-              onChange={(e) => mudar({ anoFim: Math.max(dados.anoInicio, Math.round(Number(e.target.value) || dados.anoInicio)) })}
+              valor={dados.anoFim}
+              aoMudar={(v) => v !== undefined && mudar({ anoFim: v })}
               className={`${campo} tabular-nums`}
             />
           </label>
@@ -1722,15 +1721,7 @@ function Percentual({ rotulo, valor, onChange, padrao, ajuda }: { rotulo: string
   return (
     <label className="flex flex-col gap-1 text-sm">
       <span className="font-medium text-neutral-700 dark:text-neutral-300">{rotulo}</span>
-      <input
-        type="number"
-        min={0}
-        max={80}
-        step={0.5}
-        value={valor}
-        onChange={(e) => onChange(Math.min(80, Math.max(0, Number(e.target.value) || 0)))}
-        className={campo}
-      />
+      <CampoNumero min={0} max={80} valor={valor} aoMudar={(v) => v !== undefined && onChange(v)} className={campo} />
       <span className="text-xs text-neutral-500">
         {ajuda}
         {valor !== padrao && (
