@@ -278,7 +278,9 @@ export default async function ComoFuncionaPage() {
           <li>
             <strong>RAP (Relação Aluno-Professor)</strong>: mede quantos alunos presenciais existem por
             professor equivalente. Faixas de peso recompensam uma relação mais alta (mais alunos por professor,
-            até um limite), como sinal de uso eficiente do corpo docente.
+            até um limite), como sinal de uso eficiente do corpo docente. Pela Portaria MEC 847/2026, o docente efetivo
+            ativo de 40 horas ou dedicação exclusiva conta 1 e o de 20 horas conta 0,5. O sistema usa a RAP já publicada,
+            não a recalcula.
           </li>
           <li>
             <strong>IAPL (Atendimento aos Percentuais Legais)</strong>: mede se a instituição atinge patamares

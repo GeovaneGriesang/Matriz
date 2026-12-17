@@ -969,10 +969,10 @@ export function ProjecaoCiclos({
         {medida === "mateq" && (
           <div className="flex flex-col gap-1 text-sm text-neutral-600 dark:text-neutral-400">
             <p>
-              <strong>Matrícula equivalente (Mateq):</strong> pela Portaria Setec 146/2021, art. 2º, é a matrícula vezes o fator de carga horária (fech) e o fator de esforço do curso (fec). Fora do FIC, fech é 1: um aluno de um técnico com fec 1,02 vale 1,02. No FIC, fech é a carga horária ÷ 800: um aluno de um curso de 40 h com fec 1,1 vale 0,055. É sobre esta medida que o art. 4º calcula os percentuais legais.
+              <strong>Matrícula equivalente (Mateq):</strong> pela Portaria MEC 847/2026, art. 2º, é a matrícula vezes o fator de carga horária (fech) e o fator de esforço do curso (fec). Fora do FIC, fech é 1: um aluno de um técnico com fec 1,02 vale 1,02. No FIC, fech é a carga horária ÷ 800: um aluno de um curso de 40 h com fec 1,1 vale 0,055. É sobre esta medida que se calculam os percentuais legais (técnico, formação de professores e Proeja). Os valores do fec são os da Portaria Setec 146/2021, até a Setec publicar o ato novo que a 847 prevê (art. 8º).
             </p>
             <p>
-              Para o FIC usamos a carga horária do curso, como a PNP publica, e não a carga mínima citada na portaria. Assim o número confere com a PNP no ano de hoje. Esta medida não é a Matrícula Total, que a MDO usa para repartir o orçamento.
+              Para o FIC usamos a carga horária do curso, como a PNP publica, e não a carga mínima citada na portaria (art. 3º). Assim o número confere com a PNP no ano de hoje. Esta medida não é a Matrícula Total, que a MDO usa para repartir o orçamento.
               {turmasSemFatorDaPnp > 0 ? ` ${inteiro.format(turmasSemFatorDaPnp)} turma(s) não foram achadas na PNP e usam o fec padrão do tipo de curso.` : ""}
             </p>
           </div>

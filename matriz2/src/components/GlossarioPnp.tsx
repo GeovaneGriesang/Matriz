@@ -103,7 +103,7 @@ export function GlossarioPnpEnsino({ aberto }: { aberto?: boolean }) {
         <Termo nome="Eficiência Acadêmica">De quem teve um desfecho, quantos concluíram: conclusão dividida por conclusão mais evasão. É a base do indicador IEA da matriz.</Termo>
         <Termo nome="Taxa de Evasão Anual">Quantos dos matriculados no ano saíram sem concluir (evadidos dividido por matrículas).</Termo>
         <Termo nome="Curso, Matrícula e Oferta">Os cursos, as matrículas e as vagas oferecidas.</Termo>
-        <Termo nome="Matrículas por Professor (RAP)">Quantos alunos presenciais há por professor equivalente; a meta legal é 20.</Termo>
+        <Termo nome="Matrículas por Professor (RAP)">Quantos alunos presenciais há por professor equivalente; a meta legal é 20. Professor equivalente (Portaria MEC 847/2026): cada docente efetivo ativo de 40 horas ou dedicação exclusiva conta 1, e o de 20 horas conta 0,5. Na relação da portaria, a matrícula de graduação é multiplicada por 1,11.</Termo>
         <Termo nome="Percentuais Legais (apenas IFs)">
           Quanto da oferta é de cursos técnicos, de formação de professores e de educação de jovens e adultos, para conferir os mínimos que a lei exige dos Institutos Federais.
         </Termo>
