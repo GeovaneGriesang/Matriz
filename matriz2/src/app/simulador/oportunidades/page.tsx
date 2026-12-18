@@ -11,6 +11,7 @@ import { SeletorInstituicao } from "@/components/SeletorInstituicao";
 import { SubmenuSimulador } from "@/components/simulador/SubmenuSimulador";
 import { carregarCatalogo, carregarContextoDoCampus } from "@/server/queries/contextoSimulador";
 import { PROSE_LINK } from "@/lib/layoutWidths";
+import { DIAS_LETIVOS_NO_ANO, EXPLICACAO_DIA_LETIVO, porDiaLetivo } from "@/lib/mdo/diaLetivo";
 import { MODALIDADES, ehChaveDeModalidade, modalidadeDoCurso } from "@/lib/modalidadeCurso";
 
 export const dynamic = "force-dynamic";
@@ -230,6 +231,7 @@ export default async function OportunidadesPage({ searchParams }: { searchParams
                 <th className="px-3 py-2 text-right">Duração</th>
                 <th className="px-3 py-2 text-right">Por ingressante</th>
                 <th className="px-3 py-2 text-right">Por aluno, ao ano</th>
+                <th className="px-3 py-2 text-right" title={`Por aluno, ao ano ÷ ${DIAS_LETIVOS_NO_ANO} dias letivos`}>Por dia letivo</th>
                 <th className="px-3 py-2 text-right" title="Em quantos ciclos (turmas) da rede o curso aparece">Turmas na rede</th>
               </tr>
             </thead>
@@ -255,6 +257,7 @@ export default async function OportunidadesPage({ searchParams }: { searchParams
                   <td className="px-3 py-1.5 text-right tabular-nums">{r.anos < 1 ? `${inteiro.format(r.anos * 12)} meses` : `${decimal.format(r.anos)} anos`}</td>
                   <td className="px-3 py-1.5 text-right font-medium tabular-nums">{reais.format(r.porIngressante)}</td>
                   <td className="px-3 py-1.5 text-right tabular-nums">{reais.format(r.porAlunoAno)}</td>
+                  <td className="px-3 py-1.5 text-right tabular-nums">{reais.format(porDiaLetivo(r.porAlunoAno))}</td>
                   <td className="px-3 py-1.5 text-right tabular-nums text-neutral-500">{inteiro.format(r.ciclos)}</td>
                 </tr>
               ))}
@@ -263,7 +266,7 @@ export default async function OportunidadesPage({ searchParams }: { searchParams
         </div>
         <p className="text-xs text-neutral-500">
           Clique num curso para simular a abertura dele neste câmpus. Isto mede só o repasse por aluno: não entra o custo do curso, a demanda por vagas nem a permanência. &quot;Por aluno, ao ano&quot; divide o valor pelo
-          tempo de curso, e por isso um FIC de poucos meses parece render muito por ano mesmo rendendo pouco no total.
+          tempo de curso, e por isso um FIC de poucos meses parece render muito por ano mesmo rendendo pouco no total. {EXPLICACAO_DIA_LETIVO}
         </p>
       </section>
 

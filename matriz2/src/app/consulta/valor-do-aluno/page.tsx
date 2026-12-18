@@ -10,6 +10,7 @@ import { requireAcessoPlenoOrRedirect } from "@/server/auth/session";
 import { SeletorDeContexto } from "@/components/SeletorDeContexto";
 import { analisarCiclo, periodoDoCiclo, type AnaliseAluno } from "@/lib/mdo/valorAluno";
 import { LinhaDeCurso } from "./LinhaDeCurso";
+import { DIAS_LETIVOS_NO_ANO, EXPLICACAO_DIA_LETIVO, porDiaLetivo } from "@/lib/mdo/diaLetivo";
 
 export const dynamic = "force-dynamic";
 
@@ -259,6 +260,7 @@ export default async function ValorDoAlunoPage({ searchParams }: { searchParams:
               <th className="px-3 py-2 text-right">Um aluno vale</th>
               <th className="px-3 py-2 text-right">% do câmpus, por aluno</th>
               <th className="px-3 py-2 text-right" title="O que um aluno rende por ano quando cursa o ano inteiro">Ano cheio</th>
+              <th className="px-3 py-2 text-right" title={`Ano cheio ÷ ${DIAS_LETIVOS_NO_ANO} dias letivos`}>Por dia letivo</th>
             </tr>
           </thead>
           {cursos.map((c) => (
@@ -266,13 +268,13 @@ export default async function ValorDoAlunoPage({ searchParams }: { searchParams:
             {c.chave === primeiroSoRetidas && (
               <tbody>
                 <tr className="border-t-2 border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950">
-                  <td colSpan={7} className="px-3 py-2 text-xs font-semibold text-amber-900 dark:text-amber-200">Cursos só com turmas já encerradas e alunos retidos</td>
+                  <td colSpan={8} className="px-3 py-2 text-xs font-semibold text-amber-900 dark:text-amber-200">Cursos só com turmas já encerradas e alunos retidos</td>
                 </tr>
               </tbody>
             )}
             <LinhaDeCurso
               rotulo={c.rotulo}
-              colunas={7}
+              colunas={8}
               detalhe={
                   <div className="flex flex-col gap-3">
                   <div className="grid items-start gap-4 xl:grid-cols-2">
@@ -336,13 +338,14 @@ export default async function ValorDoAlunoPage({ searchParams }: { searchParams:
                     </div>
                     <ContasDasTurmas turmas={c.ciclos} totalCampus={totalCampus} ano={ano} />
                   </div>
-                  <div className="grid gap-2 rounded-md border border-if-green/40 bg-white p-3 text-xs dark:bg-neutral-950 sm:grid-cols-3 lg:grid-cols-6">
+                  <div className="grid gap-2 rounded-md border border-if-green/40 bg-white p-3 text-xs dark:bg-neutral-950 sm:grid-cols-4 lg:grid-cols-7">
                     <Total rotulo="Alunos do curso" valor={inteiro.format(c.alunos)} />
                     <Total rotulo="Valor do curso" valor={reais0.format(c.valor)} />
                     <Total rotulo="% do câmpus" valor={totalCampus > 0 ? `${dec2.format((c.valor / totalCampus) * 100)}%` : "-"} />
                     <Total rotulo="Um aluno vale" valor={c.alunos > 0 ? reais.format(c.valorPorAluno) : "-"} destaque nota={c.alunos > 0 ? `${reais0.format(c.valor)} ÷ ${inteiro.format(c.alunos)} alunos` : undefined} />
                     <Total rotulo="% do câmpus, por aluno" valor={c.alunos > 0 && totalCampus > 0 ? `${pct3.format((c.valorPorAluno / totalCampus) * 100)}%` : "-"} />
                     <Total rotulo="Ano cheio" valor={c.anoCheio > 0 ? reais.format(c.anoCheio) : "-"} nota="um aluno cursando o ano inteiro" />
+                    <Total rotulo="Por dia letivo" valor={c.anoCheio > 0 ? reais.format(porDiaLetivo(c.anoCheio)) : "-"} nota={`ano cheio ÷ ${DIAS_LETIVOS_NO_ANO} dias`} />
                   </div>
                   </div>
               }
@@ -356,6 +359,7 @@ export default async function ValorDoAlunoPage({ searchParams }: { searchParams:
                   {c.alunos > 0 && totalCampus > 0 ? `${pct3.format((c.valorPorAluno / totalCampus) * 100)}%` : "-"}
                 </td>
                 <td className="px-3 py-2 text-right tabular-nums text-neutral-600 dark:text-neutral-400">{c.anoCheio > 0 ? reais.format(c.anoCheio) : "-"}</td>
+                <td className="px-3 py-2 text-right tabular-nums text-neutral-600 dark:text-neutral-400">{c.anoCheio > 0 ? reais.format(porDiaLetivo(c.anoCheio)) : "-"}</td>
                 </>
               }
             />
@@ -369,7 +373,8 @@ export default async function ValorDoAlunoPage({ searchParams }: { searchParams:
           <strong>Um aluno vale</strong> é o valor do curso dividido pelos alunos que ele tem: o que cada um rendeu neste ciclo
           orçamentário, incluindo turmas que começaram ou terminaram no meio do ano-base (essas rendem só os dias que caem nele) e
           alunos retidos (contam metade). <strong>Ano cheio</strong> é o que um aluno rende por ano quando cursa o ano inteiro e
-          conta por inteiro: serve para comparar cursos sem essas distorções.
+          conta por inteiro: serve para comparar cursos sem essas distorções. {EXPLICACAO_DIA_LETIVO} Por isso a coluna parte do ano
+          cheio: um aluno que cursa o ano inteiro passa pelos 200 dias.
         </p>
         <p>
           O percentual é o valor do aluno sobre o orçamento do câmpus por matrícula ({reais0.format(totalCampus)}). Ele é pequeno

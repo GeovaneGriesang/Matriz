@@ -9,6 +9,7 @@ import { ehCampusDestaque } from "@/lib/destaque";
 import { VAGAS_POR_ANO_PADRAO } from "@/lib/mdo/padroesCurso";
 import { MarcadorDiluicao } from "./MarcadorDiluicao";
 import { calcularRotina, ROTINA_PADRAO, type RotinaCalculada, type RotinaDoCampus } from "@/lib/mdo/rotinaCurso";
+import { DIAS_LETIVOS_NO_ANO, EXPLICACAO_DIA_LETIVO, porDiaLetivo } from "@/lib/mdo/diaLetivo";
 
 export interface CursoBase {
   rotulo: string;
@@ -171,6 +172,7 @@ export function SimuladorCursoAnos({
               <Linha rotulo="Alunos matriculados em regime" a={inteiro.format(ra.regime.alunosAtivos)} b={inteiro.format(rb.regime.alunosAtivos)} dif={pctDiferenca(ra.regime.alunosAtivos, rb.regime.alunosAtivos)} />
               <Linha rotulo="Repasse por ano, em regime" a={reais.format(ra.regime.valor)} b={reais.format(rb.regime.valor)} dif={pctDiferenca(ra.regime.valor, rb.regime.valor)} destaque />
               <Linha rotulo="Valor de UM aluno por ano, em regime" a={reais2.format(ra.regime.valorPorAlunoAno)} b={reais2.format(rb.regime.valorPorAlunoAno)} dif={pctDiferenca(ra.regime.valorPorAlunoAno, rb.regime.valorPorAlunoAno)} destaque nota="Maior no curso mais curto só porque cada aluno cursa mais horas por ano; o repasse total e as horas de sala e de professor são os mesmos (veja a rotina abaixo)." />
+              <Linha rotulo={`Valor de UM aluno por dia letivo (÷ ${DIAS_LETIVOS_NO_ANO})`} a={reais2.format(porDiaLetivo(ra.regime.valorPorAlunoAno))} b={reais2.format(porDiaLetivo(rb.regime.valorPorAlunoAno))} dif={pctDiferenca(ra.regime.valorPorAlunoAno, rb.regime.valorPorAlunoAno)} nota={EXPLICACAO_DIA_LETIVO} />
               <Linha rotulo={`Acumulado em ${horizonte} anos`} a={reais.format(ra.valorAcumuladoHorizonte)} b={reais.format(rb.valorAcumuladoHorizonte)} dif={pctDiferenca(ra.valorAcumuladoHorizonte, rb.valorAcumuladoHorizonte)} destaque />
             </tbody>
           </table>

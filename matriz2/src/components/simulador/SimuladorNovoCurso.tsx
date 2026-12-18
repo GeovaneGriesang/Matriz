@@ -6,6 +6,7 @@ import { aplicarCampos, comoBooleano, comoNumero, comoObjeto, comoTexto, useConf
 import { anosOcupados, simularOpcaoCurso, type OpcaoCurso } from "@/lib/mdo/simulacaoCurso";
 import { MarcadorDiluicao } from "./MarcadorDiluicao";
 import type { PadroesDoCurso } from "@/lib/mdo/padroesCurso";
+import { DIAS_LETIVOS_NO_ANO, porDiaLetivo } from "@/lib/mdo/diaLetivo";
 
 export interface CursoNovoBase {
   /** Nome do curso de referência, de onde vieram o peso e a CH mínima. */
@@ -182,7 +183,7 @@ export function SimuladorNovoCurso({
 
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Cartao titulo={`Repasse por ano em regime (${anoRegime})`} valor={linhaRegime ? reais.format(linhaRegime.valor) : "-"} nota={`${anosNoCalendario} ${anosNoCalendario === 1 ? "turma" : "turmas"} em andamento, ano completo`} />
-        <Cartao titulo="Um aluno por ano, em regime" valor={reais2.format(r.regime.valorPorAlunoAno)} nota={`${inteiro.format(r.regime.alunosAtivos)} alunos em regime`} />
+        <Cartao titulo="Um aluno por ano, em regime" valor={reais2.format(r.regime.valorPorAlunoAno)} nota={`${inteiro.format(r.regime.alunosAtivos)} alunos em regime; ${reais2.format(porDiaLetivo(r.regime.valorPorAlunoAno))} por dia letivo (÷ ${DIAS_LETIVOS_NO_ANO})`} />
         <Cartao titulo={`Acumulado em ${horizonte} anos`} valor={reais.format(r.valorAcumuladoHorizonte)} nota={`de ${primeiroAno} a ${primeiroAno + horizonte - 1}`} />
         <Cartao
           titulo="Em relação ao câmpus hoje"

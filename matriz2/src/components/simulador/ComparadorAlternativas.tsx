@@ -25,6 +25,7 @@ import {
 import type { ItemCatalogo } from "@/server/queries/contextoSimulador";
 import { MODALIDADES, modalidadeDoCurso, type ChaveModalidade } from "@/lib/modalidadeCurso";
 import { VAGAS_POR_ANO_PADRAO } from "@/lib/mdo/padroesCurso";
+import { DIAS_LETIVOS_NO_ANO, EXPLICACAO_DIA_LETIVO, porDiaLetivo } from "@/lib/mdo/diaLetivo";
 
 export type ContextoBase = Omit<ContextoAlternativas, "reajusteAnual">;
 
@@ -232,6 +233,7 @@ export function ComparadorAlternativas({
                     <th className="px-3 py-2 text-right">Ganho em {anos[anos.length - 1]}</th>
                     <th className="w-1/4 px-3 py-2">Acumulado em {horizonte} anos</th>
                     <th className="px-3 py-2 text-right">Por aluno novo, ao ano</th>
+                    <th className="px-3 py-2 text-right" title={`Por aluno novo, ao ano ÷ ${DIAS_LETIVOS_NO_ANO} dias letivos`}>Por dia letivo</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
@@ -255,6 +257,7 @@ export function ComparadorAlternativas({
                         </div>
                       </td>
                       <td className="px-3 py-2 text-right tabular-nums">{r.ganhoPorAlunoNovo === null ? "sem aluno novo" : reais.format(r.ganhoPorAlunoNovo)}</td>
+                      <td className="px-3 py-2 text-right tabular-nums">{r.ganhoPorAlunoNovo === null ? "-" : reais.format(porDiaLetivo(r.ganhoPorAlunoNovo))}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -318,7 +321,7 @@ export function ComparadorAlternativas({
         </p>
         <p>
           O que nenhuma alternativa mostra é o <strong>custo</strong> (professores, laboratório, sala, permanência) nem o <strong>esforço</strong> de conseguir o resultado. A coluna "alunos novos"
-          dá uma ideia do esforço: um indicador ou a evasão rendem sem aluno novo; um curso exige encher turmas. O valor da matrícula dos anos futuros é uma hipótese, e a repartição do bloco de
+          dá uma ideia do esforço: um indicador ou a evasão rendem sem aluno novo; um curso exige encher turmas. {EXPLICACAO_DIA_LETIVO} O valor da matrícula dos anos futuros é uma hipótese, e a repartição do bloco de
           indicadores mexe com a rede toda, então os números de indicador são uma estimativa.
         </p>
         <p>

@@ -46,7 +46,7 @@ export const FICHAS_DAS_TELAS: Record<string, FichaDaTela> = {
   "/consulta/valor-do-aluno": {
     responde: "Quanto um aluno de cada curso rende no orçamento do câmpus?",
     mostra: "O valor de um aluno em reais e em percentual do orçamento do câmpus, com a conta: peso × ICQA × (CH ÷ 800) × dias × valor de uma matrícula.",
-    usar: 'Clique num curso para abrir as turmas e a conta de cada uma. Use a coluna "Ano cheio" para comparar cursos sem a distorção de turmas que começaram ou terminaram no meio do ano-base. As turmas já encerradas, com alunos retidos, aparecem separadas.',
+    usar: 'Clique num curso para abrir as turmas e a conta de cada uma. Use a coluna "Ano cheio" para comparar cursos sem a distorção de turmas que começaram ou terminaram no meio do ano-base; "Por dia letivo" divide o ano cheio pelos 200 dias letivos. As turmas já encerradas, com alunos retidos, aparecem separadas.',
     atencao: "No câmpus que está no Piso Mínimo, cada aluno vale menos para o orçamento real do que a tabela indica, porque o piso já cobre o que a matrícula não cobre.",
   },
   "/consulta": {

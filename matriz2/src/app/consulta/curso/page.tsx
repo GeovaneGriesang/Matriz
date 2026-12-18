@@ -8,6 +8,7 @@ import { cursoDaChave, rotuloDoCursoEscolhido } from "@/lib/cursoEscolhido";
 import { chaveDoCatalogo } from "@/server/queries/contextoSimulador";
 import { SubmenuSimulador } from "@/components/simulador/SubmenuSimulador";
 import { valorDoCurso } from "@/lib/mdo/valorDoCurso";
+import { DIAS_LETIVOS_NO_ANO, EXPLICACAO_DIA_LETIVO, porDiaLetivo } from "@/lib/mdo/diaLetivo";
 import type { Repasse } from "@/lib/mdo/matriculaTotal";
 
 export const dynamic = "force-dynamic";
@@ -236,6 +237,7 @@ export default async function QuantoValeUmCursoPage({ searchParams }: { searchPa
                       R$ por aluno, curso inteiro
                     </th>
                     {anosDeCurso && <th className="px-3 py-2 text-right">R$ por aluno por ano</th>}
+                    {anosDeCurso && <th className="px-3 py-2 text-right" title={`R$ por aluno por ano ÷ ${DIAS_LETIVOS_NO_ANO} dias letivos`}>R$ por dia letivo</th>}
                     <th className="px-3 py-2 text-right" title="Em quantas turmas reais da MDO este peso foi observado.">
                       Turmas
                     </th>
@@ -266,6 +268,7 @@ export default async function QuantoValeUmCursoPage({ searchParams }: { searchPa
                         <td className="px-3 py-2 text-right tabular-nums">{decimal.format(v.matriculasEquivalentesPorAluno)}</td>
                         <td className="px-3 py-2 text-right font-medium tabular-nums">{reais.format(v.valorPorAlunoNoCurso)}</td>
                         {anosDeCurso && <td className="px-3 py-2 text-right tabular-nums">{v.valorPorAlunoPorAno !== null ? reais.format(v.valorPorAlunoPorAno) : "-"}</td>}
+                        {anosDeCurso && <td className="px-3 py-2 text-right tabular-nums">{v.valorPorAlunoPorAno !== null ? reais.format(porDiaLetivo(v.valorPorAlunoPorAno)) : "-"}</td>}
                         <td className="px-3 py-2 text-right tabular-nums text-neutral-600 dark:text-neutral-400">{inteiro.format(l.ciclosObservados)}</td>
                         <td className="whitespace-nowrap px-3 py-2 text-xs">
                           <Link href={hrefUsar(chaveDoCatalogo(l))} className={PROSE_LINK}>
@@ -305,6 +308,9 @@ export default async function QuantoValeUmCursoPage({ searchParams }: { searchPa
           <Termo nome="R$ por aluno, curso inteiro">
             As matrículas por aluno vezes o valor de uma matrícula. É o que a MDO paga, em média, por um aluno que faz o curso do início ao fim. Não depende da duração: um curso de 3 e um de 4 anos
             com a mesma carga horária rendem o mesmo por aluno, e o mais curto rende mais depressa. Informe a duração para ver o valor por ano.
+          </Termo>
+          <Termo nome="R$ por dia letivo">
+            O valor por ano dividido por {DIAS_LETIVOS_NO_ANO}. {EXPLICACAO_DIA_LETIVO}
           </Termo>
           <Termo nome="Cuidado">
             Este é um valor de referência, não o que o câmpus recebe. O aluno que evade deixa de contar, o valor de uma matrícula muda a cada ciclo (depende do orçamento total e das matrículas de toda
