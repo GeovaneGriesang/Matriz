@@ -108,7 +108,6 @@ O menu tem as áreas Quanto recebemos, Cursos, Simular, Distribuição, Outros o
 Telas e o que respondem:
 - Quanto recebemos > Valor por instituição, câmpus e curso: o Funcionamento gerado pela matriz (5ª fase, já com o Piso Mínimo), a matrícula e a perda por evasão. Cada tabela tem "Como ler esta tabela" com a conta de cada coluna.
 - Cursos > Cursos do câmpus: a tabela do câmpus, com o + mostrando o valor por dia letivo, as turmas e o mesmo curso nos outros câmpus.
-- Cursos > Quanto vale um aluno: para cada curso de um câmpus, quanto um aluno rende, com a conta turma a turma (carga horária ÷ 800, dias no ano-base ÷ dias da turma, ICQA, Matrícula Total, valor da turma, valor por aluno). Dá para escolher o ciclo 2027 (PNP 2025) ou 2026 (PNP 2024).
 - Cursos > Comparar cursos entre câmpus: cursos lado a lado; o "?" de cada item explica o que é e mostra a conta com os números do curso principal.
 - Quanto recebemos > Comparativo entre anos: 2026 contra 2027, por bloco (Total, Funcionamento, Qualidade e Eficiência, Assistência Estudantil). Por câmpus só existem Funcionamento e Assistência; a Reitoria e a Qualidade e Eficiência ficam com a instituição.
 - Cursos > Quanto vale um curso: uma tela com três abas, Quanto vale um curso (peso, carga horária mínima e quanto a MDO paga por um aluno que faz o curso inteiro), Curso novo ano a ano, e Integrado: 3 ou 4 anos.
