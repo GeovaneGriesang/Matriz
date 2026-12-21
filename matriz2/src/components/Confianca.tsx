@@ -39,9 +39,9 @@ export function PainelConfianca({ ids }: { ids: IdConfianca[] }) {
   const itens: ItemConfianca[] = ids.map((id) => CONFIANCA[id]);
   const nivel = NIVEIS[nivelDaTela(itens.map((i) => i.nivel))];
   return (
-    <details className="rounded-lg border border-neutral-200 bg-white px-3 py-2 dark:border-neutral-800 dark:bg-neutral-950">
-      <summary className="text-sm text-neutral-700 dark:text-neutral-300">
-        Confiança dos números desta tela:{" "}
+    <details>
+      <summary className="cursor-pointer list-none text-sm text-neutral-500">
+        Confiança:{" "}
         <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium ${nivel.classes}`} title={nivel.descricao}>
           <span aria-hidden className="font-bold">
             {nivel.icone}

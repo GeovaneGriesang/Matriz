@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/server/db/prisma";
 import { PROSE_LINK, TABLE_MAX_WIDTH } from "@/lib/layoutWidths";
@@ -63,9 +64,11 @@ export default async function QuantoValeUmCursoPage({ searchParams }: { searchPa
     <div className="flex flex-col gap-2">
       <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Quanto vale um curso?</h1>
       <SubmenuSimulador />
-      <p className="text-neutral-600 dark:text-neutral-400">
+      <ComoLerEstaTela>
+        <p className="text-neutral-600 dark:text-neutral-400">
         Procure um curso e veja o <strong>peso</strong>, a carga horária que vale na matriz e quanto a MDO paga por um aluno que faz o curso inteiro. Clique em <strong>Usar este curso</strong>: as abas ao lado abrem com ele.
       </p>
+      </ComoLerEstaTela>
     </div>
   );
 

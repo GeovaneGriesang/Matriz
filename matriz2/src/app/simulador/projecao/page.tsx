@@ -48,8 +48,8 @@ export default async function ProjecaoPage({ searchParams }: { searchParams: Pro
       <AvisoPedidoDaDdi>
         A matrícula projetada de cada câmpus e do IFSul, anos à frente, e o efeito de um curso novo. Para olhar só os cursos de elevação de escolaridade, use o botão &quot;Só presenciais e regulares&quot;; para ver alunos em vez de reais, use &quot;Ver em&quot;, no título da tabela.
       </AvisoPedidoDaDdi>
-      <p className="text-neutral-600 dark:text-neutral-400">Quantos alunos o câmpus terá e quanto a matriz repassa nos próximos anos, com os cursos de hoje, os que param e os que abrem. Para testar uma mudança, abra os quadros abaixo da tabela.</p>
       <ComoLerEstaTela>
+        <p className="text-neutral-600 dark:text-neutral-400">Quantos alunos o câmpus terá e quanto a matriz repassa nos próximos anos, com os cursos de hoje, os que param e os que abrem. Para testar uma mudança, abra os quadros abaixo da tabela.</p>
         <p>
           <strong>Matrícula projetada</strong> é quantos alunos estarão matriculados em cada ano: os de hoje, que vão terminando o curso, mais as turmas novas dos cursos que continuam e dos cursos novos. <strong>Matriz projetada</strong> é quanto essas matrículas rendem na matriz, em reais. Para ver uma ou outra, use &quot;Ver em&quot;, no título da tabela. Por exemplo, em Venâncio Aires, a matrícula de 2025 (matriz de 2027) é de 8.891 alunos, ou 658 nos cursos presenciais e regulares.
         </p>

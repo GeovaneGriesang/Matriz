@@ -168,10 +168,10 @@ export default async function ConferenciaPage({ searchParams }: { searchParams: 
     <main className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-col gap-6 px-6 py-12 lg:px-12`}>
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Conferência de cálculo</h1>
+        <ComoLerEstaTela>
         <p className="text-neutral-600 dark:text-neutral-400">
           O sistema refaz os blocos de cada instituição e compara com o valor da MDO. Clique no <strong>+</strong> para ver a conta.
         </p>
-        <ComoLerEstaTela>
           <p>
             Refaz o Funcionamento de cada câmpus e o cálculo dos blocos{" "}
             <Link href="/como-funciona#qualidade-eficiencia" className={PROSE_LINK}>

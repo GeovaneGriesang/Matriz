@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { AvisoDaMarca } from "@/components/Marcacoes";
 import { prisma } from "@/server/db/prisma";
 import { PROSE_LINK, TABLE_MAX_WIDTH } from "@/lib/layoutWidths";
@@ -99,10 +100,12 @@ export default async function OrcamentoMunicipalPage() {
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Orçamento do município de Venâncio Aires</h1>
         <AvisoDaMarca marca="municipal">O orçamento da Prefeitura de Venâncio Aires, aberto só para quem é do câmpus Venâncio Aires.</AvisoDaMarca>
+        <ComoLerEstaTela>
         <p className="text-neutral-600 dark:text-neutral-400">
           Quanto a Prefeitura arrecada e gasta, em que áreas, o projeto de 2027 que está na Câmara e as emendas impositivas dos vereadores, desde 2021. Serve para o
           câmpus conhecer o orçamento da cidade: onde há dinheiro para educação, que secretarias recebem emendas e onde uma parceria pode caber.
         </p>
+      </ComoLerEstaTela>
         <p className="rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2 text-xs text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
           Esta tela abre só para quem pertence ao câmpus Venâncio Aires (o câmpus fica no cadastro de usuários, em Usuários) e para o super-admin.
         </p>

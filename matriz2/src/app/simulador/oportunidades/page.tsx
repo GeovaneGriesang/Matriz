@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { CICLO_QUE_CONTRIBUI } from "@/server/queries/cursosCampus";
 import { SeletorDeContexto } from "@/components/SeletorDeContexto";
 import { LinhaDeCurso } from "@/app/consulta/valor-do-aluno/LinhaDeCurso";
@@ -46,10 +47,12 @@ export default async function OportunidadesPage({ searchParams }: { searchParams
   const cabecalho = (
     <div className="flex flex-col gap-2">
       <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Onde o câmpus pode ganhar: ideias de cursos e horas não pagas</h1>
-      <p className="text-neutral-600 dark:text-neutral-400">
+      <ComoLerEstaTela>
+        <p className="text-neutral-600 dark:text-neutral-400">
         Duas leituras que o sistema faz sozinho, sem você montar nenhuma simulação: <strong>qual tipo de curso rende mais por vaga</strong> e <strong>onde o câmpus tem carga horária que a MDO não paga</strong>.
         Servem para dar ideias do que simular em seguida na aba &quot;Comparar alternativas&quot;.
       </p>
+      </ComoLerEstaTela>
     </div>
   );
 

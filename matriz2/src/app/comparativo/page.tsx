@@ -211,9 +211,11 @@ export default async function ComparativoPage({
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">
           Comparativo {anoA} e {anoB}
         </h1>
+        <ComoLerEstaTela>
         <p className="text-neutral-600 dark:text-neutral-400">
           O que cada instituição recebeu em cada ano e o que mudou. Clique no <strong>+</strong> de uma instituição para ver os câmpus e a Reitoria, e no + de um câmpus para ver as turmas.
         </p>
+      </ComoLerEstaTela>
       </div>
 
       <ComoLerEstaTela>

@@ -343,9 +343,11 @@ export default async function ConsultaPage({ searchParams }: { searchParams: Pro
     <main className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-col gap-6 px-6 py-12 lg:px-12`}>
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Quanto recebemos?</h1>
+        <ComoLerEstaTela>
         <p className="text-neutral-600 dark:text-neutral-400">
           Quanto cada instituição, câmpus e turma recebe no bloco Funcionamento da matriz de {ano}. Clique no <strong>+</strong> para abrir, e no <strong>−</strong> para fechar.
         </p>
+      </ComoLerEstaTela>
       </div>
 
       <SeletorDeContexto

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/server/db/prisma";
 import { PROSE_LINK, TABLE_MAX_WIDTH } from "@/lib/layoutWidths";
@@ -32,9 +33,11 @@ export default async function PesoEfetivoPage({ searchParams }: { searchParams: 
     return (
       <main className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-col gap-4 px-6 py-12 lg:px-12`}>
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Peso efetivo por curso</h1>
+        <ComoLerEstaTela>
         <p className="text-neutral-600 dark:text-neutral-400">
           A tabela ainda não foi montada. Rode <code>npm run carregar:peso-efetivo -- 2027</code> depois de carregar a 6ª fase.
         </p>
+      </ComoLerEstaTela>
       </main>
     );
   }
@@ -68,12 +71,14 @@ export default async function PesoEfetivoPage({ searchParams }: { searchParams: 
     <main className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-col gap-6 px-6 py-12 lg:px-12`}>
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Peso efetivo por curso</h1>
+        <ComoLerEstaTela>
         <p className="text-neutral-600 dark:text-neutral-400">
           A MDO multiplica a matrícula de cada ciclo por um peso que depende do curso. A exportação tem uma coluna "Peso do Curso",
           mas ela nem sempre é o peso que de fato entrou na conta. O <strong>peso efetivo</strong> é o que a MDO aplicou, já com o
           bônus de 50% da agropecuária, descoberto de trás para frente a partir da Matrícula Total publicada. Esta tabela guarda
           esse peso para cada combinação de tipo de curso, oferta, curso e carga horária mínima do MEC, com a fonte de cada linha.
         </p>
+      </ComoLerEstaTela>
       </div>
 
       <PainelConfianca ids={["peso-efetivo-tabela"]} />

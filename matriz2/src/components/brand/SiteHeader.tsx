@@ -2,7 +2,8 @@ import { temAcessoPleno } from "@/lib/permissoes";
 import Link from "next/link";
 import { InstitutoFederalMark } from "./InstitutoFederalMark";
 import { ThemeToggle } from "./ThemeToggle";
-import { SiteNav } from "./SiteNav";
+import { SiteAbas, SiteNav } from "./SiteNav";
+import { FerramentasDeSaida } from "@/components/FerramentasDeSaida";
 import { TABLE_MAX_WIDTH } from "@/lib/layoutWidths";
 import { getAdminSession } from "@/server/auth/session";
 import { logoutAction } from "@/server/actions/adminAuth";
@@ -29,7 +30,7 @@ export async function SiteHeader() {
   const avisosNovos = acessoPleno ? await quantosAvisosNovos(usuario) : 0;
 
   return (
-    <header className="sticky top-0 z-30 print:static border-b border-neutral-200 bg-white px-4 py-4 sm:px-6 dark:border-neutral-800 dark:bg-neutral-950">
+    <header className="top-0 z-30 md:sticky print:static border-b border-neutral-200 bg-white px-4 py-3 sm:px-6 dark:border-neutral-800 dark:bg-neutral-950">
       <div className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-wrap items-center gap-3`}>
         <Link href="/" className="flex items-center gap-3">
           <InstitutoFederalMark size={32} />
@@ -102,6 +103,16 @@ export async function SiteHeader() {
             Menu, telas e bloqueios são os desse perfil; nenhuma conta foi alterada, e o que você gravar agora vale com as permissões desse perfil.
           </span>
           <VoltarDoVerComo />
+        </div>
+      )}
+      {usuario && (
+        <div className={`mx-auto mt-2 flex ${TABLE_MAX_WIDTH} flex-wrap items-center justify-between gap-x-6 gap-y-2`}>
+          {acessoPleno ? (
+            <div className="print:hidden">
+              <SiteAbas papel={usuario.papel} ajustes={ajustes} campus={usuario.campus} />
+            </div>
+          ) : null}
+          <FerramentasDeSaida />
         </div>
       )}
     </header>

@@ -164,7 +164,7 @@ export function PainelSalvos() {
   const minha = item?.origem === "propria";
 
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-lg border border-if-green/40 bg-if-green/10 px-3 py-2 text-sm text-neutral-700 dark:border-if-green/50 dark:bg-if-green/15 dark:text-neutral-300">
+    <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-700 dark:text-neutral-300">
       <label htmlFor="salvos" className="font-semibold text-if-green dark:text-green-400">
         {registro ? "Simulações salvas:" : "Consultas salvas:"}
       </label>

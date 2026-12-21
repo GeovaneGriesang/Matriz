@@ -269,10 +269,9 @@ export function FerramentasDeSaida() {
   return (
     <>
       <div id="cabecalho-impressao" className="hidden border-b border-neutral-400 px-2 pb-2 text-xs text-neutral-700 print:block" />
-      <div className="nao-imprimir mx-auto flex max-w-screen-2xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 pt-3 text-xs text-neutral-500 lg:px-12">
+      <div className="nao-imprimir ml-auto flex flex-wrap items-center justify-end gap-x-4 gap-y-2 text-xs text-neutral-500">
         <PainelSalvos />
         <div className="ml-auto flex items-center gap-2">
-        <span>Esta página:</span>
         <button type="button" className={BOTAO} onClick={() => imprimir(null, tituloDaPagina())} title="Imprimir a página inteira, ou salvar em PDF (escolha &quot;Salvar como PDF&quot; na janela de impressão)">
           Imprimir / PDF
         </button>

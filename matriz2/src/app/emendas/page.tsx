@@ -22,9 +22,11 @@ export default async function EmendasPage({ searchParams }: { searchParams: Prom
     return (
       <main className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-col gap-4 px-6 py-12 lg:px-12`}>
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Emendas ao orçamento da Rede Federal</h1>
+        <ComoLerEstaTela>
         <p className="text-neutral-600 dark:text-neutral-400">
           Ainda não foram carregadas. Rode <code>npm run carregar:emendas -- 2027</code>.
         </p>
+      </ComoLerEstaTela>
       </main>
     );
   }

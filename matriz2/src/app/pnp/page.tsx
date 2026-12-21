@@ -1,4 +1,5 @@
 import { destaqueNaFrente } from "@/lib/destaque";
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import Link from "next/link";
 import type { NivelPnp, Prisma } from "@prisma/client";
 import { prisma } from "@/server/db/prisma";
@@ -68,12 +69,14 @@ export default async function PnpPage({ searchParams }: { searchParams: Promise<
     <div className="flex flex-col gap-2">
       <AbasPnp ativa="ensino" />
       <h1 className="pt-3 text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Dados da PNP: ensino e pessoal</h1>
-      <p className="text-neutral-600 dark:text-neutral-400">
+      <ComoLerEstaTela>
+        <p className="text-neutral-600 dark:text-neutral-400">
         As tabelas dos painéis &quot;Dados de Ensino&quot; e &quot;Dados de Pessoal&quot; da Plataforma Nilo Peçanha, baixadas à mão: matrícula, situação, eficiência,
         evasão, percentuais legais, perfis dos alunos e docentes e técnicos, por rede, instituição e câmpus, com os anos-base de 2017 a 2025. São números
         da PNP, não da MDO: servem para conferir a matriz e para olhar o que a MDO não publica (as outras instituições e todos os
         câmpus, ano a ano).
       </p>
+      </ComoLerEstaTela>
     </div>
   );
 

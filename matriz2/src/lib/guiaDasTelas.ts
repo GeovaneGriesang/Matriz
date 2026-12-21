@@ -43,6 +43,12 @@ export const FICHAS_DAS_TELAS: Record<string, FichaDaTela> = {
     usar: 'Veja a soma por unidade na aba "Instituição". O + de uma unidade abre os ciclos com valor no ano, logo abaixo da linha, e o + de um ciclo abre a conta dele, sem precisar do Excel. O quadro "Como cada coluna é calculada" explica as fórmulas.',
     atencao: 'Alguns ciclos diferem da 6ª fase porque a exportação é anterior a ela e traz outro peso ou outra carga horária mínima. A coluna "Por que difere" dá o motivo de cada um.',
   },
+  "/cursos": {
+    responde: "Quanto vale cada curso do câmpus, e um aluno dele?",
+    mostra: "Uma tabela por câmpus com alunos, valor no ano e quanto vale um aluno.",
+    usar: "Clique no + de um curso para ver o valor por dia letivo, as turmas e o mesmo curso nos outros câmpus.",
+    atencao: "No câmpus que está no Piso Mínimo, cada aluno vale menos para o orçamento real do que a tabela indica.",
+  },
   "/consulta/valor-do-aluno": {
     responde: "Quanto um aluno de cada curso rende no orçamento do câmpus?",
     mostra: "O valor de um aluno em reais e em percentual do orçamento do câmpus, com a conta: peso × ICQA × (CH ÷ 800) × dias × valor de uma matrícula.",

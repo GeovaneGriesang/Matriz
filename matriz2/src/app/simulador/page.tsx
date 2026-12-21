@@ -162,7 +162,9 @@ export default async function SimuladorPage({ searchParams }: { searchParams: Pr
       <SubmenuSimulador />
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Onde o câmpus pode ganhar: indicadores e evasão</h1>
+        <ComoLerEstaTela>
         <p className="text-neutral-600 dark:text-neutral-400">Quanto muda se a evasão cair ou se a RAP e o IAPL mudarem de faixa. Clique no <strong>+</strong> de uma instituição para simular.</p>
+      </ComoLerEstaTela>
       </div>
 
       <SeletorDeContexto anos={anos.map((a) => ({ ano: a.ano, href: href({ ano: String(a.ano) }) }))} anoEscolhido={ano} />

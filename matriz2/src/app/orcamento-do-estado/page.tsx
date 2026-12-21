@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { AvisoDaMarca } from "@/components/Marcacoes";
 import { prisma } from "@/server/db/prisma";
 import { PROSE_LINK, TABLE_MAX_WIDTH } from "@/lib/layoutWidths";
@@ -85,9 +86,11 @@ export default async function OrcamentoDoEstadoPage() {
     return (
       <main className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-col gap-4 px-6 py-12 lg:px-12`}>
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Orçamento do Estado do RS</h1>
+        <ComoLerEstaTela>
         <p className="text-neutral-600 dark:text-neutral-400">
           Ainda não foi carregado. Rode <code>npm run carregar:orcamento-rs -- 2027</code> e <code>npm run carregar:siconfi -- 2015 2026</code>.
         </p>
+      </ComoLerEstaTela>
       </main>
     );
   }
@@ -178,6 +181,7 @@ export default async function OrcamentoDoEstadoPage() {
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Orçamento do Estado do Rio Grande do Sul</h1>
         <AvisoDaMarca marca="estadual">O orçamento do Estado do RS, não o da Rede Federal: o IFSul não recebe dele.</AvisoDaMarca>
+        <ComoLerEstaTela>
         <p className="text-neutral-600 dark:text-neutral-400">
           Quanto o Estado arrecada e gasta, em que áreas, e o que ele propõe para 2027. O IFSul é federal e não recebe deste orçamento: a tela serve para entender o
           ambiente em que os câmpus estão (a rede estadual de ensino técnico, a universidade estadual, os repasses aos municípios) e para comparar com o{" "}
@@ -186,6 +190,7 @@ export default async function OrcamentoDoEstadoPage() {
           </Link>
           .
         </p>
+      </ComoLerEstaTela>
       </div>
 
       <ComoFuncionaOOrcamento

@@ -58,8 +58,8 @@ export default async function NovoCursoPage({ searchParams }: { searchParams: Pr
   const cabecalho = (
     <div className="flex flex-col gap-2">
       <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Quanto um curso novo rende, ano a ano</h1>
-      <p className="text-neutral-600 dark:text-neutral-400">O repasse de cada ano de um curso novo, até ele chegar ao regime, e o acumulado.</p>
       <ComoLerEstaTela>
+        <p className="text-neutral-600 dark:text-neutral-400">O repasse de cada ano de um curso novo, até ele chegar ao regime, e o acumulado.</p>
         <p>
           Escolha o câmpus e um curso parecido com o que se quer abrir (dele vêm o peso e a carga horária máxima que a MDO paga), diga em que ano a primeira turma entra, quanto dura, a carga horária e as vagas. Serve para qualquer tipo de curso (técnico, bacharelado, licenciatura, tecnologia, FIC, pós) em qualquer câmpus da rede.
         </p>

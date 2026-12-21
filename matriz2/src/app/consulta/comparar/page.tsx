@@ -205,8 +205,8 @@ export default async function CompararCursosPage({ searchParams }: { searchParam
     <main className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-col gap-6 px-6 py-12 lg:px-12`}>
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Comparar cursos entre câmpus</h1>
-        <p className="text-neutral-600 dark:text-neutral-400">Até {MAX_SLOTS} turmas lado a lado. O primeiro curso é o principal: a tela mostra o que ele ganha ou perde em relação aos outros.</p>
         <ComoLerEstaTela>
+        <p className="text-neutral-600 dark:text-neutral-400">Até {MAX_SLOTS} turmas lado a lado. O primeiro curso é o principal: a tela mostra o que ele ganha ou perde em relação aos outros.</p>
           <p>
             Compare duração, carga horária, peso, matrícula equalizada e valor recebido, de qualquer instituição da rede (o IFSul vem primeiro). Em cada bloco, escolha a instituição, o câmpus e o curso.
           </p>

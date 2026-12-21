@@ -1,4 +1,5 @@
 import { destaqueNaFrente } from "@/lib/destaque";
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import type { NivelPnp, Prisma } from "@prisma/client";
 import { prisma } from "@/server/db/prisma";
 import { TABLE_MAX_WIDTH } from "@/lib/layoutWidths";
@@ -66,11 +67,13 @@ export default async function PnpOrcamentoPage({ searchParams }: { searchParams:
     <div className="flex flex-col gap-2">
       <AbasPnp ativa="orcamento" />
       <h1 className="pt-3 text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Dados da PNP: orçamento</h1>
-      <p className="text-neutral-600 dark:text-neutral-400">
+      <ComoLerEstaTela>
+        <p className="text-neutral-600 dark:text-neutral-400">
         O painel &quot;Dados Orçamentários&quot; da PNP: dotação, execução, restos a pagar e descentralizações, e os gastos por
         matrícula equivalente, de 2013 a 2025, por instituição, região, estado e rede. Não existe por câmpus. É o orçamento como a
         PNP registra a execução, não a matriz de distribuição da MDO.
       </p>
+      </ComoLerEstaTela>
     </div>
   );
   if (fontes.length === 0) {

@@ -64,6 +64,7 @@ export function montarExemplos(d: DadosDosExemplos): Record<string, string> {
   if (d.ciclosDaQuartaFase !== null) e["/conferencia/quarta-fase"] = `São ${int(d.ciclosDaQuartaFase)} ciclos do IFSul na planilha, cada um refeito coluna a coluna ao lado do que o arquivo traz.`;
   if (turma && turma.alunos > 0) {
     e["/consulta/valor-do-aluno"] = `${turma.curso}, em ${VA}: ${reais(turma.valor)} ÷ ${int(turma.alunos)} alunos = ${reais(turma.valor / turma.alunos)} por aluno, em ${ano}.`;
+    e["/cursos"] = e["/consulta/valor-do-aluno"];
   }
   if (matriz !== null) {
     e["/consulta"] = `${VA} recebe ${reais(matriz)} de Funcionamento em ${ano}.${turmas && turmas.retidas > 0 ? ` Desse valor, ${reais(turmas.valorRetidas)} vêm de ${int(turmas.retidas)} turmas já encerradas, com alunos retidos.` : ""}`;

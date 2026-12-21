@@ -4,13 +4,15 @@ import type { Marca } from "@/components/Marcacoes";
 
 /**
  * O menu do sistema, num lugar só: o cabeçalho (`SiteNav`) e a página inicial leem daqui, para o texto de cada tela não
- * divergir. Reorganizado em 2026-11-04 por perguntas (revisão do sistema: "tenho dificuldade de me achar"). O resto foi para
+ * divergir. O cabeçalho mostra uma área por nome e, abaixo, as telas da área aberta como abas.
  * "Mais", e nenhuma tela saiu. Em 2026-11-06, "E se...?" virou "Simulações" e passou a juntar tudo o que se pode alterar para ver como ficaria. Em 2026-11-07, "Posso confiar?" entrou em "Como funciona". Ainda em 2026-11-07, o menu passou a três tipos de tela: Consultas (os números como estão), Simulações (o que se pode alterar) e Informações (como funciona, conferências e dados de origem); "Quanto recebemos?", "Mais" e "Como funciona" deixaram de existir como grupos.
  */
 
 export interface ItemMenu {
   href: string;
   rotulo: string;
+  /** Nome curto, para a aba do cabeçalho. */
+  curto?: string;
   /** Uma frase, em linguagem de quem não é de TI: o que se faz nesta tela. */
   descricao: string;
   /** Tela que ainda não está pronta: aparece só para o super-admin (ex.: a distribuição entre câmpus, à espera da regra interna). */
@@ -28,6 +30,8 @@ export interface ItemMenu {
 export interface GrupoMenu {
   id: string;
   rotulo: string;
+  /** A tela que o nome da área abre no menu (quando o perfil a vê; senão, a primeira visível). */
+  entrada: string;
   /** Pergunta que o grupo responde, mostrada na página inicial. */
   pergunta: string;
   /** Não entra nos quadros da página inicial, que mostra só as perguntas principais e a ajuda. */
@@ -37,34 +41,156 @@ export interface GrupoMenu {
 
 const GRUPOS: GrupoMenu[] = [
   {
-    id: "consultas",
-    rotulo: "Consultas",
-    pergunta: "Os números como estão: quanto cada instituição, câmpus e curso recebe, o que mudou de um ano para o outro e os dados de origem.",
+    id: "recebemos",
+    rotulo: "Quanto recebemos",
+    entrada: "/consulta",
+    pergunta: "Quanto cada instituição, câmpus e curso recebe, e o que mudou de um ano para o outro.",
     itens: [
       {
         href: "/consulta",
         rotulo: "Valor por instituição, câmpus e curso",
+        curto: "Por câmpus e curso",
         descricao: "Quanto cada instituição, câmpus e curso recebe no bloco Funcionamento, com a conta de cada coluna.",
       },
       {
         href: "/comparativo",
         rotulo: "Comparativo entre anos",
+        curto: "Entre anos",
         descricao: "O que mudou de 2026 para 2027, bloco a bloco, com a explicação do que ocorreu.",
-      },
-      {
-        href: "/consulta/comparar",
-        rotulo: "Comparar cursos entre câmpus",
-        descricao: "O mesmo curso em câmpus diferentes, lado a lado.",
-      },
-      {
-        href: "/consulta/valor-do-aluno",
-        rotulo: "Quanto vale um aluno",
-        descricao: "Para cada curso de um câmpus: o valor de um aluno e a conta turma a turma.",
       },
       {
         href: "/evasao",
         rotulo: "Perda por evasão",
         descricao: "Quanto cada instituição, câmpus e curso deixa de receber por causa da evasão.",
+        somenteAdmin: true,
+      },
+    ],
+  },
+  {
+    id: "cursos",
+    rotulo: "Cursos",
+    entrada: "/cursos",
+    pergunta: "Quanto vale cada curso e cada aluno, hoje e em um curso novo.",
+    itens: [
+      {
+        href: "/cursos",
+        rotulo: "Cursos do câmpus",
+        curto: "No câmpus",
+        descricao: "Para cada curso do câmpus: alunos, valor no ano, quanto vale um aluno e o mesmo curso nos outros câmpus.",
+        abas: ["/consulta/valor-do-aluno"],
+      },
+      {
+        href: "/consulta/curso",
+        rotulo: "Quanto vale um curso",
+        curto: "Curso novo",
+        descricao: "Três abas: quanto vale um curso (peso e carga horária), quanto um curso novo rende ano a ano, e o integrado em 3 ou 4 anos.",
+        abas: ["/simulador/novo-curso", "/simulador/curso"],
+      },
+      {
+        href: "/consulta/comparar",
+        rotulo: "Comparar cursos entre câmpus",
+        curto: "Comparar câmpus",
+        descricao: "O mesmo curso em câmpus diferentes, lado a lado.",
+      },
+    ],
+  },
+  {
+    id: "simular",
+    rotulo: "Simular",
+    entrada: "/simulador/projecao",
+    pergunta: "O que muda com cursos novos, evasão e indicadores.",
+    itens: [
+      {
+        href: "/simulador/projecao",
+        rotulo: "Cenários: matrícula e matriz projetadas",
+        curto: "Cenários",
+        descricao: "Quantos alunos teremos e quanto a matriz repassa nos próximos anos, com as turmas de hoje, os cursos novos e os que deixam de ser ofertados.",
+        marca: "ddi",
+      },
+      {
+        href: "/simulador/alternativas",
+        rotulo: "Onde o câmpus pode ganhar",
+        curto: "Onde ganhar",
+        descricao: "Três abas: comparar alternativas (curso novo, FIC, RAP, evasão, vagas), ideias de cursos e horas não pagas, e indicadores e evasão.",
+        abas: ["/simulador/oportunidades", "/simulador"],
+      },
+    ],
+  },
+  {
+    id: "distribuicao",
+    rotulo: "Distribuição",
+    entrada: "/simulador/distribuicao",
+    pergunta: "Como o valor do instituto se divide entre os câmpus.",
+    itens: [
+      {
+        href: "/simulador/distribuicao",
+        rotulo: "Distribuição entre câmpus",
+        descricao: "A proposta oficial da Reitoria para 2027, câmpus a câmpus, e os anos seguintes com 90%: mude o total, a regra e o número de alunos.",
+        marca: "interno",
+      },
+    ],
+  },
+  {
+    id: "orcamentos",
+    rotulo: "Outros orçamentos",
+    entrada: "/orcamento-da-uniao",
+    pergunta: "União, Estado, município e emendas.",
+    itens: [
+      {
+        href: "/orcamento-da-uniao",
+        rotulo: "Orçamento da União (LOA)",
+        curto: "União",
+        descricao: "O IFSul na LOA e no PLOA, ação por ação, as emendas e a execução por câmpus.",
+        somenteAdmin: true,
+      },
+      {
+        href: "/orcamento-do-estado",
+        rotulo: "Orçamento do Estado do RS",
+        curto: "Estado do RS",
+        descricao: "Quanto o Estado arrecada e gasta, por área (educação, saúde, segurança), o projeto de 2027 e a série desde 2015.",
+        somenteAdmin: true,
+        marca: "estadual",
+      },
+      {
+        href: "/orcamento-municipal",
+        rotulo: "Orçamento de Venâncio Aires",
+        curto: "Venâncio Aires",
+        descricao: "O orçamento do município: o projeto de 2027, o que já foi gasto por área e as emendas impositivas dos vereadores.",
+        somenteDoCampus: "CAMPUS VENÂNCIO AIRES",
+        marca: "municipal",
+      },
+      {
+        href: "/emendas",
+        rotulo: "Emendas na Rede Federal",
+        curto: "Emendas",
+        descricao: "As emendas apresentadas ao orçamento para os Institutos Federais, CEFETs e Colégio Pedro II, e a prestação de contas das emendas do IFSul por câmpus, desde 2017.",
+        somenteAdmin: true,
+        abas: ["/emendas", "/emendas/prestacao-de-contas"],
+      },
+    ],
+  },
+  {
+    id: "dados",
+    rotulo: "Dados e conferência",
+    entrada: "/situacao-dos-dados",
+    pergunta: "De onde vêm os dados e se os números conferem com a fonte oficial.",
+    itens: [
+      {
+        href: "/situacao-dos-dados",
+        rotulo: "Situação dos dados",
+        descricao: "O que está conferido, o que precisa de revisão e o que é estimativa.",
+      },
+      {
+        href: "/conferencia/quarta-fase",
+        rotulo: "Matrícula Total, como na planilha da 4ª fase",
+        curto: "Planilha da 4ª fase",
+        descricao: "A planilha da 4ª fase da MDO refeita coluna a coluna, turma a turma, e comparada com o arquivo.",
+        marca: "ddi",
+      },
+      {
+        href: "/conferencia",
+        rotulo: "Conferência de cálculo",
+        descricao: "IEA, RAP, IAPL e o Funcionamento dos câmpus de cada instituição, refeitos e comparados com o que a MDO publicou.",
         somenteAdmin: true,
       },
       {
@@ -80,98 +206,6 @@ const GRUPOS: GrupoMenu[] = [
         somenteAdmin: true,
       },
       {
-        href: "/orcamento-da-uniao",
-        rotulo: "Orçamento da União (LOA)",
-        descricao: "O IFSul na LOA e no PLOA, ação por ação, as emendas e a execução por câmpus.",
-        somenteAdmin: true,
-      },
-      {
-        href: "/orcamento-do-estado",
-        rotulo: "Orçamento do Estado do RS",
-        descricao: "Quanto o Estado arrecada e gasta, por área (educação, saúde, segurança), o projeto de 2027 e a série desde 2015.",
-        somenteAdmin: true,
-        marca: "estadual",
-      },
-      {
-        href: "/orcamento-municipal",
-        rotulo: "Orçamento de Venâncio Aires",
-        descricao: "O orçamento do município: o projeto de 2027, o que já foi gasto por área e as emendas impositivas dos vereadores.",
-        somenteDoCampus: "CAMPUS VENÂNCIO AIRES",
-        marca: "municipal",
-      },
-      {
-        href: "/emendas",
-        rotulo: "Emendas na Rede Federal",
-        descricao: "As emendas apresentadas ao orçamento para os Institutos Federais, CEFETs e Colégio Pedro II, e a prestação de contas das emendas do IFSul por câmpus, desde 2017.",
-        somenteAdmin: true,
-        abas: ["/emendas", "/emendas/prestacao-de-contas"],
-      },
-    ],
-  },
-  {
-    id: "simulacoes",
-    rotulo: "Simulações",
-    pergunta: "Tudo o que se pode alterar para ver como ficaria: cursos novos, cursos que param, a matrícula e a matriz projetadas, a evasão, os indicadores e a distribuição entre câmpus.",
-    itens: [
-      {
-        href: "/consulta/curso",
-        rotulo: "Quanto vale um curso",
-        descricao: "Três abas: quanto vale um curso (peso e carga horária), quanto um curso novo rende ano a ano, e o integrado em 3 ou 4 anos.",
-        abas: ["/simulador/novo-curso", "/simulador/curso"],
-      },
-      {
-        href: "/simulador/projecao",
-        rotulo: "Cenários: matrícula e matriz projetadas",
-        descricao: "Quantos alunos teremos e quanto a matriz repassa nos próximos anos, com as turmas de hoje, os cursos novos e os que deixam de ser ofertados.",
-        marca: "ddi",
-      },
-      {
-        href: "/simulador/alternativas",
-        rotulo: "Onde o câmpus pode ganhar",
-        descricao: "Três abas: comparar alternativas (curso novo, FIC, RAP, evasão, vagas), ideias de cursos e horas não pagas, e indicadores e evasão.",
-        abas: ["/simulador/oportunidades", "/simulador"],
-      },
-      {
-        href: "/simulador/distribuicao",
-        rotulo: "Distribuição entre câmpus",
-        descricao: "A proposta oficial da Reitoria para 2027, câmpus a câmpus, e os anos seguintes com 90%: mude o total, a regra e o número de alunos.",
-        marca: "interno",
-      },
-    ],
-  },
-  {
-    id: "informacoes",
-    rotulo: "Informações",
-    pergunta: "Como a matriz é calculada, para que serve cada tela, se os números conferem com a fonte oficial e de onde vêm os dados.",
-    itens: [
-      {
-        href: "/conferencia/quarta-fase",
-        rotulo: "Matrícula Total, como na planilha da 4ª fase",
-        descricao: "A planilha da 4ª fase da MDO refeita coluna a coluna, turma a turma, e comparada com o arquivo.",
-        marca: "ddi",
-      },
-      {
-        href: "/situacao-dos-dados",
-        rotulo: "Situação dos dados",
-        descricao: "O que está conferido, o que precisa de revisão e o que é estimativa.",
-      },
-      {
-        href: "/como-funciona",
-        rotulo: "Como a matriz é calculada",
-        descricao: "O manual: como a matriz reparte o orçamento, bloco a bloco.",
-      },
-      {
-        href: "/como-funciona/telas",
-        rotulo: "Guia das telas",
-        descricao: "O que cada tela do sistema responde, como usar e que cuidado ter ao ler os números.",
-      },
-      {
-        href: "/conferencia",
-        rotulo: "Conferência de cálculo",
-        descricao: "IEA, RAP, IAPL e o Funcionamento dos câmpus de cada instituição, refeitos e comparados com o que a MDO publicou.",
-        somenteAdmin: true,
-      },
-      {
         href: "/dados-importados",
         rotulo: "Dados importados",
         descricao: "Cada arquivo carregado, de que fonte, de que data e quantas linhas.",
@@ -182,6 +216,24 @@ const GRUPOS: GrupoMenu[] = [
         rotulo: "Peso por curso",
         descricao: "O peso que a MDO aplicou a cada curso, com a fonte de cada linha.",
         somenteAdmin: true,
+      },
+    ],
+  },
+  {
+    id: "ajuda",
+    rotulo: "Ajuda",
+    entrada: "/como-funciona",
+    pergunta: "Como a matriz é calculada e para que serve cada tela.",
+    itens: [
+      {
+        href: "/como-funciona",
+        rotulo: "Como a matriz é calculada",
+        descricao: "O manual: como a matriz reparte o orçamento, bloco a bloco.",
+      },
+      {
+        href: "/como-funciona/telas",
+        rotulo: "Guia das telas",
+        descricao: "O que cada tela do sistema responde, como usar e que cuidado ter ao ler os números.",
       },
     ],
   },

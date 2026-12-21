@@ -34,24 +34,14 @@ describe("menu", () => {
     for (const g of GRUPOS_MENU) for (const i of g.itens) expect(i.descricao.length).toBeGreaterThan(20);
   });
 
-  it("o simulador do integrado de 3 ou 4 anos é aba de Quanto vale um curso, no grupo Simulações", () => {
-    const melhorar = GRUPOS_MENU.find((g) => g.id === "simulacoes")!;
-    expect(melhorar.itens.some((i) => i.abas?.includes("/simulador/curso"))).toBe(true);
-  });
-
-  it("as perguntas têm duas telas cada e Simulações junta tudo o que se altera; o perfil padrão não vê as telas técnicas de Mais; a distribuição aparece para todos os perfis", async () => {
+  it("o menu tem sete áreas, cada uma abrindo uma tela sua, e o perfil padrão não vê as telas técnicas", async () => {
     const { gruposVisiveis } = await import("@/lib/menu");
-    const ids = (papel: "PADRAO" | "ADMIN" | "SUPER_ADMIN") => gruposVisiveis(papel).map((g) => g.id);
+    const areas = ["recebemos", "cursos", "simular", "distribuicao", "orcamentos", "dados", "ajuda"];
+    expect(GRUPOS_MENU.map((g) => g.id)).toEqual(areas);
+    for (const g of GRUPOS_MENU) expect(g.itens.map((i) => i.href)).toContain(g.entrada);
+    // Sem tela de outros orçamentos liberada, a área some para o perfil padrão.
+    expect(gruposVisiveis("PADRAO").map((g) => g.id)).toEqual(areas.filter((a) => a !== "orcamentos"));
     const itens = (papel: "PADRAO" | "ADMIN" | "SUPER_ADMIN") => gruposVisiveis(papel).flatMap((g) => g.itens.map((i) => i.href));
-    const principais = ["consultas", "simulacoes", "informacoes"];
-    expect(ids("PADRAO")).toEqual(principais);
-    expect(ids("ADMIN")).toEqual(principais);
-    const doGrupo = (id: string, papel: "PADRAO" | "ADMIN") => gruposVisiveis(papel).find((g) => g.id === id)!.itens.map((i) => i.href).sort();
-    expect(doGrupo("consultas", "PADRAO")).toEqual(["/comparativo", "/consulta", "/consulta/comparar", "/consulta/valor-do-aluno"]);
-    expect(doGrupo("informacoes", "PADRAO")).toEqual(["/como-funciona", "/como-funciona/telas", "/conferencia/quarta-fase", "/situacao-dos-dados"]);
-    expect(doGrupo("consultas", "ADMIN")).toHaveLength(10);
-    expect(doGrupo("informacoes", "ADMIN")).toHaveLength(7);
-    expect(GRUPOS_MENU.find((g) => g.id === "simulacoes")!.itens.map((i) => i.href).sort()).toEqual(["/consulta/curso", "/simulador/alternativas", "/simulador/distribuicao", "/simulador/projecao"]);
     expect(itens("PADRAO")).not.toContain("/evasao");
     expect(itens("ADMIN")).toContain("/evasao");
     expect(itens("PADRAO")).toContain("/situacao-dos-dados");
@@ -72,6 +62,7 @@ describe("menu", () => {
   });
 
   it("marca o item de endereço mais longo, não o prefixo", () => {
+    expect(itemAtivo("/consulta/valor-do-aluno")?.href).toBe("/cursos");
     // "/simulador/curso" e "/simulador/novo-curso" são abas de "Quanto vale um curso".
     expect(itemAtivo("/simulador/curso")?.href).toBe("/consulta/curso");
     expect(itemAtivo("/simulador/novo-curso")?.href).toBe("/consulta/curso");
@@ -80,7 +71,6 @@ describe("menu", () => {
     expect(itemAtivo("/simulador")?.href).toBe("/simulador/alternativas");
     expect(itemAtivo("/simulador/oportunidades")?.href).toBe("/simulador/alternativas");
     expect(itemAtivo("/simulador/projecao")?.href).toBe("/simulador/projecao");
-    expect(itemAtivo("/consulta/valor-do-aluno")?.href).toBe("/consulta/valor-do-aluno");
     expect(itemAtivo("/consulta")?.href).toBe("/consulta");
     expect(itemAtivo("/")?.href).toBe("/");
     expect(itemAtivo("/admin/inicio")).toBeNull();

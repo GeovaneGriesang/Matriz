@@ -30,61 +30,32 @@ export const ABAS_UM_CURSO: Aba[] = [
   { href: "/simulador/curso", rotulo: "Integrado: 3 ou 4 anos", descricao: "o repasse e a rotina (horas por dia, turnos, salas e professores) em 3 ou em 4 anos" },
 ];
 
-const GRUPOS: { rotulo: string; abas: Aba[] }[] = [
-  { rotulo: "Onde o câmpus pode ganhar", abas: ABAS_ONDE_GANHAR },
-  { rotulo: "Quanto vale um curso", abas: ABAS_UM_CURSO },
-  { rotulo: "Cenários: matrícula e matriz projetadas", abas: [{ href: "/simulador/projecao", rotulo: "Cenários: matrícula e matriz projetadas", descricao: "" }] },
-  { rotulo: "Distribuição entre câmpus", abas: [{ href: "/simulador/distribuicao", rotulo: "Distribuição entre câmpus", descricao: "" }] },
-];
-
-const classe = (ativa: boolean) =>
-  `rounded-md px-3 py-1.5 text-sm font-medium ${
-    ativa ? "bg-if-green text-white" : "text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800"
-  }`;
-
-/** As telas do grupo Simulações do menu, repetidas no topo de cada uma para não ser preciso voltar ao menu. */
+/** As abas de dentro de uma tela ("Curso novo" e "Onde ganhar"), abaixo do título. */
 export function SubmenuSimulador() {
   const pathname = usePathname();
   const busca = useSearchParams();
-  const grupoAtivo = GRUPOS.find((g) => g.abas.some((a) => a.href === pathname));
+  const abas = [ABAS_UM_CURSO, ABAS_ONDE_GANHAR].find((g) => g.some((a) => a.href === pathname));
+  if (!abas) return null;
   // Só as abas do mesmo curso levam a escolha junto; nas outras, cada aba tem filtros próprios.
-  const naMesmaEscolha = grupoAtivo?.abas === ABAS_UM_CURSO;
   const levar = new URLSearchParams();
-  if (naMesmaEscolha) for (const p of ["ano", "instituicao", "campus", "curso"]) { const v = busca.get(p); if (v) levar.set(p, v); }
+  if (abas === ABAS_UM_CURSO) for (const p of ["ano", "instituicao", "campus", "curso"]) { const v = busca.get(p); if (v) levar.set(p, v); }
   const sufixo = levar.toString() ? `?${levar.toString()}` : "";
   return (
-    <div className="flex flex-col gap-2 border-b border-neutral-200 pb-3 dark:border-neutral-800">
-      <div className="flex flex-wrap gap-1">
-        {GRUPOS.map((g) => {
-          const ativa = g === grupoAtivo;
-          return (
-            <Link key={g.rotulo} href={g.abas[0]?.href ?? "/simulador"} aria-current={ativa ? "page" : undefined} className={classe(ativa)}>
-              {g.rotulo}
-            </Link>
-          );
-        })}
-      </div>
-      {grupoAtivo && grupoAtivo.abas.length > 1 && (
-        <div className="flex flex-col gap-1 rounded-lg border border-if-green/30 bg-if-green/5 p-2">
-          <div className="flex flex-wrap gap-1">
-            {grupoAtivo.abas.map((a) => {
-              const ativa = a.href === pathname;
-              return (
-                <Link
-                  key={a.href}
-                  href={`${a.href}${sufixo}`}
-                  aria-current={ativa ? "page" : undefined}
-                  title={a.descricao}
-                  className={`rounded-md px-3 py-1 text-sm ${ativa ? "bg-white font-semibold text-if-green shadow-sm dark:bg-neutral-900" : "text-neutral-600 hover:bg-white/70 dark:text-neutral-400 dark:hover:bg-neutral-900"}`}
-                >
-                  {a.rotulo}
-                </Link>
-              );
-            })}
-          </div>
-          <span className="px-1 text-xs text-neutral-500 dark:text-neutral-400">{grupoAtivo.abas.find((a) => a.href === pathname)?.descricao}</span>
-        </div>
-      )}
+    <div className="flex flex-wrap gap-1">
+      {abas.map((a) => {
+        const ativa = a.href === pathname;
+        return (
+          <Link
+            key={a.href}
+            href={`${a.href}${sufixo}`}
+            aria-current={ativa ? "page" : undefined}
+            title={a.descricao}
+            className={`rounded-md px-3 py-1 text-sm ${ativa ? "bg-neutral-200 font-semibold text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100" : "text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100"}`}
+          >
+            {a.rotulo}
+          </Link>
+        );
+      })}
     </div>
   );
 }

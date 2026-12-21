@@ -48,8 +48,8 @@ export default async function QuartaFasePage({ searchParams }: { searchParams: P
     <div className="flex flex-col gap-2">
       <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Conferência da 4ª fase: a Matrícula Total, coluna a coluna</h1>
       <AvisoPedidoDaDdi>A planilha da 4ª fase, a mesma que sai do Forplan, refeita pelo sistema turma a turma, para conferir que o sistema usa os dados certos.</AvisoPedidoDaDdi>
-      <p className="text-neutral-600 dark:text-neutral-400">A planilha da 4ª fase refeita pelo sistema e comparada com o que o Excel gravou, para conferir sem abrir o Excel.</p>
       <ComoLerEstaTela>
+        <p className="text-neutral-600 dark:text-neutral-400">A planilha da 4ª fase refeita pelo sistema e comparada com o que o Excel gravou, para conferir sem abrir o Excel.</p>
         <p>
           A 4ª fase da MDO (&quot;Checagem de Matrículas Totais&quot;) é a planilha em que cada instituição confere a Matrícula Total de cada turma, a base de tudo o que a matriz distribui. Esta tela carrega essa planilha e refaz <strong>todas as colunas calculadas</strong>, com as mesmas fórmulas do Excel, e mostra ao lado o que o arquivo traz e se os dois números são iguais.
         </p>

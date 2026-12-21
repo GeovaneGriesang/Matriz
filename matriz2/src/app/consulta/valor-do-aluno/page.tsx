@@ -1,4 +1,5 @@
 import { destaqueNaFrente, ehCampusDestaque } from "@/lib/destaque";
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import Link from "next/link";
 import { CICLO_QUE_CONTRIBUI } from "@/server/queries/cursosCampus";
 import { Fragment } from "react";
@@ -49,7 +50,8 @@ export default async function ValorDoAlunoPage({ searchParams }: { searchParams:
         ← Consulta
       </Link>
       <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Quanto vale um aluno</h1>
-      <p className="text-neutral-600 dark:text-neutral-400">
+      <ComoLerEstaTela>
+        <p className="text-neutral-600 dark:text-neutral-400">
         Para cada curso de um câmpus: quanto um aluno rende no orçamento, em reais e em percentual do orçamento do câmpus, e por
         quê. Clique no <strong>+</strong> de um curso para abrir, logo abaixo dele, as turmas e a conta de cada uma, fator por fator. Detalhes da regra em{" "}
         <Link href="/como-funciona#funcionamento" className={PROSE_LINK}>
@@ -57,6 +59,7 @@ export default async function ValorDoAlunoPage({ searchParams }: { searchParams:
         </Link>
         .
       </p>
+      </ComoLerEstaTela>
     </div>
   );
 

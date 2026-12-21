@@ -51,6 +51,7 @@ export default async function PrestacaoDeContasPage() {
       />
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Emendas no IFSul: para onde foi cada uma</h1>
+        <ComoLerEstaTela>
         <p className="text-neutral-600 dark:text-neutral-400">
           A prestação de contas das emendas parlamentares que o IFSul executou{anos.length ? ` de ${anos[0]} a ${anos[anos.length - 1]}` : ""}: quem destinou, em qual câmpus o dinheiro foi
           gasto, em qual ação e quanto foi empenhado e pago. Veja também as{" "}
@@ -59,6 +60,7 @@ export default async function PrestacaoDeContasPage() {
           </Link>
           .
         </p>
+      </ComoLerEstaTela>
       </div>
 
       <ComoLerEstaTela>

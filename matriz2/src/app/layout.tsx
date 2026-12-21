@@ -7,7 +7,6 @@ import { SiteFooter } from "@/components/brand/SiteFooter";
 import { ChatDaTela, ChatProvider } from "@/components/chat/ChatDaTela";
 import { getAdminSession } from "@/server/auth/session";
 import { idDoModeloPara, rotuloDoModelo } from "@/lib/chat/modelo";
-import { FerramentasDeSaida } from "@/components/FerramentasDeSaida";
 import { ConfiguracoesProvider } from "@/components/configuracoes/ConfiguracoesSalvas";
 
 const openSans = Open_Sans({
@@ -47,7 +46,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <ChatProvider>
           <ConfiguracoesProvider>
           <SiteHeader />
-          {usuario && <FerramentasDeSaida />}
           <div className="flex-1">{children}</div>
           <SiteFooter />
           {comChat && <ChatDaTela modelo={rotuloDoModelo(idDoModeloPara(podeUsarGemini(usuario.papel)))} />}

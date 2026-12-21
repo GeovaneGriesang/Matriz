@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { prisma } from "@/server/db/prisma";
 import { PROSE_LINK, TABLE_MAX_WIDTH } from "@/lib/layoutWidths";
 import { requireAcessoPlenoOrRedirect } from "@/server/auth/session";
@@ -73,9 +74,11 @@ export default async function OrcamentoDaUniaoPage() {
     return (
       <main className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-col gap-4 px-6 py-12 lg:px-12`}>
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Orçamento da União do IFSul</h1>
+        <ComoLerEstaTela>
         <p className="text-neutral-600 dark:text-neutral-400">
           Ainda não foi carregado. Rode <code>npm run carregar:orcamento-loa</code>.
         </p>
+      </ComoLerEstaTela>
       </main>
     );
   }
@@ -209,10 +212,12 @@ export default async function OrcamentoDaUniaoPage() {
       <ContextoDaTela texto={textoParaOChat} />
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Orçamento da União do IFSul (LOA, PLOA e emendas)</h1>
+        <ComoLerEstaTela>
         <p className="text-neutral-600 dark:text-neutral-400">
           A matriz distribui um valor que o Congresso já aprovou na Lei Orçamentária Anual (LOA). Aqui está esse valor para o IFSul, ação por ação, como o
           governo o propôs (PLOA) e como o Congresso o aprovou (LOA), mais as emendas parlamentares. A fonte de cada número aparece junto dele.
         </p>
+      </ComoLerEstaTela>
         <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100">
           <strong>A LOA e o PLOA vão só até a instituição e o estado</strong> (o localizador de cada ação é "No Estado do Rio Grande do Sul"). Não existe valor por
           câmpus nesses documentos: não dá para confirmar por eles, por exemplo, se os R$ 700 mil de um câmpus novo foram pagos. O valor por câmpus fica em{" "}
