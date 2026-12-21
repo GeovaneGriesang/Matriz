@@ -22,7 +22,7 @@ const n = (v: unknown) => Number(v ?? 0);
 const data = (d: Date | null) => (d ? d.toISOString().slice(0, 7).split("-").reverse().join("/") : "-");
 
 export default async function CursosPage({ searchParams }: { searchParams: Promise<Busca> }) {
-  await requireAcessoPlenoOrRedirect("/cursos");
+  const superAdmin = (await requireAcessoPlenoOrRedirect("/cursos")).papel === "SUPER_ADMIN";
   const params = await searchParams;
   const ano = Number(params.ano) || 2027;
 
@@ -31,7 +31,7 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
       <header className="flex flex-col gap-4">
         <h1 className="text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">Cursos</h1>
       </header>
-      <DoCampus params={params} ano={ano} />
+      <DoCampus params={params} ano={ano} superAdmin={superAdmin} />
     </main>
   );
 }
@@ -47,7 +47,7 @@ function Ajuda({ children }: { children: React.ReactNode }) {
 
 const CABECALHO = "border-b border-neutral-300 text-left text-xs text-neutral-500 dark:border-neutral-700";
 
-async function DoCampus({ params, ano }: { params: Busca; ano: number }) {
+async function DoCampus({ params, ano, superAdmin }: { params: Busca; ano: number; superAdmin: boolean }) {
   const instituicoes = await prisma.instituicao.findMany({ orderBy: { sigla: "asc" }, select: { id: true, sigla: true, nome: true } }).then((l) => destaqueNaFrente(l, (i) => i.sigla));
   const instituicao = instituicoes.find((i) => i.sigla === (params.instituicao ?? "IFSUL")) ?? instituicoes[0];
   if (!instituicao) return <p className="text-neutral-600">Nenhum dado carregado.</p>;
@@ -183,9 +183,11 @@ async function DoCampus({ params, ano }: { params: Busca; ano: number }) {
                             </table>
                           )}
                         </div>
-                        <Link href={`/consulta/valor-do-aluno?ano=${ano}&instituicao=${encodeURIComponent(instituicao.sigla)}&campus=${campus.id}`} className="self-start text-xs text-neutral-500 underline">
-                          Ver a conta fator por fator
-                        </Link>
+                        {superAdmin && (
+                          <Link href={`/consulta/valor-do-aluno?ano=${ano}&instituicao=${encodeURIComponent(instituicao.sigla)}&campus=${campus.id}`} className="self-start text-xs text-neutral-500 underline">
+                            Ver a conta fator por fator
+                          </Link>
+                        )}
                       </div>
                     }
                   />

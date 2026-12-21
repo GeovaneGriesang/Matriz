@@ -81,8 +81,8 @@ export function ExplicacaoBlocos({ bloco, exemplo }: { bloco: string; exemplo: E
               <>
                 {" "}
                 Só {nomeCampus} recebe {reais.format(e.campus.funcionamento)}; para ver a conta de cada curso dele, abra{" "}
-                <Link href="/consulta/valor-do-aluno" className={PROSE_LINK}>
-                  Quanto vale um aluno
+                <Link href="/cursos" className={PROSE_LINK}>
+                  Cursos do câmpus
                 </Link>
                 .
               </>

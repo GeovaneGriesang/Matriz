@@ -152,8 +152,8 @@ export default async function ComoFuncionaPage() {
           menor entre a do ciclo e a da matriz (nos ciclos de até um ano, é a da matriz), e o ICQA é 1 para o aluno regular,
           0,5 para o retido dentro do prazo (que ainda conta só 182,5 dias) e 0 para o jubilado. Esta regra reproduz, ao centavo,
           os 1.352 ciclos do IFSul de 2027. Para ver a conta de cada turma, abra{" "}
-          <Link href="/consulta/valor-do-aluno" className={PROSE_LINK}>
-            Quanto vale um aluno
+          <Link href="/cursos" className={PROSE_LINK}>
+            Cursos do câmpus
           </Link>
           ; para comparar formas de ofertar um curso (por exemplo 3 ou 4 anos), o{" "}
           <Link href="/simulador/curso" className={PROSE_LINK}>

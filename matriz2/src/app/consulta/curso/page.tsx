@@ -326,8 +326,8 @@ export default async function QuantoValeUmCursoPage({ searchParams }: { searchPa
               Integrado: 3 ou 4 anos
             </Link>
             . Para o valor real de cada curso de um câmpus, veja{" "}
-            <Link href="/consulta/valor-do-aluno" className={PROSE_LINK}>
-              Quanto vale um aluno
+            <Link href="/cursos" className={PROSE_LINK}>
+              Cursos do câmpus
             </Link>
             .
           </Termo>

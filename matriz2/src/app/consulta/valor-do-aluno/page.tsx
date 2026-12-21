@@ -7,7 +7,8 @@ import { NOME_DAS_TURMAS_RETIDAS, explicacaoDasTurmasRetidas, turmaEncerradaAnte
 import { PainelConfianca } from "@/components/Confianca";
 import { prisma } from "@/server/db/prisma";
 import { PROSE_LINK, TABLE_MAX_WIDTH } from "@/lib/layoutWidths";
-import { requireAcessoPlenoOrRedirect } from "@/server/auth/session";
+import { requireAdminOrRedirect } from "@/server/auth/session";
+import { redirect } from "next/navigation";
 import { SeletorDeContexto } from "@/components/SeletorDeContexto";
 import { analisarCiclo, periodoDoCiclo, type AnaliseAluno } from "@/lib/mdo/valorAluno";
 import { LinhaDeCurso } from "./LinhaDeCurso";
@@ -33,7 +34,8 @@ const dataCurta = (d: Date | null) => (d ? d.toISOString().slice(0, 10).split("-
 const n = (v: unknown) => Number(v ?? 0);
 
 export default async function ValorDoAlunoPage({ searchParams }: { searchParams: Promise<Busca> }) {
-  await requireAcessoPlenoOrRedirect("/consulta/valor-do-aluno");
+  // Substituída por "Cursos do câmpus"; a conta fator por fator fica só com o super-admin.
+  if ((await requireAdminOrRedirect("/consulta/valor-do-aluno")).papel !== "SUPER_ADMIN") redirect("/cursos");
   const params = await searchParams;
   const ano = Number(params.ano) || 2027;
   const sigla = params.instituicao ?? "IFSUL";

@@ -18,8 +18,8 @@ const MATRICULA_TOTAL = (
   <>
     a soma da Matrícula Total dos ciclos (turmas): alunos × ICQA × peso do curso × (carga horária ÷ 800) × (dias do ciclo no ano-base ÷
     dias do ciclo), como a MDO publica na 6ª fase. A conta turma a turma está em{" "}
-    <Link href="/consulta/valor-do-aluno" className={PROSE_LINK}>
-      Quanto vale um aluno
+    <Link href="/cursos" className={PROSE_LINK}>
+      Cursos do câmpus
     </Link>
   </>
 );

@@ -388,8 +388,8 @@ export default async function ConsultaPage({ searchParams }: { searchParams: Pro
             Comparar cursos entre câmpus
           </Link>
           . Para o valor de um aluno de cada curso, use{" "}
-          <Link href={`/consulta/valor-do-aluno?ano=${ano}`} className={PROSE_LINK}>
-            Quanto vale um aluno
+          <Link href={`/cursos?ano=${ano}`} className={PROSE_LINK}>
+            Cursos do câmpus
           </Link>
           . Os dois estão na área Cursos do menu.
         </p>
