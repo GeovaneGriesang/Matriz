@@ -39,6 +39,7 @@ export default async function Home() {
         <h1 className="text-3xl font-semibold text-neutral-900 dark:text-neutral-100">
           Matriz Orçamentária RFEPCT
         </h1>
+        <p className="-mt-4 text-sm text-neutral-500 dark:text-neutral-400">(Rede Federal de Educação Profissional, Científica e Tecnológica)</p>
         <p className="text-lg text-neutral-600 dark:text-neutral-400">
           Sistema de acompanhamento orçamentário com foco no IFSul.
         </p>

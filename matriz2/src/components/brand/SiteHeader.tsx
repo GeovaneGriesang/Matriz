@@ -33,8 +33,9 @@ export async function SiteHeader() {
       <div className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-wrap items-center gap-3`}>
         <Link href="/" className="flex items-center gap-3">
           <InstitutoFederalMark size={32} />
-          <span className="text-sm font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
-            Matriz Orçamentária RFEPCT
+          <span className="flex flex-col">
+            <span className="text-sm font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">Matriz Orçamentária RFEPCT</span>
+            <span className="text-[11px] leading-tight text-neutral-500 dark:text-neutral-400">(Rede Federal de Educação Profissional, Científica e Tecnológica)</span>
           </span>
         </Link>
         {acessoPleno && (
