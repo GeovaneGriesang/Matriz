@@ -1,3 +1,4 @@
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { temAcessoPleno } from "@/lib/permissoes";
 import { MARCAS, ORDEM_DAS_MARCAS, Selo } from "@/components/Marcacoes";
 import Link from "next/link";
@@ -164,14 +165,14 @@ export default async function Home() {
 
       <div className="flex flex-col gap-3 rounded-lg border border-neutral-200 bg-neutral-50 p-5 dark:border-neutral-800 dark:bg-neutral-900">
         <h2 className="font-semibold text-neutral-900 dark:text-neutral-100">De onde vêm estes números</h2>
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        <ComoLerEstaTela><p className="text-sm text-neutral-600 dark:text-neutral-400">
           Este sistema <strong>não calcula</strong> a matriz. Quem calcula é a MDO
           (mdo.iftm.edu.br), o sistema oficial da Rede Federal operado pelo IFTM, onde as 42
           instituições homologam os dados em sete etapas. Aqui os resultados já homologados são
           importados e organizados para responder perguntas que a MDO não responde: como um câmpus
           se compara a outro, o que mudou de um ano para o próximo, e quanto se deixa de receber
           por evasão.
-        </p>
+        </p></ComoLerEstaTela>
         <p className="text-sm text-neutral-600 dark:text-neutral-400">
           Todo número exibido carrega uma etiqueta dizendo de onde veio e de quando é.{" "}
           <Link href="/como-funciona" className={PROSE_LINK}>
@@ -182,7 +183,7 @@ export default async function Home() {
       </div>
 
       {semNenhumDado ? (
-        <div className="rounded-lg border border-amber-300 bg-amber-50 p-5 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <div className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           Ainda não há dados carregados. Rode{" "}
           <code className="rounded bg-amber-100 px-1 dark:bg-amber-900">npm run carregar -- 2027</code> para
           trazer a matriz de 2027 a partir das exportações da MDO.

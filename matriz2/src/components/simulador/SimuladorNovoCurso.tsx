@@ -1,5 +1,6 @@
 "use client";
 
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { EfeitoNaDistribuicaoInterna, type BaseDaDistribuicaoInterna } from "@/components/simulador/EfeitoNaDistribuicaoInterna";
 import { useMemo, useState } from "react";
 import { aplicarCampos, comoBooleano, comoNumero, comoObjeto, comoTexto, useConfiguracaoSalvavel } from "@/components/configuracoes/ConfiguracoesSalvas";
@@ -110,7 +111,7 @@ export function SimuladorNovoCurso({
   return (
     <div className="flex flex-col gap-6">
       {campusNoPiso && (
-        <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           <strong>{campus}</strong> está travado no Piso Mínimo: o Funcionamento dele é o piso, não o calculado por matrícula. Um curso
           novo só muda o que ele recebe se o calculado passar do piso.
         </p>
@@ -172,7 +173,7 @@ export function SimuladorNovoCurso({
       </section>
 
       {chTotal > teto && (
-        <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           <strong>A carga horária acima do teto não rende.</strong> A MDO conta no máximo {inteiro.format(teto)} h por aluno neste curso, e a turma
           tem {inteiro.format(chTotal)} h. Com {inteiro.format(teto)} h o repasse acumulado em {horizonte} anos seria {reais.format(noTeto.valorAcumuladoHorizonte)},
           {Math.abs(noTeto.valorAcumuladoHorizonte - r.valorAcumuladoHorizonte) < 1
@@ -229,16 +230,16 @@ export function SimuladorNovoCurso({
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-neutral-500">
+        <ComoLerEstaTela><p className="text-xs text-neutral-500">
           A linha em verde é o primeiro ano em que as {anosNoCalendario} {anosNoCalendario === 1 ? "turma está" : "turmas estão"} em andamento (regime). Antes dele o repasse cresce a cada turma nova;
           depois, só muda se mudarem as vagas, a evasão ou o valor da matrícula. A coluna Turmas pode mostrar uma a mais por pouco tempo: a turma que
           termina em fevereiro ainda conta nos meses que sobram do ano.
-        </p>
+        </p></ComoLerEstaTela>
       </section>
 
       <section className="flex flex-col gap-2 rounded-lg border border-neutral-200 bg-neutral-50 p-4 text-sm text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
         <h2 className="font-semibold text-neutral-900 dark:text-neutral-100">Como esta conta é feita</h2>
-        <p>
+        <ComoLerEstaTela><p>
           Cada turma que entra em março vira um ciclo, e a Matrícula Total dele sai da mesma regra que a MDO aplica (a que reproduz ao centavo os 1.352
           ciclos do IFSul): alunos × peso × (CH ÷ 800) × dias do ano dentro do ciclo ÷ dias do ciclo, com a CH limitada ao teto da matriz. Multiplicada
           pelo valor de uma matrícula, dá o repasse do ano. As turmas se somam até o curso chegar ao regime.
@@ -247,7 +248,7 @@ export function SimuladorNovoCurso({
           <strong>É uma estimativa.</strong> O valor da matrícula de {primeiroAno} em diante é uma hipótese (o da matriz de {base.anoDoValor}, mais o reajuste que você
           informar), porque ele muda a cada ciclo conforme o orçamento e as matrículas da rede. O repasse mede só o que o curso rende: custo de
           professor, laboratório, sala e permanência não entra.
-        </p>
+        </p></ComoLerEstaTela>
       </section>
       {distribuicaoInterna && <EfeitoNaDistribuicaoInterna dados={distribuicaoInterna} campus={campus} series={[{ rotulo: nome, ganhos: r.linhas }]} />}
     </div>

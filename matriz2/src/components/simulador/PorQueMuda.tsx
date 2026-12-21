@@ -1,5 +1,6 @@
 "use client";
 
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { Fragment, useState } from "react";
 import { SinalMaisMenos } from "@/components/SinalMaisMenos";
 import { MOTIVOS, type Motivo, type VariacaoDoAno } from "@/lib/mdo/porQueMuda";
@@ -48,10 +49,10 @@ export function PorQueMuda({
       <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
         Por que o valor sobe ou desce, {nomeDoRecorte}, em {nomeDaMedida}
       </h2>
-      <p className="text-sm text-neutral-600 dark:text-neutral-400">
+      <ComoLerEstaTela><p className="text-sm text-neutral-600 dark:text-neutral-400">
         Cada linha é a passagem de um ano da matriz para o seguinte: o que as turmas que se formam e a evasão tiram, e o que as turmas que entram trazem. A soma das colunas é a variação. O + abre a conta em
         cascata e os cursos que mais pesaram.
-      </p>
+      </p></ComoLerEstaTela>
       <div className="tabela-rolavel">
         <table className="w-full text-sm">
           <thead className="text-left text-xs uppercase tracking-wide text-neutral-500">
@@ -113,10 +114,10 @@ export function PorQueMuda({
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-neutral-500">
+      <ComoLerEstaTela><p className="text-xs text-neutral-500">
         Passe o mouse sobre o título de uma coluna para ver o que ela quer dizer. Sobre &quot;Turmas recentes contam o ano inteiro&quot;: a matriz conta os dias de cada turma no ano, e a turma que entrou em março
         conta, no ano em que entrou, só de março a dezembro.
-      </p>
+      </p></ComoLerEstaTela>
     </section>
   );
 }
@@ -195,10 +196,10 @@ function CascataDoAno({
         <ListaDeCursos titulo="Cursos que mais perdem" cursos={maioresPerdas} principal={(d) => principal(d, -1)} classe="text-if-red dark:text-red-400" formatarComSinal={formatarComSinal} />
         <ListaDeCursos titulo="Cursos que mais ganham" cursos={maioresGanhos} principal={(d) => principal(d, 1)} classe="text-if-green" formatarComSinal={formatarComSinal} />
       </div>
-      <p className="text-xs text-neutral-500">
+      <ComoLerEstaTela><p className="text-xs text-neutral-500">
         O saldo de cada curso soma as turmas dele (as de hoje, as que entram e as dos cursos novos); entre parênteses, a causa que mais pesou. Uma turma que se forma e outra que entra no mesmo curso se
         compensam no saldo, por isso um curso estável fica perto de zero.
-      </p>
+      </p></ComoLerEstaTela>
     </div>
   );
 }

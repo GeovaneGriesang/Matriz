@@ -1,5 +1,6 @@
 "use client";
 
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import Link from "next/link";
 import { Fragment, useState, type ReactNode } from "react";
 import { PROSE_LINK } from "@/lib/layoutWidths";
@@ -245,7 +246,7 @@ export function PainelComparacaoCursos({
         </div>
       )}
 
-      <p className="text-xs text-neutral-500 dark:text-neutral-400">
+      <ComoLerEstaTela><p className="text-xs text-neutral-500 dark:text-neutral-400">
         Os valores vêm prontos da 6ª fase da MDO; a{" "}
         <Link href="/como-funciona#funcionamento" className={PROSE_LINK}>
           matrícula equalizada
@@ -261,9 +262,9 @@ export function PainelComparacaoCursos({
         >
           {abertas.size === linhas.length ? "Fechar todas as explicações" : "Explicar todos os itens"}
         </button>
-      </p>
+      </p></ComoLerEstaTela>
       {ano !== undefined && cursos.some(retida) && (
-        <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="border-l-2 border-amber-400 pl-3 text-xs text-neutral-700 dark:text-neutral-300">
           <strong>A comparação inclui turma já encerrada, com alunos retidos.</strong> {explicacaoDasTurmasRetidas(ano)} Por isso, o valor dela não é comparável com o de uma turma em andamento.
         </p>
       )}

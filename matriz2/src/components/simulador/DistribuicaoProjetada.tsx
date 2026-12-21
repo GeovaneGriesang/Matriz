@@ -1,5 +1,6 @@
 "use client";
 
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { Fragment, useMemo, useState } from "react";
 import { SinalMaisMenos } from "@/components/SinalMaisMenos";
 import { ehCampusDestaque } from "@/lib/destaque";
@@ -120,7 +121,7 @@ export function DistribuicaoProjetada({
     <section className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
       <h2 className="text-base font-semibold text-neutral-900 dark:text-neutral-100">{titulo}</h2>
       <div className="flex flex-col gap-2 text-sm text-neutral-700 dark:text-neutral-300">
-        <p>
+        <ComoLerEstaTela><p>
           O IFSul não repassa a cada câmpus a matriz dele: reparte o total do ano pela regra da Reitoria. A <strong>Matriz 2</strong> divide o total na proporção da matriz de cada câmpus
           (a Matriz 1). A <strong>Matriz 3</strong> é uma parte dela: <strong>85% em 2027</strong> e <strong>90% de 2028 em diante</strong>. O resto paga a complementação, sempre sobre o que o
           câmpus recebeu no ano anterior: quem fica acima recebe só a Matriz 3; quem cai até {reais.format(REGRA_INTERNA.limiteIntegral)} volta ao valor do ano anterior; quem cai mais volta a
@@ -130,7 +131,7 @@ export function DistribuicaoProjetada({
           {origemDaMatriz} Cada ano parte do que o câmpus recebeu no ano anterior, por isso os anos se encadeiam. Sem outro número, o total de um ano é o total do ano anterior; troque na
           primeira tabela para simular um orçamento maior ou menor. Na coluna &quot;Alunos&quot;, aumente ou diminua o número de alunos de um câmpus (em %) para ver quanto ele e os outros
           ganham ou perdem. O + de um câmpus abre, logo abaixo da linha, a conta de cada ano.
-        </p>
+        </p></ComoLerEstaTela>
       </div>
 
       <ComoFazerAConta exemplo={exemploResolvido} />
@@ -350,7 +351,7 @@ export function DistribuicaoProjetada({
           </tfoot>
         </table>
       </div>
-      <p className="text-xs text-neutral-500 dark:text-neutral-400">
+      <ComoLerEstaTela><p className="text-xs text-neutral-500 dark:text-neutral-400">
         Etiquetas: <span className={`rounded px-1 font-semibold ${COR_DA_REGRA.acima}`}>M3</span> acima do ano anterior, recebe a Matriz 3;{" "}
         <span className={`rounded px-1 font-semibold ${COR_DA_REGRA.integral}`}>100</span> caiu até R$ 1 milhão e foi completado até o ano anterior;{" "}
         <span className={`rounded px-1 font-semibold ${COR_DA_REGRA["ate-94"]}`}>94</span> caiu mais e foi completado até 94%;{" "}
@@ -366,7 +367,7 @@ export function DistribuicaoProjetada({
           return l ? ` Exemplo: em ${primeiroCalculado.ano}, ${curto(destaque.nome)} tem ${reais.format(l.matriz1)} de matriz, fica com ${reais.format(l.matriz3)} na Matriz 3 e recebe ${reais.format(l.total)} (${ROTULO_DA_REGRA[l.regra]}).` : "";
         })()}
         {semMudanca && " A última coluna mostra quanto cada câmpus ganha ou perde no último ano por causa da mudança de alunos: como o total não muda, o que um câmpus ganha sai dos outros."}
-      </p>
+      </p></ComoLerEstaTela>
     </section>
   );
 }

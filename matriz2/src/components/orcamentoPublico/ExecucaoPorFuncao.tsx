@@ -1,5 +1,6 @@
 "use client";
 
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { Fragment, useState } from "react";
 import { SinalMaisMenos } from "@/components/SinalMaisMenos";
 import type { LinhaDeFuncao } from "@/server/queries/orcamentoPublico";
@@ -117,14 +118,14 @@ export function ExecucaoPorFuncao({ funcoes, ano, periodo, destaque = "Educaçã
         </table>
       </div>
       {exemplo && (
-        <p className="text-xs text-neutral-600 dark:text-neutral-400">
+        <ComoLerEstaTela><p className="text-xs text-neutral-600 dark:text-neutral-400">
           <strong>Como ler, com {exemplo.nome.toLowerCase()}:</strong> a lei de {ano} autorizou {reais.format(exemplo.dotacaoInicial)}; com os créditos do ano, a
           dotação foi a {reais.format(exemplo.dotacaoAtualizada)}. Até o {periodo}º bimestre, {reais.format(exemplo.empenhado)} foram reservados (empenhados) e{" "}
           {reais.format(exemplo.liquidado)} viraram serviço ou bem entregue (liquidados), ou seja, {pct(exemplo.liquidado, exemplo.dotacaoAtualizada)} da dotação.{" "}
           {anoFechado
             ? "Como o ano está fechado, o que foi empenhado e não liquidado virou resto a pagar no ano seguinte."
             : `O ano ainda não terminou: o percentual sobe até dezembro (cada bimestre equivale a cerca de ${pct(1, 6)} do ano).`}
-        </p>
+        </p></ComoLerEstaTela>
       )}
     </div>
   );

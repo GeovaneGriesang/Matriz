@@ -166,7 +166,7 @@ export default async function OportunidadesPage({ searchParams }: { searchParams
 
       <section className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
         <h2 className="text-base font-semibold text-neutral-900 dark:text-neutral-100">1. Que tipo de curso rende mais por vaga</h2>
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        <ComoLerEstaTela><p className="text-sm text-neutral-600 dark:text-neutral-400">
           Para cada curso da rede, quanto um aluno que entra rende do ingresso à formatura em {campus.nome}, com a carga horária no teto que a MDO paga. A conta é peso do curso × (carga horária ÷ 800) × valor da matrícula
           ({reais.format(contexto.valorMatricula)} na matriz de {ano}). O que mais pesa é o <strong>peso do curso</strong> (de 1 a 3,75): com a mesma carga horária, um curso de peso 2,5 rende 2,5 vezes o de peso 1.
         </p>
@@ -178,7 +178,7 @@ export default async function OportunidadesPage({ searchParams }: { searchParams
           , que o sistema monta a partir da Matrícula Total que a MDO publicou para cada ciclo da rede (6ª fase): o peso é o que faz a conta da
           MDO fechar para aquele curso. Entram os cursos mais ofertados na rede ({inteiro.format(todosDoRanking.length)} nesta lista). A duração e a
           carga horária são as típicas do tipo de curso; o valor da matrícula é o do câmpus.
-        </p>
+        </p></ComoLerEstaTela>
         <div className="flex flex-col gap-2 rounded-md border border-neutral-200 bg-neutral-50 p-3 dark:border-neutral-800 dark:bg-neutral-900">
           <div className="flex flex-wrap items-center gap-1">
             <span className="mr-1 text-xs font-medium uppercase tracking-wide text-neutral-500">Modalidade</span>
@@ -267,10 +267,10 @@ export default async function OportunidadesPage({ searchParams }: { searchParams
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-neutral-500">
+        <ComoLerEstaTela><p className="text-xs text-neutral-500">
           Clique num curso para simular a abertura dele neste câmpus. Isto mede só o repasse por aluno: não entra o custo do curso, a demanda por vagas nem a permanência. &quot;Por aluno, ao ano&quot; divide o valor pelo
           tempo de curso, e por isso um FIC de poucos meses parece render muito por ano mesmo rendendo pouco no total. {EXPLICACAO_DIA_LETIVO}
-        </p>
+        </p></ComoLerEstaTela>
       </section>
 
       <section className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
@@ -321,10 +321,10 @@ export default async function OportunidadesPage({ searchParams }: { searchParams
             </table>
           </div>
         )}
-        <p className="text-xs text-neutral-500">
+        <ComoLerEstaTela><p className="text-xs text-neutral-500">
           Duas leituras possíveis, e quem decide é o projeto pedagógico: (1) enxugar essas horas, se o curso puder, não reduz o repasse e alivia professor e sala; (2) ao planejar um curso novo, carga horária além do teto
           é custo sem receita (o simulador de curso novo avisa isso). A coluna da direita multiplica as horas sem repasse pelos alunos, para mostrar onde o excesso pesa mais.
-        </p>
+        </p></ComoLerEstaTela>
       </section>
     </main>
   );

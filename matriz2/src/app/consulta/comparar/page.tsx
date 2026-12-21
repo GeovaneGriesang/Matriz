@@ -257,13 +257,13 @@ export default async function CompararCursosPage({ searchParams }: { searchParam
 
       {/* Item 9 da revisão: em 2027 só o IFSul está com os parâmetros de 03/10. Comparar valores com outra instituição engana até a rede ser atualizada. */}
       {ano === 2027 && new Set(comparaveis.map((c) => c.instituicaoSigla)).size > 1 && (
-        <p className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           <strong>Os valores em reais não são comparáveis entre estas instituições.</strong> Em {ano}, o IFSul já usa os parâmetros de 03/10 (matrícula presencial de R$ 1.239,71), e as demais ainda estão com a exportação de 31/08 (R$ 1.201,47). Peso, carga horária e alunos podem ser comparados; para comparar valores, escolha câmpus da mesma instituição.
         </p>
       )}
 
       {modalidadesDiferentes.length > 1 && principal?.modalidade && (
-        <p className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           <strong>Atenção: estes cursos são de modalidades diferentes</strong> ({modalidadesDiferentes.join(", ")}). Peso, carga horária e duração não são comparáveis entre elas.{" "}
           <Link
             href={`/consulta/comparar?${new URLSearchParams({ ...paramsAtuais, modalidade: principal.modalidade }).toString()}`}
@@ -279,7 +279,7 @@ export default async function CompararCursosPage({ searchParams }: { searchParam
       {comparaveis.length >= 2 ? (
         <PainelComparacaoCursos cursos={comparaveis} principalId={principal?.id} ano={ano} />
       ) : (
-        <p className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           {modalidade || ensino
             ? `Nenhum câmpus tem dois cursos ${modalidade ? `da modalidade "${rotuloDaModalidade(modalidade as ChaveModalidade)}"` : ""}${modalidade && ensino ? " " : ""}${ensino ? (ensino === "ead" ? "a distância" : "presenciais") : ""} para comparar em ${ano}. Escolha outra modalidade ou "Todas".`
             : "Escolha pelo menos dois cursos para comparar. Se o filtro estiver marcado, talvez nenhum outro câmpus tenha curso comparável com o principal: tente \"Todos os cursos\"."}

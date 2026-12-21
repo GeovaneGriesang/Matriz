@@ -299,7 +299,7 @@ export default async function QuartaFasePage({ searchParams }: { searchParams: P
       </section>
 
       {!temResultados && (
-        <p className="max-w-4xl rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="max-w-4xl border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           Por que nem todos os ciclos batem com a 6ª fase: esta exportação é anterior à 6ª fase, e nela a MDO ainda trazia, em alguns ciclos, um{" "}
           <strong>peso</strong> ou uma <strong>carga horária mínima do MEC</strong> diferente da que aplicou depois. A conta é a mesma; muda o dado de entrada.
           Cada ciclo que difere diz qual foi a diferença (coluna &quot;Por que difere&quot;). O sistema usa os valores da 6ª fase, que são os que a MDO
@@ -310,10 +310,10 @@ export default async function QuartaFasePage({ searchParams }: { searchParams: P
       {/* Aba Instituíção */}
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">Aba &quot;Instituição&quot;: alunos e Matrícula Total por unidade</h2>
-        <p className="max-w-4xl text-sm text-neutral-600 dark:text-neutral-400">
+        <ComoLerEstaTela><p className="max-w-4xl text-sm text-neutral-600 dark:text-neutral-400">
           Como na planilha: a soma dos alunos (coluna QTM) e da Matrícula Total (coluna MT) dos ciclos de cada unidade, separada pela situação de
           financiamento (coluna AP). Clique no <strong>+</strong> de uma unidade para abrir os ciclos dela logo abaixo da linha, e no <strong>−</strong> para fechar. {temResultados ? "Os números são os que o Excel gravou; a última coluna diz se a soma refeita pelo sistema é igual." : "Como o arquivo não traz os resultados, os números são os refeitos pelo sistema, e a última coluna compara com a 6ª fase."}
-        </p>
+        </p></ComoLerEstaTela>
         <div className="overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
           <table className="min-w-full text-xs">
             <thead className="bg-neutral-50 text-neutral-600 dark:bg-neutral-900 dark:text-neutral-400">
@@ -491,7 +491,7 @@ function DetalheDoCiclo({ l, temResultados, fechar }: { l: LinhaConferida; temRe
           </tbody>
         </table>
       </div>
-      <p className="text-sm text-neutral-700 dark:text-neutral-300">
+      <ComoLerEstaTela><p className="text-sm text-neutral-700 dark:text-neutral-300">
         Pelo motor do sistema (a conta das outras telas: alunos × fração contada × peso × bônus × CH ÷ 800 × dias ativos), a Matrícula Total deste ciclo
         é <strong>{exato.format(l.mtMotor)}</strong>
         {Math.abs(l.mtMotor - l.colunas.mt) < 1e-6 ? ", o mesmo número das colunas da planilha." : `, diferente das colunas da planilha (${exato.format(l.colunas.mt)}).`}
@@ -503,7 +503,7 @@ function DetalheDoCiclo({ l, temResultados, fechar }: { l: LinhaConferida; temRe
             {l.sextaFase.confere ? ": confere." : `: ${l.sextaFase.motivos.join("; ") || "difere"}.`}
           </>
         )}
-      </p>
+      </p></ComoLerEstaTela>
     </div>
   );
 }

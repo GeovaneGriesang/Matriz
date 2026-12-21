@@ -119,14 +119,14 @@ export default async function OrcamentoMunicipalPage() {
 
       <section className="flex flex-col gap-4">
         <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">O projeto para 2027, na Câmara</h2>
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        <ComoLerEstaTela><p className="text-sm text-neutral-600 dark:text-neutral-400">
           O{" "}
           <a href={PROJETO_2027.url} target="_blank" rel="noreferrer" className={PROSE_LINK}>
             {PROJETO_2027.numero}
           </a>
           , enviado em {PROJETO_2027.enviadoEm}. Os anexos do projeto são PDFs assinados, quase todos em imagem; os números abaixo vêm dos trechos com texto e conferem
           pela soma. Quando a lei for votada e o ano começar, a execução passa a aparecer na seção seguinte, como a dos anos anteriores.
-        </p>
+        </p></ComoLerEstaTela>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Cartao titulo="Receita estimada" valor={milhoes(PROJETO_2027.receitaEstimada)} nota="art. 1º do projeto, com o Fundo de Previdência" />
           <Cartao titulo="Despesa fixada" valor={milhoes(PROJETO_2027.despesaFixada)} nota={`${reais.format(DESPESA_EXECUTIVO_LEGISLATIVO.at(-1)!.proposto2027)} da Prefeitura e Câmara e ${reais.format(PREVIDENCIA_2027.total)} da previdência`} />
@@ -169,12 +169,12 @@ export default async function OrcamentoMunicipalPage() {
             </tbody>
           </table>
         </div>
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        <ComoLerEstaTela><p className="text-sm text-neutral-600 dark:text-neutral-400">
           Além disso, o Fundo de Previdência Social do Município, que paga as aposentadorias dos servidores, tem {reais.format(PREVIDENCIA_2027.total)} propostos, dos
           quais {reais.format(PREVIDENCIA_2027.reserva)} ficam em reserva. Os investimentos caem quase pela metade (de {reais.format(26_187_725.73)} para{" "}
           {reais.format(12_056_950)}): a justificativa explica que as receitas de capital previstas são poucas e que obras de 2026 não concluídas voltam ao orçamento
           de 2027 por crédito adicional.
-        </p>
+        </p></ComoLerEstaTela>
         <details className="rounded-lg border border-neutral-200 p-3 text-sm dark:border-neutral-800">
           <summary className="cursor-pointer font-medium text-neutral-800 dark:text-neutral-200">Os principais investimentos previstos para 2027 e a origem do dinheiro</summary>
           <ul className="mt-2 flex list-disc flex-col gap-1 pl-6 text-neutral-700 dark:text-neutral-300">
@@ -194,14 +194,14 @@ export default async function OrcamentoMunicipalPage() {
 
       <section className="flex flex-col gap-4">
         <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">Emendas impositivas dos vereadores</h2>
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        <ComoLerEstaTela><p className="text-sm text-neutral-600 dark:text-neutral-400">
           A emenda impositiva é a parte do orçamento que cada vereador (emenda individual) e cada partido (emenda de bancada) destina a uma secretaria, escola,
           associação ou obra. A Prefeitura é obrigada a executá-la, salvo impedimento técnico. Para 2027, a LDO prevê {reais.format(EMENDAS_IMPOSITIVAS_PREVISTAS_2027.total)}{" "}
           ({reais.format(EMENDAS_IMPOSITIVAS_PREVISTAS_2027.bancadas)} de bancada e {reais.format(EMENDAS_IMPOSITIVAS_PREVISTAS_2027.individuais)} individuais, cerca de{" "}
           {reais.format(EMENDAS_IMPOSITIVAS_PREVISTAS_2027.porVereador)} por vereador). {EMENDAS_IMPOSITIVAS_PREVISTAS_2027.observacao}
           {emendas2027.length > 0 &&
             ` Até agora foram apresentadas ${emendas2027.length} emendas ao projeto de 2027, somando ${reais.format(emendas2027.reduce((s, e) => s + e.valor, 0))}; o prazo segue aberto na Câmara.`}
-        </p>
+        </p></ComoLerEstaTela>
         <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
           <table className="min-w-full text-sm">
             <thead className="bg-neutral-50 text-xs text-neutral-600 dark:bg-neutral-900 dark:text-neutral-400">
@@ -241,11 +241,11 @@ export default async function OrcamentoMunicipalPage() {
             Ainda não carregadas. Rode <code>npm run carregar:emendas-municipais</code>.
           </p>
         )}
-        <p className="text-xs text-neutral-500">
+        <ComoLerEstaTela><p className="text-xs text-neutral-500">
           Fonte: Câmara Municipal de Venâncio Aires, página de cada emenda impositiva (formulário da Comissão de Orçamento e Finanças). O valor é o pedido na emenda;
           a execução de cada uma (se a Prefeitura já pagou) não é publicada pela Câmara. Emendas sem valor no formulário (as que só incluem uma iniciativa no orçamento)
           contam como R$ 0.
-        </p>
+        </p></ComoLerEstaTela>
       </section>
 
       {anoAtual && (
@@ -253,14 +253,14 @@ export default async function OrcamentoMunicipalPage() {
           <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
             Como está {anoAtual.exercicio}, até o {anoAtual.periodo}º bimestre
           </h2>
-          <p className="text-sm text-neutral-600 dark:text-neutral-400">
+          <ComoLerEstaTela><p className="text-sm text-neutral-600 dark:text-neutral-400">
             Do relatório que a Prefeitura entrega ao Tesouro Nacional a cada dois meses (RREO). Sem o Fundo de Previdência separado: o relatório junta tudo o que é da
             Prefeitura. Na receita, as transferências do Estado são a parte do ICMS e do IPVA que o Estado repassa (veja o{" "}
             <Link href="/orcamento-do-estado" className={PROSE_LINK}>
               orçamento do Estado
             </Link>
             ).
-          </p>
+          </p></ComoLerEstaTela>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <Cartao titulo="Receita arrecadada" valor={milhoes(anoAtual.receita.realizado)} nota={`${pct(anoAtual.receita.realizado, anoAtual.receita.previsaoAtualizada)} do previsto para o ano`} />
             <Cartao titulo="Despesa empenhada" valor={milhoes(anoAtual.despesa.empenhado)} nota={`${pct(anoAtual.despesa.empenhado, anoAtual.despesa.dotacaoAtualizada)} da dotação atualizada`} />
@@ -279,11 +279,11 @@ export default async function OrcamentoMunicipalPage() {
           <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
             Ano a ano, de {serie[0]!.exercicio} a {serie[serie.length - 1]!.exercicio}
           </h2>
-          <p className="text-sm text-neutral-600 dark:text-neutral-400">
+          <ComoLerEstaTela><p className="text-sm text-neutral-600 dark:text-neutral-400">
             O fechamento de cada ano (6º bimestre do RREO). A Constituição manda o município aplicar pelo menos 25% dos impostos em educação e 15% em saúde; a conta
             oficial desses mínimos usa só a receita de impostos e transferências de impostos, por isso a parte mostrada aqui (sobre a despesa total) é diferente do
             percentual legal.
-          </p>
+          </p></ComoLerEstaTela>
           <SerieAnual serie={serie} />
         </section>
       )}

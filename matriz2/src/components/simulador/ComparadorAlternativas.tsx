@@ -1,5 +1,6 @@
 "use client";
 
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { EfeitoNaDistribuicaoInterna, type BaseDaDistribuicaoInterna } from "@/components/simulador/EfeitoNaDistribuicaoInterna";
 import { useMemo, useState } from "react";
 import { aplicarCampos, comoBooleano, comoNumero, comoObjeto, comoTexto, useConfiguracaoSalvavel } from "@/components/configuracoes/ConfiguracoesSalvas";
@@ -164,7 +165,7 @@ export function ComparadorAlternativas({
   return (
     <div className="flex flex-col gap-6">
       {campusNoPiso && (
-        <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           <strong>{campus}</strong> está travado no Piso Mínimo: o Funcionamento dele é o piso, não o calculado por matrícula. Curso novo, evasão e
           matrícula só mudam o que ele recebe se o calculado passar do piso. Os indicadores (RAP e IAPL) valem para a instituição toda e não dependem disso.
         </p>
@@ -314,7 +315,7 @@ export function ComparadorAlternativas({
 
       <section className="flex flex-col gap-2 rounded-lg border border-neutral-200 bg-neutral-50 p-4 text-sm text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
         <h2 className="font-semibold text-neutral-900 dark:text-neutral-100">Como ler esta comparação</h2>
-        <p>
+        <ComoLerEstaTela><p>
           Tudo é medido na mesma régua: o <strong>ganho em reais por ano</strong> que a alternativa soma ao que {campus} já recebe. Curso novo: repasse das turmas, pela mesma regra de
           Matrícula Total da MDO. Indicador (RAP, IAPL): a diferença que a faixa nova faz no bloco, <strong>para a instituição {instituicao} inteira</strong>, não só para o câmpus. Evasão e
           ocupação de vagas: uma fração do que o câmpus perde ou recebe hoje.
@@ -327,7 +328,7 @@ export function ComparadorAlternativas({
         <p>
           <strong>Mulheres Mil e FIC:</strong> a simulação trata a turma como um FIC presencial comum, com o peso do catálogo de FIC e a carga horária de 160 h. Se a MDO contar essas matrículas de outro
           jeito (outra modalidade ou outro peso), o número muda: confirme antes de decidir.
-        </p>
+        </p></ComoLerEstaTela>
       </section>
       {distribuicaoInterna && (
         <EfeitoNaDistribuicaoInterna

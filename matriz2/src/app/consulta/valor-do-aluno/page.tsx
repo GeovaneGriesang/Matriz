@@ -238,7 +238,7 @@ export default async function ValorDoAlunoPage({ searchParams }: { searchParams:
       </div>
 
       {funcionamentoFinal !== null && distCampus?.elegivelPiso && funcionamentoFinal > totalCampus * 1.001 && (
-        <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           Este câmpus está no Piso Mínimo: recebe {reais0.format(funcionamentoFinal)} de Funcionamento, acima dos{" "}
           {reais0.format(totalCampus)} que a soma dos ciclos dá. Para o orçamento real dele, cada aluno vale menos do que aparece
           abaixo (o piso já cobre o que a matrícula não cobre).
@@ -246,7 +246,7 @@ export default async function ValorDoAlunoPage({ searchParams }: { searchParams:
       )}
 
       {turmasRetidas.length > 0 && (
-        <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           <strong>{NOME_DAS_TURMAS_RETIDAS}:</strong> {inteiro.format(turmasRetidas.length)} {turmasRetidas.length === 1 ? "turma" : "turmas"}, {reais0.format(valorRetidas)}
           {totalCampus > 0 ? ` (${dec2.format((valorRetidas / totalCampus) * 100)}% do câmpus)` : ""}. {explicacaoDasTurmasRetidas(ano)} Dentro de cada curso, essas turmas aparecem separadas das demais.
         </p>
@@ -372,7 +372,7 @@ export default async function ValorDoAlunoPage({ searchParams }: { searchParams:
       </div>
 
       <div className="flex flex-col gap-2 rounded-lg border border-neutral-200 bg-neutral-50 p-4 text-sm text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
-        <p>
+        <ComoLerEstaTela><p>
           <strong>Um aluno vale</strong> é o valor do curso dividido pelos alunos que ele tem: o que cada um rendeu neste ciclo
           orçamentário, incluindo turmas que começaram ou terminaram no meio do ano-base (essas rendem só os dias que caem nele) e
           alunos retidos (contam metade). <strong>Ano cheio</strong> é o que um aluno rende por ano quando cursa o ano inteiro e
@@ -383,7 +383,7 @@ export default async function ValorDoAlunoPage({ searchParams }: { searchParams:
           O percentual é o valor do aluno sobre o orçamento do câmpus por matrícula ({reais0.format(totalCampus)}). Ele é pequeno
           porque o câmpus tem {inteiro.format(alunosCampus)} alunos; o que interessa é comparar entre cursos: um aluno de um curso
           de peso 2,5 vale o dobro de um de peso 1,25, todo o resto igual.
-        </p>
+        </p></ComoLerEstaTela>
         {fonteParametros && (
           <p className="text-xs text-neutral-500">
             Valor de uma matrícula presencial usado nesta base: {reais.format(n(fonteParametros.valorMatriculaPresencial))} (6ª fase de{" "}

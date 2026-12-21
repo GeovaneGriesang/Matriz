@@ -1,5 +1,6 @@
 "use client";
 
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { ehCampusDestaque } from "@/lib/destaque";
 import { useEffect, useState } from "react";
 import { SeloConfianca } from "@/components/Confianca";
@@ -87,11 +88,11 @@ export function ComparativoTabelaCampus({
 }) {
   if (bloco === "iqe") {
     return (
-      <p className="rounded-md border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-600 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-400">
+      <ComoLerEstaTela><p className="rounded-md border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-600 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-400">
         A MDO não distribui o bloco <strong>Qualidade e Eficiência</strong> por câmpus: os três indicadores (IEA, RAP e IAPL) são calculados para a
         instituição inteira, e o valor fica com ela{instituicao ? ` (${instituicao.sigla}: ${reais.format(instituicao.a)} em ${anoA} e ${reais.format(instituicao.b)} em ${anoB})` : ""}.
         A divisão desse dinheiro entre os câmpus, se houver, é uma decisão interna da instituição. Escolha Funcionamento, Assistência Estudantil ou Total para ver os câmpus.
-      </p>
+      </p></ComoLerEstaTela>
     );
   }
   const somaA = linhas.reduce((s, l) => s + l.a, 0);
@@ -350,7 +351,7 @@ function CursosLadoALado({ anoA, anoB, cursos }: { anoA: number; anoB: number; c
   const selo = <span className="block text-[10px] font-medium text-amber-700 dark:text-amber-400">alunos retidos</span>;
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+      <ComoLerEstaTela><p className="text-xs text-neutral-600 dark:text-neutral-400">
         Cada linha é uma turma, reconhecida pelo código na MDO, que é o mesmo nos dois anos e aparece no início do texto dela, com a modalidade e o período. Uma célula em branco
         indica que a turma não contribuiu naquele ano, porque não tem alunos contados no ano-base ({anoA - 2} para {anoA}, {anoB - 2} para {anoB}). Os valores são do bloco Funcionamento, antes do Piso Mínimo.
         {emAmbos && (
@@ -359,7 +360,7 @@ function CursosLadoALado({ anoA, anoB, cursos }: { anoA: number; anoB: number; c
             Exemplo: a turma de {emAmbos.curso} ({emAmbos.rotulo}) gerou {reaisCurso.format(emAmbos.valorA ?? 0)} em {anoA} e {reaisCurso.format(emAmbos.valorB ?? 0)} em {anoB}.
           </>
         )}
-      </p>
+      </p></ComoLerEstaTela>
       {(retidasA > 0 || retidasB > 0) && (
         <p className="text-xs text-neutral-600 dark:text-neutral-400">
           <strong>Marca "alunos retidos":</strong> a turma já tinha terminado antes do ano-base daquele ciclo. {explicacaoDasTurmasRetidas(anoB)} A mesma turma pode ser regular num ano e retida no outro.
@@ -474,12 +475,12 @@ function ExplicacaoReitoria({
         <li>{conta(anoB, instituicaoB, somaCampusB)}</li>
       </ul>
       {(informadoA !== null || informadoB !== null) && (
-        <p>
+        <ComoLerEstaTela><p>
           <strong>Informado</strong> é o que a Reitoria de fato recebeu, cadastrado em Valores recebidos
           {informadoA !== null ? ` (${reais.format(informadoA)} em ${anoA}` : " ("}
           {informadoA !== null && informadoB !== null ? " e " : ""}
           {informadoB !== null ? `${reais.format(informadoB)} em ${anoB}` : ""}). Pode ficar bem acima do calculado, porque a instituição decide quanto do orçamento fica na Reitoria: além do custeio dela, entram o fomento a pesquisa, extensão, ensino e internacionalização, mostra, jogos, câmpus em implantação, auxílio aos câmpus e capacitação dos servidores.
-        </p>
+        </p></ComoLerEstaTela>
       )}
     </div>
   );

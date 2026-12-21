@@ -1,5 +1,6 @@
 "use client";
 
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { EfeitoNaDistribuicaoInterna, type BaseDaDistribuicaoInterna } from "@/components/simulador/EfeitoNaDistribuicaoInterna";
 import { useMemo, useState } from "react";
 import { aplicarCampos, comoBooleano, comoNumero, comoObjeto, comoTexto, useConfiguracaoSalvavel } from "@/components/configuracoes/ConfiguracoesSalvas";
@@ -124,7 +125,7 @@ export function SimuladorCursoAnos({
   return (
     <div className="flex flex-col gap-6">
       {campusNoPiso && (
-        <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           <strong>{campus}</strong> está travado no Piso Mínimo: o Funcionamento dele é o piso, não o calculado
           por matrícula. Um curso a mais só muda o que ele recebe se o calculado passar do piso.
         </p>
@@ -226,19 +227,19 @@ export function SimuladorCursoAnos({
 
       <section className="flex flex-col gap-2 rounded-lg border border-neutral-200 bg-neutral-50 p-4 text-sm text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
         <h2 className="font-semibold text-neutral-900 dark:text-neutral-100">Como esta conta é feita</h2>
-        <p>
+        <ComoLerEstaTela><p>
           Cada turma vira um ciclo, e a Matrícula Total dele sai da mesma regra que a MDO aplica (a mesma que
           reproduz ao centavo os 1.352 ciclos do IFSul): alunos × peso × (CH ÷ 800) × dias do ano dentro do
           ciclo ÷ dias do ciclo. Multiplicada pelo valor de uma matrícula, dá o repasse.
-        </p>
+        </p></ComoLerEstaTela>
         <ExemploDaConta a={{ ...a, chMatriz }} b={{ ...b, chMatriz }} parametros={parametros} />
-        <p>
+        <ComoLerEstaTela><p>
           O que a regra mostra: a MDO paga pela <strong>carga horária total</strong> (até o teto da matriz), não
           pelo número de anos. Com a mesma CH, uma turma de 3 anos e uma de 4 rendem o mesmo por ingressante
           ao longo do curso; a de 3 anos rende mais por aluno a cada ano e chega antes ao regime. O curso de 4
           anos só compensa se a CH dele for maior, e isso para no teto. Já o custo de manter alunos por mais
           um ano (salas, professores, permanência) não entra nesta conta, só o repasse.
-        </p>
+        </p></ComoLerEstaTela>
         <p>
           Base de {base.rotulo} em {campus}, {ano}: {inteiro.format(base.ciclosHoje)} ciclo(s), {inteiro.format(base.alunosHoje)} alunos,{" "}
           {reais.format(base.valorHoje)} hoje.
@@ -280,10 +281,10 @@ function ExemploDaConta({ a, b, parametros }: { a: OpcaoCurso; b: OpcaoCurso; pa
   return (
     <div className="flex flex-col gap-3 rounded-md border border-neutral-200 bg-white p-3 dark:border-neutral-800 dark:bg-neutral-950">
       <h3 className="font-semibold text-neutral-900 dark:text-neutral-100">Com os números desta simulação</h3>
-      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+      <ComoLerEstaTela><p className="text-xs text-neutral-600 dark:text-neutral-400">
         Cada fator abaixo vem dos campos preenchidos acima. Mude um deles e este exemplo muda junto. Os dias contados são os que a turma
         tem de aula dentro do ano (a turma entra em março, então o primeiro ano tem menos dias), divididos pelos dias do curso inteiro.
-      </p>
+      </p></ComoLerEstaTela>
       {itens.map(({ letra, cor, op, primeiro, regime, mtRegime, valorRegime }) => {
         const todasIguais = regime.every((t) => Math.abs(t.alunos - regime[0]!.alunos) < 1e-9);
         const acimaDoTeto = op.chTotalCiclo > op.chMatriz;
@@ -460,10 +461,10 @@ function QuadroRotina({
   return (
     <section className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
       <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">A rotina no câmpus: cabe?</h2>
-      <p className="text-sm text-neutral-600 dark:text-neutral-400">
+      <ComoLerEstaTela><p className="text-sm text-neutral-600 dark:text-neutral-400">
         O repasse não muda com o número de anos, mas a rotina sim: a mesma carga horária em menos anos dá mais horas por dia, e pode exigir
         contraturno. Informe como o câmpus organiza o turno (o padrão é o de Venâncio Aires: 5 períodos de 45 minutos).
-      </p>
+      </p></ComoLerEstaTela>
       <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <Numero rotulo="Minutos por período" valor={rotina.minutosPorPeriodo} passo={5} min={30} max={60} onChange={(v) => mudar({ minutosPorPeriodo: v })} />
         <Numero rotulo="Períodos por turno" valor={rotina.periodosPorTurno} passo={1} min={1} max={8} onChange={(v) => mudar({ periodosPorTurno: Math.round(v) })} ajuda="5 em Venâncio Aires, 6 em Lajeado" />
@@ -501,12 +502,12 @@ function QuadroRotina({
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-neutral-500 dark:text-neutral-400">
+      <ComoLerEstaTela><p className="text-xs text-neutral-500 dark:text-neutral-400">
         A conta supõe a carga horária em horas-relógio (60 minutos). Com todas as turmas em andamento, a mesma CH ocupa as mesmas salas e
         os mesmos professores nas duas opções; o que muda é a rotina de cada turma (contraturno, transporte, alimentação) e o ritmo nos
         primeiros anos, quando o curso mais curto entrega mais horas por ano. O encaixe real dos horários com os outros cursos do câmpus,
         a área de cada professor e os indicadores da instituição (evasão, retenção) ficam fora desta conta.
-      </p>
+      </p></ComoLerEstaTela>
     </section>
   );
 }

@@ -250,7 +250,7 @@ export default async function ConsultaPage({ searchParams }: { searchParams: Pro
   const detalheDaInstituicao = params.instituicao ? (
     <div className="flex w-0 min-w-full flex-col gap-4 rounded-md border-l-4 border-if-green bg-white p-4 font-normal dark:bg-neutral-950">
         {semSextaFaseInstituicao && (
-          <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+          <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
             A matriz de {ano} ainda não tem a 6ª fase da MDO (participação por curso): sem ela, não há
             detalhamento por curso nem perda por evasão para {instituicao.sigla}. Os valores abaixo vêm
             da 5ª fase (Funcionamento por câmpus).
@@ -396,13 +396,13 @@ export default async function ConsultaPage({ searchParams }: { searchParams: Pro
       </ComoLerEstaTela>
 
       {semSextaFase && (
-        <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           A matriz de {ano} ainda não tem a 6ª fase da MDO (participação por curso): sem ela, não há detalhamento por curso nem perda por evasão. Os valores vêm da 5ª fase (Funcionamento por câmpus).
         </p>
       )}
 
       {linhasInstituicoes.length === 0 ? (
-        <p className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           Nenhuma instituição com dado de Funcionamento (5ª ou 6ª fase) neste ano ainda.
         </p>
       ) : (
@@ -447,9 +447,9 @@ function QuadroDoTotalRecebido({ sigla, ano, campus, reitoria }: { sigla: string
           </div>
         ))}
       </dl>
-      <p className="text-neutral-600 dark:text-neutral-400">
+      <ComoLerEstaTela><p className="text-neutral-600 dark:text-neutral-400">
         O cartão &quot;Recebido (real)&quot; e a tabela abaixo mostram só os câmpus, porque ficam ao lado do &quot;Gerado pela matriz&quot;, que é o Funcionamento distribuído por câmpus. A Reitoria não tem valor nessa distribuição: se entrasse na soma, pareceria que o {sigla} recebeu {reais.format(reitoria)} acima da matriz. Por isso ela aparece só aqui. Inclui o custeio da Reitoria, o fomento a pesquisa, extensão, ensino e internacionalização, mostra, jogos, câmpus em implantação, auxílio aos câmpus e capacitação dos servidores.
-      </p>
+      </p></ComoLerEstaTela>
       <p className="text-neutral-600 dark:text-neutral-400">
         Exemplo: a parte da Reitoria é {reais.format(reitoria)} ÷ {reais.format(totalRecebido)} = {parte(reitoria)}. Os valores são os informados em Valores recebidos.
       </p>

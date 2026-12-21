@@ -1,3 +1,4 @@
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import Link from "next/link";
 import { PROSE_LINK } from "@/lib/layoutWidths";
 
@@ -34,7 +35,7 @@ export function ExplicacaoBlocos({ bloco, exemplo }: { bloco: string; exemplo: E
   return (
     <section className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4 text-sm text-neutral-700 dark:border-neutral-800 dark:text-neutral-300">
       <h2 className="font-semibold text-neutral-900 dark:text-neutral-100">Como se forma cada bloco</h2>
-      <p>
+      <ComoLerEstaTela><p>
         O orçamento de cada instituição chega em três blocos, e o <strong>Total</strong> é a soma deles. A conta começa pela rede inteira: do
         valor de referência tira-se a Assistência Estudantil (ação 2994, com regra própria) e um ajuste; o que sobra é dividido em 80%
         Funcionamento dos câmpus, 10% Reitorias e 10% Qualidade e Eficiência (Portaria MEC 243/2026). A explicação completa, etapa por etapa,
@@ -43,7 +44,7 @@ export function ExplicacaoBlocos({ bloco, exemplo }: { bloco: string; exemplo: E
           Como funciona
         </Link>
         .
-      </p>
+      </p></ComoLerEstaTela>
 
       <Detalhe titulo="Total" aberto={bloco === "totalSpo"}>
         <p className={CAIXA}>
@@ -56,18 +57,18 @@ export function ExplicacaoBlocos({ bloco, exemplo }: { bloco: string; exemplo: E
             {fatia(e.qualidade)} e a Assistência {fatia(e.assistencia)}.
           </p>
         )}
-        <p>
+        <ComoLerEstaTela><p>
           Por câmpus, o Total é o Funcionamento mais a Assistência do câmpus. A Reitoria e a Qualidade e Eficiência não são distribuídas por
           câmpus, por isso a soma dos câmpus fica abaixo do Total da instituição (a diferença aparece logo abaixo da lista de câmpus).
-        </p>
+        </p></ComoLerEstaTela>
       </Detalhe>
 
       <Detalhe titulo="Funcionamento" aberto={bloco === "matriculas"}>
-        <p className={CAIXA}>
+        <ComoLerEstaTela><p className={CAIXA}>
           <strong>Funcionamento do câmpus = Matrícula Total do câmpus × valor de uma matrícula</strong>, com o Piso Mínimo garantido para câmpus
           novo. A Matrícula Total soma os ciclos de curso: alunos × peso do curso × (carga horária ÷ 800) × (dias do ciclo no ano ÷ dias do
           ciclo). O valor de uma matrícula é o dinheiro do bloco dividido pela Matrícula Total da rede inteira.
-        </p>
+        </p></ComoLerEstaTela>
         <p className={CAIXA}>
           <strong>Funcionamento da instituição = soma dos câmpus + Reitoria</strong>. A Reitoria recebe o bloco de 10%, rateado entre as
           instituições na proporção da matrícula ponderada de cada uma.
@@ -91,11 +92,11 @@ export function ExplicacaoBlocos({ bloco, exemplo }: { bloco: string; exemplo: E
       </Detalhe>
 
       <Detalhe titulo="Qualidade e Eficiência" aberto={bloco === "iqe"}>
-        <p className={CAIXA}>
+        <ComoLerEstaTela><p className={CAIXA}>
           <strong>Qualidade e Eficiência = parcela do IEA + parcela da RAP + parcela do IAPL</strong>. Cada indicador é calculado para a
           instituição inteira e enquadrado numa faixa de pontuação; o dinheiro do bloco (10% da rede) se reparte pela pontuação de cada
           instituição.
-        </p>
+        </p></ComoLerEstaTela>
         <ul className="list-disc pl-5">
           <li>
             <strong>IEA</strong>, Índice de Eficiência Acadêmica: quantos alunos concluem no prazo, quantos evadem e quantos ficam retidos.
@@ -116,11 +117,11 @@ export function ExplicacaoBlocos({ bloco, exemplo }: { bloco: string; exemplo: E
       </Detalhe>
 
       <Detalhe titulo="Assistência Estudantil" aberto={bloco === "ae"}>
-        <p className={CAIXA}>
+        <ComoLerEstaTela><p className={CAIXA}>
           <strong>Assistência do câmpus = parcela presencial + parcela EAD + parcela do Regime de Internato Pleno (RIP)</strong>. As duas
           primeiras seguem a matrícula do câmpus, com um peso maior onde a renda das famílias dos estudantes é menor; a parcela RIP vai só aos
           câmpus com alunos internos.
-        </p>
+        </p></ComoLerEstaTela>
         {e && (
           <p>
             {e.sigla} em {e.ano}: <strong>{reais.format(e.assistencia)}</strong>, e os câmpus somam {reais.format(e.assistenciaCampi)}

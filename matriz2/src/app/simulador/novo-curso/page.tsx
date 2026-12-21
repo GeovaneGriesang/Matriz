@@ -141,7 +141,7 @@ export default async function NovoCursoPage({ searchParams }: { searchParams: Pr
       <main className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-col gap-6 px-6 py-12 lg:px-12`}>
         <SubmenuSimulador />
         {cabecalho}
-        <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           A tabela de peso efetivo ainda não foi montada. Rode <code>npm run carregar:peso-efetivo -- 2027</code>.
         </p>
       </main>

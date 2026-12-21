@@ -258,10 +258,10 @@ export default async function OrcamentoDoEstadoPage() {
           <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
             Ano a ano, de {serie[0]!.exercicio} a {serie[serie.length - 1]!.exercicio}
           </h2>
-          <p className="text-sm text-neutral-600 dark:text-neutral-400">
+          <ComoLerEstaTela><p className="text-sm text-neutral-600 dark:text-neutral-400">
             O fechamento de cada ano (6º bimestre do RREO). A Constituição manda o Estado aplicar pelo menos 25% dos impostos em educação e 12% em saúde; a conta oficial
             desses mínimos usa só a receita de impostos, por isso a parte mostrada aqui (sobre a despesa total) é menor que o percentual legal.
-          </p>
+          </p></ComoLerEstaTela>
           <SerieAnual serie={serie} />
         </section>
       )}

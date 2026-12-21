@@ -1,5 +1,6 @@
 "use client";
 
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { useMemo, useState } from "react";
 import { aplicarCampos, comoBooleano, comoNumero, comoObjeto, comoTexto, useConfiguracaoSalvavel } from "@/components/configuracoes/ConfiguracoesSalvas";
 import { EXPLICACAO_INDICE, ROTULO_INDICE, type ChaveIndice, type IndicesCampus } from "@/lib/mdo/indicesCampus";
@@ -169,7 +170,7 @@ export function SimuladorDistribuicao({
       </section>
 
       {fonteInformado === "matriz-anterior" && valorInformadoExiste && (
-        <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           Ninguém cadastrou o valor informado de {anoBase} para {instituicao} (em <em>Admin, Valores recebidos</em>). Enquanto isso, o
           &quot;informado&quot; é a matriz de {anoBase} de cada câmpus.
         </p>
@@ -180,7 +181,7 @@ export function SimuladorDistribuicao({
         </p>
       )}
       {somaInformado === 0 && (
-        <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           Sem nenhum valor de {anoBase} para os câmpus, a parte mantida não tem como ser distribuída e vai pela matriz.
         </p>
       )}
@@ -247,17 +248,17 @@ export function SimuladorDistribuicao({
               </tfoot>
             </table>
           </div>
-          <p className="text-xs text-neutral-500">
+          <ComoLerEstaTela><p className="text-xs text-neutral-500">
             Os percentuais entre parênteses são a fatia de cada câmpus no total. A coluna &quot;Muda até o fim&quot; compara o último ano
             com o que o câmpus receberia se mantivesse a mesma fatia do informado de {anoBase}: mostra quem ganha e quem perde com a
             mudança de critério, sem misturar com o crescimento do orçamento.
-          </p>
+          </p></ComoLerEstaTela>
         </section>
       )}
 
       <section className="flex flex-col gap-2 rounded-lg border border-neutral-200 bg-neutral-50 p-4 text-sm text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
         <h2 className="font-semibold text-neutral-900 dark:text-neutral-100">Como esta conta é feita</h2>
-        <p>
+        <ComoLerEstaTela><p>
           O orçamento de {instituicao} para o Funcionamento se reparte, em cada ano, em três partes que somam 100%: o{" "}
           <strong>mantido</strong> (distribuído na proporção do que cada câmpus recebeu em {anoBase}), o <strong>índice</strong>{" "}
           (a matriz de cada câmpus multiplicada por um índice de qualidade e eficiência, o que premia quem entrega mais
@@ -268,7 +269,7 @@ export function SimuladorDistribuicao({
           Só a <em>proporção</em> do informado importa, não o valor em reais: o orçamento total é o da matriz, e a conta sempre
           fecha nele (a soma dos câmpus é igual ao orçamento em todos os anos). Nada é criado nem some: o que um câmpus ganha,
           outro perde.
-        </p>
+        </p></ComoLerEstaTela>
       </section>
     </div>
   );

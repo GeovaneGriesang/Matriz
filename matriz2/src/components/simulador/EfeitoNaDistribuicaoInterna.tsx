@@ -1,5 +1,6 @@
 "use client";
 
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { Fragment, useMemo, useState } from "react";
 import { SinalMaisMenos } from "@/components/SinalMaisMenos";
 import { efeitoNaDistribuicao, ROTULO_DA_REGRA } from "@/lib/mdo/distribuicaoInterna";
@@ -72,7 +73,7 @@ export function EfeitoNaDistribuicaoInterna({ dados, campus, series }: { dados: 
   return (
     <section className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
       <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">E na distribuição entre os câmpus do IFSul?</h2>
-      <p className="text-sm text-neutral-700 dark:text-neutral-300">
+      <ComoLerEstaTela><p className="text-sm text-neutral-700 dark:text-neutral-300">
         O ganho na matriz não chega inteiro a {curto(alvo.nome)}. O IFSul reparte o total entre os câmpus pela regra da Reitoria: a Matriz 3 é 90% da fatia de cada câmpus (de 2028 em
         diante), e quem cai em relação ao ano anterior é completado. Como o total repartido não muda, o que {curto(alvo.nome)} ganha a mais sai dos outros câmpus; e, se o câmpus está
         sendo completado ou está no piso, parte do ganho só reduz o complemento. A conta parte da distribuição {temOficial ? `oficial de ${dados.anoMatriz}` : `de ${dados.anoMatriz - 1}`}, com a matriz de{" "}
@@ -80,7 +81,7 @@ export function EfeitoNaDistribuicaoInterna({ dados, campus, series }: { dados: 
         entre câmpus, no quadro &quot;Como fazer a conta&quot;.
         {kExemplo >= 0 &&
           ` Exemplo: em ${anos[kExemplo]}, "${exemplo.rotulo}" soma ${reais.format(exemplo.ganhoPorAno[kExemplo]!)} à matriz, e ${curto(alvo.nome)} recebe ${reais.format(exemplo.noCampus[kExemplo]!.valor)} a mais (${centavos.format(exemplo.ganhoPorAno[kExemplo]! > 0 ? exemplo.noCampus[kExemplo]!.valor / exemplo.ganhoPorAno[kExemplo]! : 0)} por real de matriz).`}
-      </p>
+      </p></ComoLerEstaTela>
       <div className="tabela-rolavel">
         <table className="min-w-full text-xs">
           <thead className="bg-neutral-50 text-neutral-600 dark:bg-neutral-900 dark:text-neutral-400">

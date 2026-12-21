@@ -1,5 +1,6 @@
 "use client";
 
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { ContextoDaTela } from "@/components/chat/ChatDaTela";
 import { useConfiguracaoSalvavel } from "@/components/configuracoes/ConfiguracoesSalvas";
@@ -957,9 +958,9 @@ export function ProjecaoCiclos({
           </table>
         </div>
         {medida === "alunos" && (
-          <p className="text-sm text-neutral-600 dark:text-neutral-400">
+          <ComoLerEstaTela><p className="text-sm text-neutral-600 dark:text-neutral-400">
             <strong>Matrícula projetada:</strong> o número de alunos matriculados em cada ano. Cada matrícula vale 1, como a PNP conta (matrícula ativa em pelo menos um dia do ano). O primeiro ano é o número publicado; os seguintes são estimativa, com a evasão e a retenção da projeção. Quem faz dois cursos conta duas vezes.
-          </p>
+          </p></ComoLerEstaTela>
         )}
         {medida === "contados" && (
           <p className="text-sm text-neutral-600 dark:text-neutral-400">
@@ -968,22 +969,22 @@ export function ProjecaoCiclos({
         )}
         {medida === "mateq" && (
           <div className="flex flex-col gap-1 text-sm text-neutral-600 dark:text-neutral-400">
-            <p>
+            <ComoLerEstaTela><p>
               <strong>Matrícula equivalente (Mateq):</strong> pela Portaria MEC 847/2026, art. 2º, é a matrícula vezes o fator de carga horária (fech) e o fator de esforço do curso (fec). Fora do FIC, fech é 1: um aluno de um técnico com fec 1,02 vale 1,02. No FIC, fech é a carga horária ÷ 800: um aluno de um curso de 40 h com fec 1,1 vale 0,055. É sobre esta medida que se calculam os percentuais legais (técnico, formação de professores e Proeja). Os valores do fec são os da Portaria Setec 146/2021, até a Setec publicar o ato novo que a 847 prevê (art. 8º).
             </p>
             <p>
               Para o FIC usamos a carga horária do curso, como a PNP publica, e não a carga mínima citada na portaria (art. 3º). Assim o número confere com a PNP no ano de hoje. Esta medida não é a Matrícula Total, que a MDO usa para repartir o orçamento.
               {turmasSemFatorDaPnp > 0 ? ` ${inteiro.format(turmasSemFatorDaPnp)} turma(s) não foram achadas na PNP e usam o fec padrão do tipo de curso.` : ""}
-            </p>
+            </p></ComoLerEstaTela>
           </div>
         )}
-        <p className="text-xs text-neutral-500">
+        <ComoLerEstaTela><p className="text-xs text-neutral-500">
           O + de um ano abre, logo abaixo dele, de que curso vem cada parcela daquele ano (já matriculados, reposição e cursos novos), com a soma por modalidade.{" "}
           {mooc.manter ? <>O MOOC está fixo em {inteiro.format(Math.round(alvoMoocNoRecorte))} alunos por ano a partir de {anoCiclo + 1}; a diferença para a projeção está na Reposição. </> : null}
           {medida === "reais" ? <>Valores em reais de hoje, com o valor da matrícula de cada turma como está na matriz de {anoCiclo}. </> : null}
           Os anos que você digita nos cursos novos e nas paradas são anos reais do curso (quando a turma entra); a matriz de cada ano usa os dados de dois anos antes, por isso a
           primeira coluna é o ano da matriz (o ano real mais dois).
-        </p>
+        </p></ComoLerEstaTela>
       </section>
 
       <PorQueMuda
@@ -1854,9 +1855,9 @@ function DetalheDoAno({
           {completo ? `Mostrar só os ${LIMITE} maiores` : `Mostrar os ${detalhe.linhas.length} cursos`}
         </button>
       )}
-      <p className="text-neutral-500">
+      <ComoLerEstaTela><p className="text-neutral-500">
         Cada linha junta as turmas de um curso no câmpus. &quot;Já matriculados&quot; são os alunos de hoje que ainda estão no curso nesse ano; &quot;Reposição&quot;, as turmas novas que o curso recebe por continuar sendo ofertado; &quot;Cursos novos&quot;, os que você acrescentou no cenário. O total é o mesmo da linha do ano na tabela acima.
-      </p>
+      </p></ComoLerEstaTela>
     </div>
   );
 }

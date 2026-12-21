@@ -84,7 +84,7 @@ export default async function PnpPage({ searchParams }: { searchParams: Promise<
     return (
       <main className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-col gap-6 px-6 py-12 lg:px-12`}>
         {cabecalho}
-        <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           Nenhuma tabela da PNP carregada. Rode <code>npm run carregar:pnp -- 2027</code>.
         </p>
       </main>
@@ -264,11 +264,11 @@ export default async function PnpPage({ searchParams }: { searchParams: Promise<
       {!mostrar && (
         <div className="flex flex-col gap-2 rounded-lg border border-sky-300 bg-sky-50 p-4 text-sm text-sky-900 dark:border-sky-800 dark:bg-sky-950 dark:text-sky-100">
           <p className="font-medium">Escolha o recorte e clique em Mostrar.</p>
-          <p>
+          <ComoLerEstaTela><p>
             As tabelas da PNP têm milhões de linhas, por isso esta tela só busca os dados depois que você escolhe a tabela, o nível (rede, instituição ou câmpus), o ano-base
             e, se quiser, uma abertura em &quot;Detalhar por&quot;. O recorte já escolhido ({subaba}, {nivelEfetivo === "REDE" ? "rede" : nivelEfetivo === "INSTITUICAO" ? "instituição" : "câmpus"}, ano-base {ano})
             é um bom começo: é só clicar em Mostrar. O que cada tabela e cada termo significam está logo abaixo.
-          </p>
+          </p></ComoLerEstaTela>
         </div>
       )}
 
@@ -299,7 +299,7 @@ export default async function PnpPage({ searchParams }: { searchParams: Promise<
       )}
 
       {mostrar && linhas.length === 0 ? (
-        <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           Nenhuma linha para esse recorte. Nem toda tabela existe em todos os níveis (o nome do curso só existe por câmpus, por exemplo).
         </p>
       ) : mostrar ? (

@@ -88,7 +88,7 @@ export default async function DadosImportadosPage() {
           declara e o que ele abrange. Nada aqui é digitado à mão; recargas anteriores já
           substituídas não aparecem, só a que realmente alimenta o sistema hoje.
         </p>
-      </ComoLerEstaTela>
+      
         <p className="text-sm text-neutral-500 dark:text-neutral-400">
           A coluna <strong>Abrange</strong> merece atenção. Metade do material da MDO cobre apenas uma
           instituição; somar conjuntos de abrangências diferentes produz um total que parece de rede,
@@ -96,11 +96,11 @@ export default async function DadosImportadosPage() {
           dado pessoal por aluno (LGPD) só ficam disponíveis nos agregados já mostrados pelo sistema, e
           os marcados <strong>Informado</strong> não têm arquivo nenhum (foram digitados à mão); o
           clique leva para a tela onde o valor foi corrigido, não para um download.
-        </p>
+        </p></ComoLerEstaTela>
       </div>
 
       {linhasTabela.length === 0 ? (
-        <div className="rounded-lg border border-amber-300 bg-amber-50 p-5 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <div className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           Nenhum arquivo carregado ainda.
         </div>
       ) : (
@@ -117,7 +117,7 @@ export default async function DadosImportadosPage() {
             .map((f) => (
               <p
                 key={f.id}
-                className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200"
+                className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300"
               >
                 <strong>
                   {f.cicloOrcamento}, {f.fase ? ROTULO_FASE[f.fase] : f.arquivo}.

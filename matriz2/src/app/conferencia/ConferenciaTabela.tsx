@@ -54,7 +54,7 @@ function BlocoDaTabela({ b }: { b: BlocoDaConferencia }) {
           </tbody>
         </table>
       </div>
-      {b.aviso && <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">{b.aviso}</p>}
+      {b.aviso && <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">{b.aviso}</p>}
     </div>
   );
 }

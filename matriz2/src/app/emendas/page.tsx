@@ -78,10 +78,10 @@ export default async function EmendasPage({ searchParams }: { searchParams: Prom
             Emendas no IFSul: para onde foi cada uma, por câmpus, desde 2017
           </Link>
         </p>
-        <p className="text-neutral-600 dark:text-neutral-400">
+        <ComoLerEstaTela><p className="text-neutral-600 dark:text-neutral-400">
           As emendas que deputados, senadores, bancadas e comissões apresentaram ao projeto de lei orçamentária de {exercicio} para os Institutos Federais, os
           CEFETs e o Colégio Pedro II, com o IFSul em destaque. São propostas: o valor que fica só se conhece na lei aprovada (LOA).
-        </p>
+        </p></ComoLerEstaTela>
         <div className="flex flex-wrap items-center gap-2 rounded-md border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm dark:border-neutral-800 dark:bg-neutral-900">
           <span className="font-medium text-neutral-800 dark:text-neutral-200">Orçamento de:</span>
           {exercicios.map((a) =>

@@ -1,5 +1,6 @@
 "use client";
 
+import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { Fragment, useMemo, useState, type ReactNode } from "react";
 import { ehInstituicaoDestaque } from "@/lib/destaque";
 import { SinalMaisMenos } from "@/components/SinalMaisMenos";
@@ -742,10 +743,10 @@ export function EmendasPainel({ emendas, exercicio }: { emendas: EmendaDoPainel[
 
       {visao === "instituicoes" && (
         <section className="flex flex-col gap-2">
-          <p className="text-sm text-neutral-600 dark:text-neutral-400">
+          <ComoLerEstaTela><p className="text-sm text-neutral-600 dark:text-neutral-400">
             Cada instituição com o número de emendas e o valor, do maior para o menor, com o IFSul primeiro. O + abre as emendas da instituição logo abaixo. &quot;Fatia&quot; é a parte de cada uma no valor
             destinado às instituições com estes filtros.
-          </p>
+          </p></ComoLerEstaTela>
           <div className="tabela-rolavel rounded-xl border border-neutral-200 dark:border-neutral-800">
             <table className="w-full text-left text-sm">
               <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">

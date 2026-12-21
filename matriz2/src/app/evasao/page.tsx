@@ -103,7 +103,7 @@ export default async function EvasaoPage({ searchParams }: { searchParams: Promi
             </Link>
           ))}
         </div>
-        <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           A matriz de {ano} ainda não tem a 6ª fase da MDO (participação por curso), única fonte de perda
           por evasão. Não é que a evasão esteja zerada: este sistema simplesmente ainda não tem esse
           dado para {ano}.
@@ -255,10 +255,10 @@ export default async function EvasaoPage({ searchParams }: { searchParams: Promi
             </Link>
           )}
         </div>
-        <p className="text-sm font-normal text-neutral-500 dark:text-neutral-400">
+        <ComoLerEstaTela><p className="text-sm font-normal text-neutral-500 dark:text-neutral-400">
           Ordenado pela perda em reais. A coluna <strong>Taxa</strong> mostra outra história: um curso pequeno
           pode perder pouco dinheiro e ainda assim estar perdendo quase tudo que recebe. O <strong>+</strong> de um curso abre as turmas dele, com o código e o período.
-        </p>
+        </p></ComoLerEstaTela>
         <div className={`tabela-rolavel isolate rounded-lg border border-neutral-200 dark:border-neutral-800 ${fechar ? "max-h-[60vh]" : ""}`}>
           <EvasaoTabelaCursos cursos={cursos} />
         </div>
@@ -353,7 +353,7 @@ export default async function EvasaoPage({ searchParams }: { searchParams: Promi
         <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">Por câmpus</h2>
         <p className="text-sm text-neutral-600 dark:text-neutral-400">Clique no <strong>+</strong> de um câmpus para abrir os cursos dele logo abaixo da linha, e no <strong>−</strong> para fechar.</p>
         {algumNoPiso && (
-          <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+          <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
             Os câmpus marcados <strong>&quot;no piso&quot;</strong> já recebem o{" "}
             <Link href="/como-funciona#funcionamento" className="font-semibold underline underline-offset-2">
               Piso Mínimo

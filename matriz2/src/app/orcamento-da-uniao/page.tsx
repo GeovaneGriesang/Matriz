@@ -218,7 +218,7 @@ export default async function OrcamentoDaUniaoPage() {
           governo o propôs (PLOA) e como o Congresso o aprovou (LOA), mais as emendas parlamentares. A fonte de cada número aparece junto dele.
         </p>
       </ComoLerEstaTela>
-        <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100">
+        <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
           <strong>A LOA e o PLOA vão só até a instituição e o estado</strong> (o localizador de cada ação é "No Estado do Rio Grande do Sul"). Não existe valor por
           câmpus nesses documentos: não dá para confirmar por eles, por exemplo, se os R$ 700 mil de um câmpus novo foram pagos. O valor por câmpus fica em{" "}
           <Link href="/admin/valores-recebidos" className={PROSE_LINK}>
@@ -230,10 +230,10 @@ export default async function OrcamentoDaUniaoPage() {
 
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">Total do IFSul por documento e exercício</h2>
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        <ComoLerEstaTela><p className="text-sm text-neutral-600 dark:text-neutral-400">
           Todas as ações e todas as fontes de recurso. O PLOA é a proposta do governo (agosto do ano anterior); a LOA é a lei aprovada; "Lei mais créditos" é a
           LOA com os créditos abertos durante o ano; "Empenhado" é o que foi de fato comprometido.
-        </p>
+        </p></ComoLerEstaTela>
         <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
           <table className="w-full text-left text-sm">
             <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
@@ -259,18 +259,18 @@ export default async function OrcamentoDaUniaoPage() {
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-neutral-500">
+        <ComoLerEstaTela><p className="text-xs text-neutral-500">
           Fontes: PLOA 2026, Volume V; LOA 2026 (Lei nº 15.346/2026), Volume V; PLOA 2027 (versão de 28/08/2026), Volume V; todos no Quadro Síntese da unidade
           26436, Instituto Federal Sul-rio-grandense. Passe o mouse sobre o título de cada coluna para ver a fonte exata.
-        </p>
+        </p></ComoLerEstaTela>
       </section>
 
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">Por ação orçamentária</h2>
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        <ComoLerEstaTela><p className="text-sm text-neutral-600 dark:text-neutral-400">
           As seis primeiras linhas são as ações que pagam o funcionamento e a assistência dos câmpus, que é o que a matriz distribui. As demais são pessoal,
           benefícios e encargos. "Emenda na LOA" é a parte do valor da ação que veio de emenda parlamentar (resultado primário 6, emenda individual).
-        </p>
+        </p></ComoLerEstaTela>
         <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
           <table className="w-full text-left text-sm">
             <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
@@ -326,20 +326,20 @@ export default async function OrcamentoDaUniaoPage() {
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-neutral-500">
+        <ComoLerEstaTela><p className="text-xs text-neutral-500">
           Fontes: PLOA 2026, LOA 2026 e PLOA 2027, Volume V, Quadro dos Créditos Orçamentários da unidade 26436. No PLOA 2026 a ação 21IV (alimentação do
           estudante) estava incorporada à 2994; a LOA 2026 e o PLOA 2027 as trazem separadas, então compare 21IV e 2994 juntas.
-        </p>
+        </p></ComoLerEstaTela>
       </section>
 
       {orcamentoDespesa.length > 0 && (
         <section className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">Execução {ANO_EXECUCAO} por ação</h2>
-          <p className="text-sm text-neutral-600 dark:text-neutral-400">
+          <ComoLerEstaTela><p className="text-sm text-neutral-600 dark:text-neutral-400">
             Do orçamento aprovado ao dinheiro gasto, ação por ação, com a posição do Portal da Transparência
             {ultimoMes ? ` até o fim de ${NOMES_MES[ultimoMes - 1]} de ${ANO_EXECUCAO}` : ""}. "Inicial" é a LOA; "atualizado" é a LOA mais os créditos abertos durante o ano;
             "empenhado" é o que o IFSul já comprometeu; "realizado" é o que o Portal chama de orçamento realizado, que coincide com o valor pago.
-          </p>
+          </p></ComoLerEstaTela>
           <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
             <table className="w-full text-left text-sm">
               <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
@@ -368,17 +368,17 @@ export default async function OrcamentoDaUniaoPage() {
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-neutral-500">
+          <ComoLerEstaTela><p className="text-xs text-neutral-500">
             Fonte: {orcamentoDespesa[0]!.fonte}. As linhas verdes são as ações da matriz. O empenhado desta tabela vem do orçamento por unidade orçamentária; a tabela por
             câmpus abaixo vem da execução por unidade gestora. Os dois recortes não são idênticos, e na ação 20RL o total por UG fica cerca de 2% acima.
-          </p>
+          </p></ComoLerEstaTela>
         </section>
       )}
 
       {campi.length > 0 && (
         <section className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">Por câmpus: o valor da matriz e o que cada unidade gastou em {ANO_EXECUCAO}</h2>
-          <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100">
+          <p className="border-l-2 border-amber-400 pl-3 text-sm text-neutral-700 dark:text-neutral-300">
             <strong>Não são grandezas iguais.</strong> O valor da matriz é uma referência de distribuição: diz quanto cabe a cada câmpus pela regra, não é um
             limite de gasto nem um repasse carimbado. A execução é o que a unidade gestora (UG) do câmpus de fato empenhou e pagou nas ações 20RL (funcionamento) e
             2994 (assistência), que também recebem emenda, crédito suplementar e descentralização, e cujo pagamento acompanha o calendário do ano, não o da matriz.
@@ -457,20 +457,20 @@ export default async function OrcamentoDaUniaoPage() {
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-neutral-500">
+          <ComoLerEstaTela><p className="text-xs text-neutral-500">
             Fontes: valor da matriz em MDO, 5ª fase, matriz de {ANO_EXECUCAO} (Funcionamento final do câmpus, já com o Piso Mínimo; Assistência = presencial, EAD e
             Regime de Internato Pleno); execução em {fonteExecucao}, UG a UG, somando os planos orçamentários, sem restos a pagar. A Reitoria concentra despesa
             central (contratos e serviços de toda a instituição) e o bloco Reitorias da matriz, que não é aberto por câmpus; por isso fica fora da soma.
-          </p>
+          </p></ComoLerEstaTela>
         </section>
       )}
 
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">Emendas parlamentares individuais por ação e exercício</h2>
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        <ComoLerEstaTela><p className="text-sm text-neutral-600 dark:text-neutral-400">
           Do relatório do SIOP (Sistema Integrado de Planejamento e Orçamento): o que o parlamentar aprovou para a ação, o que indicou ao IFSul e o que foi
           impedido (inviabilizado) antes do pagamento. Só emendas individuais, com posição de 20/05/2026.
-        </p>
+        </p></ComoLerEstaTela>
         {emendasPorAcao.size === 0 ? (
           <p className="text-sm text-neutral-500">Nenhuma emenda individual do IFSul no relatório carregado.</p>
         ) : (
@@ -546,10 +546,10 @@ export default async function OrcamentoDaUniaoPage() {
 
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">Emendas somadas ao valor da instituição</h2>
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        <ComoLerEstaTela><p className="text-sm text-neutral-600 dark:text-neutral-400">
           O valor da matriz do IFSul (soma dos câmpus na 5ª fase, já com o Piso Mínimo) é o que a regra distribui. As emendas entram na mesma ação de funcionamento
           (20RL) e na de reestruturação (20RG) por fora da matriz. Somadas, mostram quanto o IFSul tem para funcionamento em 2026.
-        </p>
+        </p></ComoLerEstaTela>
         <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
           <table className="w-full text-left text-sm">
             <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
@@ -590,17 +590,17 @@ export default async function OrcamentoDaUniaoPage() {
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-neutral-500">
+        <ComoLerEstaTela><p className="text-xs text-neutral-500">
           O valor da matriz de 2027 é {reais.format(matriz[1]!.valor)}; o valor aprovado das emendas de 2027 só existirá depois da LOA 2027. As emendas já
           apresentadas ao PLOA 2027, para o IFSul e para toda a rede, estão em{" "}
           <Link href="/emendas" className={PROSE_LINK}>
             Emendas na Rede Federal
           </Link>
           . A emenda da ação 20RG não faz parte do funcionamento da matriz; está na tabela para mostrar o que o IFSul recebe além dela.
-        </p>
+        </p></ComoLerEstaTela>
       </section>
 
-      <p className="text-xs text-neutral-500">
+      <ComoLerEstaTela><p className="text-xs text-neutral-500">
         Veja também a{" "}
         <Link href="/situacao-dos-dados" className={PROSE_LINK}>
           situação dos dados
@@ -610,7 +610,7 @@ export default async function OrcamentoDaUniaoPage() {
           dados importados
         </Link>
         . Os valores do orçamento da União do IFSul foram lidos dos PDFs oficiais e conferidos: a soma dos créditos de cada documento fecha com o total do seu Quadro Síntese.
-      </p>
+      </p></ComoLerEstaTela>
     </main>
   );
 }
