@@ -36,7 +36,7 @@ export async function SiteHeader() {
           <InstitutoFederalMark size={32} />
           <span className="flex flex-col">
             <span className="text-sm font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">Matriz Orçamentária RFEPCT</span>
-            <span className="text-[11px] leading-tight text-neutral-500 dark:text-neutral-400">(Rede Federal de Educação Profissional, Científica e Tecnológica)</span>
+            <span className="text-xs leading-tight text-neutral-500 dark:text-neutral-400">(Rede Federal de Educação Profissional, Científica e Tecnológica)</span>
           </span>
         </Link>
         {acessoPleno && (
@@ -71,7 +71,7 @@ export async function SiteHeader() {
               >
                 <RoboAzul titulo="Avisos do sistema" />
                 {avisosNovos > 0 && (
-                  <span className="absolute -right-1 -top-1 min-w-4 rounded-full bg-blue-600 px-1 text-center text-[10px] font-bold leading-4 text-white">{avisosNovos > 99 ? "99+" : avisosNovos}</span>
+                  <span className="absolute -right-1 -top-1 min-w-4 rounded-full bg-blue-600 px-1 text-center text-xs font-bold leading-4 text-white">{avisosNovos > 99 ? "99+" : avisosNovos}</span>
                 )}
               </Link>
             )}

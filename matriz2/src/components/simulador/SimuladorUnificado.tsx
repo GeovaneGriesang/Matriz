@@ -568,7 +568,7 @@ function Cartao({ rotulo, valor, destaque }: { rotulo: string; valor: string; de
 function MiniCartao({ rotulo, valor, destaque, pequena }: { rotulo: string; valor: string; destaque?: string; pequena?: boolean }) {
   return (
     <div className="rounded-md border border-neutral-200 bg-neutral-50 p-3 dark:border-neutral-800 dark:bg-neutral-900">
-      <div className="text-[10px] font-medium text-neutral-500">{rotulo}</div>
+      <div className="text-xs font-medium text-neutral-500">{rotulo}</div>
       <div className={`mt-0.5 tabular-nums ${pequena ? "text-xs" : "text-sm font-semibold"} ${destaque ?? "text-neutral-900 dark:text-neutral-100"}`}>
         {valor}
       </div>

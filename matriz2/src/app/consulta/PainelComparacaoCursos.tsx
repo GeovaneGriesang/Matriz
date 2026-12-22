@@ -279,7 +279,7 @@ export function PainelComparacaoCursos({
                   <th key={c.id} className={`px-3 py-2 font-medium text-neutral-900 dark:text-neutral-100 ${ehPrincipal ? "border-b-2 border-if-green bg-if-green/15" : ""}`}>
                     <div className="flex items-start justify-between gap-2">
                       <span>
-                        {ehPrincipal && <span className="mb-1 block text-[10px] font-semibold text-if-green dark:text-green-400">principal</span>}
+                        {ehPrincipal && <span className="mb-1 block text-xs font-semibold text-if-green dark:text-green-400">principal</span>}
                         {c.curso}
                         {c.campus && (
                           <span className="block text-xs font-normal text-neutral-500">
@@ -313,7 +313,7 @@ export function PainelComparacaoCursos({
                       aria-expanded={abertas.has(linha.rotulo)}
                       aria-label={`O que é ${linha.rotulo}`}
                       title={`O que é ${linha.rotulo}`}
-                      className={`nao-imprimir inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold leading-none ${abertas.has(linha.rotulo) ? "border-if-green bg-if-green text-white" : "border-neutral-400 text-neutral-500 hover:border-if-green hover:text-if-green"}`}
+                      className={`nao-imprimir inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-xs font-bold leading-none ${abertas.has(linha.rotulo) ? "border-if-green bg-if-green text-white" : "border-neutral-400 text-neutral-500 hover:border-if-green hover:text-if-green"}`}
                     >
                       ?
                     </button>

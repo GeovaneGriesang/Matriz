@@ -1813,8 +1813,8 @@ function DetalheDoAno({
                 <td className="px-2 py-1">
                   {l.curso}
                   {l.oferta && l.oferta !== "NÃO SE APLICA" && l.oferta !== "*" ? <span className="text-neutral-500"> ({l.oferta.toLowerCase()})</span> : null}
-                  {l.novos !== 0 ? <span className="ml-1 rounded bg-amber-100 px-1 text-[10px] font-medium text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">novo</span> : null}
-                  {l.reformulado ? <span className="ml-1 rounded bg-violet-100 px-1 text-[10px] font-medium text-violet-800 dark:bg-violet-900/40 dark:text-violet-300">reformulado</span> : null}
+                  {l.novos !== 0 ? <span className="ml-1 rounded bg-amber-100 px-1 text-xs font-medium text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">novo</span> : null}
+                  {l.reformulado ? <span className="ml-1 rounded bg-violet-100 px-1 text-xs font-medium text-violet-800 dark:bg-violet-900/40 dark:text-violet-300">reformulado</span> : null}
                 </td>
                 {comCampus && <td className="px-2 py-1 text-neutral-600 dark:text-neutral-400">{nomeDoCampus(l.unidadeId)}</td>}
                 <td className="px-2 py-1 text-neutral-600 dark:text-neutral-400">{MODALIDADE_CURTA[l.repasse]}</td>

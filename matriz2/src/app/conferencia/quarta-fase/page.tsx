@@ -207,11 +207,11 @@ export default async function QuartaFasePage({ searchParams }: { searchParams: P
                   <td className={td}>
                     {referencia === null ? "sem par" : fator.format(referencia)}
                     {!temResultados && l.sextaFase && l.sextaFase.linhasNaQuartaFase > 1 && (
-                      <span className="block text-[10px] text-neutral-500">ciclo em {l.sextaFase.linhasNaQuartaFase} linhas</span>
+                      <span className="block text-xs text-neutral-500">ciclo em {l.sextaFase.linhasNaQuartaFase} linhas</span>
                     )}
                   </td>
                   <td className="px-2 py-1 text-center">{l.confere ? OK : NAO}</td>
-                  {!temResultados && <td className={`${tdE} min-w-56 text-[11px]`}>{l.sextaFase?.motivos.join("; ")}</td>}
+                  {!temResultados && <td className={`${tdE} min-w-56 text-xs`}>{l.sextaFase?.motivos.join("; ")}</td>}
                 </tr>
                 {l.linha === selecionada?.linha && (
                   <tr data-detalhe="1">
@@ -406,7 +406,7 @@ export default async function QuartaFasePage({ searchParams }: { searchParams: P
                     {c.letra} · {c.sigla}
                   </td>
                   <td className={tdE}>{c.nome}</td>
-                  <td className={`${tdE} font-mono text-[11px]`}>{c.formulaExcel}</td>
+                  <td className={`${tdE} font-mono text-xs`}>{c.formulaExcel}</td>
                   <td className={tdE}>
                     {c.explicacao}
                     {c.cabecalhoDiferente && <span className="mt-1 block text-amber-900 dark:text-amber-200">Atenção: {c.cabecalhoDiferente}</span>}

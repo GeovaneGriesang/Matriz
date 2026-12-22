@@ -252,7 +252,7 @@ export default async function OportunidadesPage({ searchParams }: { searchParams
                   <td className="px-3 py-1.5 text-xs text-neutral-500">
                     {r.tipoCurso}
                     {ofertadosNoCampus.has(`${r.rotulo.replace(/ \(.*\)$/, "")}|${r.tipoOferta}`) && (
-                      <span className="ml-1 rounded bg-if-green/10 px-1 text-[10px] font-semibold text-if-green">já no câmpus</span>
+                      <span className="ml-1 rounded bg-if-green/10 px-1 text-xs font-semibold text-if-green">já no câmpus</span>
                     )}
                   </td>
                   <td className="px-3 py-1.5 text-right tabular-nums">{decimal.format(r.peso)}</td>

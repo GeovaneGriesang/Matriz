@@ -191,7 +191,7 @@ export function DistribuicaoProjetada({
                         ×
                       </button>
                     )}
-                    {k > 0 && <div className="text-[10px] text-neutral-500">{pct.format(a.totalDistribuido / (resultado[k - 1]!.totalDistribuido || 1) - 1)} sobre {resultado[k - 1]!.ano}</div>}
+                    {k > 0 && <div className="text-xs text-neutral-500">{pct.format(a.totalDistribuido / (resultado[k - 1]!.totalDistribuido || 1) - 1)} sobre {resultado[k - 1]!.ano}</div>}
                   </td>
                 );
               })}
@@ -314,7 +314,7 @@ export function DistribuicaoProjetada({
                         <td key={a.ano} className={td}>
                           {reais.format(l?.total ?? 0)}{" "}
                           {l && (
-                            <span title={ROTULO_DA_REGRA[l.regra]} className={`ml-1 rounded px-1 text-[10px] font-semibold ${COR_DA_REGRA[l.regra]}`}>
+                            <span title={ROTULO_DA_REGRA[l.regra]} className={`ml-1 rounded px-1 text-xs font-semibold ${COR_DA_REGRA[l.regra]}`}>
                               {SIGLA_DA_REGRA[l.regra]}
                             </span>
                           )}

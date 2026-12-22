@@ -213,7 +213,7 @@ function Barras({
           >
             <span className="truncate">
               {i.rotulo}
-              {i.detalhe ? <span className="block truncate text-[10px] font-normal text-neutral-500">{i.detalhe}</span> : null}
+              {i.detalhe ? <span className="block truncate text-xs font-normal text-neutral-500">{i.detalhe}</span> : null}
             </span>
             <span className="flex h-3.5 overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800">
               <span style={{ width: `${(i.g4 / max) * 100}%`, background: COR_GND4 }} />
@@ -556,7 +556,7 @@ export function EmendasPainel({ emendas, exercicio }: { emendas: EmendaDoPainel[
             <span style={{ width: `${total > 0 ? (gnd4 / total) * 100 : 0}%`, background: COR_GND4 }} />
             <span style={{ width: `${total > 0 ? (gnd3 / total) * 100 : 0}%`, background: COR_GND3 }} />
           </span>
-          <span className="text-[11px] text-neutral-500">
+          <span className="text-xs text-neutral-500">
             {total > 0 ? `${Math.round((gnd4 / total) * 100)}% investimento, ${Math.round((gnd3 / total) * 100)}% custeio` : ""}
           </span>
         </Cartao>

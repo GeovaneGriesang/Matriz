@@ -125,7 +125,7 @@ export function SeletorSlotCurso({
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-2 text-xs font-medium text-neutral-500">
           {ehPrincipal ? "Curso principal" : `Curso ${indice}`}
-          {ehPrincipal && <span className="rounded-full bg-if-green px-2 py-0.5 text-[10px] font-semibold text-white">comparado aos outros</span>}
+          {ehPrincipal && <span className="rounded-full bg-if-green px-2 py-0.5 text-xs font-semibold text-white">comparado aos outros</span>}
         </span>
         {podeRemover && (
           <button type="button" onClick={() => navegar({ [`campus${indice}`]: undefined, [`curso${indice}`]: undefined })} className="text-xs text-neutral-500 underline hover:text-if-red">

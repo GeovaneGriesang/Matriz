@@ -58,7 +58,7 @@ export const ORDEM_DAS_MARCAS: Marca[] = ["ddi", "interno", "estadual", "municip
 
 export function Selo({ marca, className = "ml-1.5" }: { marca: Marca; className?: string }) {
   return (
-    <span className={`${className} inline-block whitespace-nowrap rounded px-1.5 py-0.5 align-middle text-[10px] font-semibold ${MARCAS[marca].selo}`}>
+    <span className={`${className} inline-block whitespace-nowrap rounded px-1.5 py-0.5 align-middle text-xs font-semibold ${MARCAS[marca].selo}`}>
       {MARCAS[marca].rotulo}
     </span>
   );

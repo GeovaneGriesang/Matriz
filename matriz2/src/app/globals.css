@@ -2,6 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Foco do teclado sempre visível, no verde da marca. Só aparece na navegação por teclado (focus-visible), não no clique. */
+:focus-visible {
+  outline: 2px solid #2f9e41;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.dark :focus-visible {
+  outline-color: #6fd17f;
+}
+
+/* Quem pede menos movimento no sistema operacional não recebe animações nem rolagem suave. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /*
  * Tabela que rola dentro da própria caixa, com o cabeçalho sempre visível. O cabeçalho só gruda quando a tabela tem uma
  * caixa de rolagem própria (um contêiner com overflow é o "referencial" do sticky), e por isso o limite de altura: sem

@@ -348,7 +348,7 @@ function CursosLadoALado({ anoA, anoB, cursos }: { anoA: number; anoB: number; c
   const totalB = cursos.reduce((a, c) => a + c.totalB, 0);
   const retidasA = turmas.reduce((a, t) => a + (t.retidaA ? (t.valorA ?? 0) : 0), 0);
   const retidasB = turmas.reduce((a, t) => a + (t.retidaB ? (t.valorB ?? 0) : 0), 0);
-  const selo = <span className="block text-[10px] font-medium text-amber-700 dark:text-amber-400">alunos retidos</span>;
+  const selo = <span className="block text-xs font-medium text-amber-700 dark:text-amber-400">alunos retidos</span>;
   return (
     <div className="flex flex-col gap-2">
       <ComoLerEstaTela><p className="text-xs text-neutral-600 dark:text-neutral-400">

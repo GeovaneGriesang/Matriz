@@ -313,7 +313,7 @@ export default async function ValorDoAlunoPage({ searchParams }: { searchParams:
                               <tr>
                                 <td className="px-2 py-1.5 text-neutral-700 dark:text-neutral-300">
                                   {dataCurta(t.inicio)} a {dataCurta(t.termino)}
-                                  <span className="block text-[10px] text-neutral-500">código {t.codigoCiclo}</span>
+                                  <span className="block text-xs text-neutral-500">código {t.codigoCiclo}</span>
                                 </td>
                                 <td className="px-2 py-1.5 text-right tabular-nums">{inteiro.format(t.alunos)}</td>
                                 <td className="px-2 py-1.5 text-right tabular-nums">

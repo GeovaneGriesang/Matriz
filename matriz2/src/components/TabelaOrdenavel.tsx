@@ -133,7 +133,7 @@ export function TabelaOrdenavel<T>({
                     }`}
                   >
                     {c.rotulo}
-                    <span aria-hidden className={`text-[10px] ${ativa ? "" : "opacity-0"}`}>
+                    <span aria-hidden className={`text-xs ${ativa ? "" : "opacity-0"}`}>
                       {ativa && ordenacao.direcao === "asc" ? "▼" : "▲"}
                     </span>
                   </button>
