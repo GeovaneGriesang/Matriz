@@ -98,7 +98,7 @@ export function PrestacaoDeContas({ linhas }: { linhas: LinhaExecutada[] }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end gap-3 rounded-lg border border-neutral-200 bg-neutral-50 p-3 dark:border-neutral-800 dark:bg-neutral-900">
-        <label className="flex flex-col gap-1 text-xs font-medium uppercase tracking-wide text-neutral-500">
+        <label className="flex flex-col gap-1 text-xs font-medium text-neutral-500">
           Câmpus
           <select value={campus} onChange={(e) => setCampus(e.target.value)} className={seletor}>
             <option value="">Todos</option>
@@ -107,7 +107,7 @@ export function PrestacaoDeContas({ linhas }: { linhas: LinhaExecutada[] }) {
             ))}
           </select>
         </label>
-        <label className="flex flex-col gap-1 text-xs font-medium uppercase tracking-wide text-neutral-500">
+        <label className="flex flex-col gap-1 text-xs font-medium text-neutral-500">
           Quem destinou
           <select value={autor} onChange={(e) => setAutor(e.target.value)} className={seletor}>
             <option value="">Todos</option>
@@ -116,7 +116,7 @@ export function PrestacaoDeContas({ linhas }: { linhas: LinhaExecutada[] }) {
             ))}
           </select>
         </label>
-        <label className="flex flex-col gap-1 text-xs font-medium uppercase tracking-wide text-neutral-500">
+        <label className="flex flex-col gap-1 text-xs font-medium text-neutral-500">
           De
           <select value={de} onChange={(e) => setDe(Number(e.target.value))} className={seletor}>
             {anos.map((a) => (
@@ -124,7 +124,7 @@ export function PrestacaoDeContas({ linhas }: { linhas: LinhaExecutada[] }) {
             ))}
           </select>
         </label>
-        <label className="flex flex-col gap-1 text-xs font-medium uppercase tracking-wide text-neutral-500">
+        <label className="flex flex-col gap-1 text-xs font-medium text-neutral-500">
           Até
           <select value={ate} onChange={(e) => setAte(Number(e.target.value))} className={seletor}>
             {anos.map((a) => (
@@ -292,7 +292,7 @@ function DetalheDoGrupo({ linhas }: { linhas: LinhaExecutada[] }) {
 function Cartao({ titulo, valor, nota }: { titulo: string; valor: string; nota: string }) {
   return (
     <div className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
-      <div className="text-xs font-medium uppercase tracking-wide text-neutral-500">{titulo}</div>
+      <div className="text-xs font-medium text-neutral-500">{titulo}</div>
       <div className="mt-1 text-xl font-semibold tabular-nums text-neutral-900 dark:text-neutral-100">{valor}</div>
       <div className="mt-1 text-xs text-neutral-500">{nota}</div>
     </div>

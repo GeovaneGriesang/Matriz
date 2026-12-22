@@ -4,7 +4,7 @@ import type { Prisma } from "@prisma/client";
 
 /**
  * Grava uma linha em `RegistroAuditoria`. Chamada por toda ação sensível (login,
- * logout, troca de senha, correção manual de dados) — é o que responde "quem
+ * logout, troca de senha, correção manual de dados), é o que responde "quem
  * mudou o quê, e quando", requisito explícito do sistema.
  *
  * O IP vem do cabeçalho `x-forwarded-for` (o Caddy da VM está na frente da

@@ -168,7 +168,7 @@ export function ValoresRecebidosPainel({
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-1">
-        <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Ano da matriz</span>
+        <span className="text-xs font-medium text-neutral-500">Ano da matriz</span>
         <div className="flex gap-1">
           {anos.map((a) => (
             <Link
@@ -188,7 +188,7 @@ export function ValoresRecebidosPainel({
 
       {instituicoes.length > 1 && (
       <div className="flex flex-col gap-1">
-        <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Instituição</span>
+        <span className="text-xs font-medium text-neutral-500">Instituição</span>
         <div className="flex flex-wrap gap-1">
           {instituicoes.map((i) => (
             <button
@@ -235,7 +235,7 @@ export function ValoresRecebidosPainel({
 
           <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
             <table className="w-full text-sm">
-              <thead className="bg-neutral-50 text-left text-xs uppercase text-neutral-500 dark:bg-neutral-900 dark:text-neutral-400">
+              <thead className="bg-neutral-50 text-left text-xs text-neutral-500 dark:bg-neutral-900 dark:text-neutral-400">
                 <tr>
                   <th className="px-4 py-2.5 font-medium">Câmpus</th>
                   <th className="px-4 py-2.5 font-medium">Valor recebido (R$)</th>

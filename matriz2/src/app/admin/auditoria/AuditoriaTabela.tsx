@@ -16,7 +16,7 @@ const formatoData = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeS
 /**
  * Client Component só para hospedar `colunas` (com funções `valor`/`render`):
  * `TabelaOrdenavel` é "use client", e uma função não atravessa a fronteira de
- * Server para Client Component como prop — precisa nascer já do lado do cliente.
+ * Server para Client Component como prop, precisa nascer já do lado do cliente.
  * A página (Server Component) só entrega os dados, sem nenhuma função nas props.
  */
 export function AuditoriaTabela({ registros }: { registros: RegistroLinha[] }) {

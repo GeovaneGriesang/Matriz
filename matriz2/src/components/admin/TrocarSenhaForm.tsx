@@ -7,7 +7,7 @@ import { trocarMinhaSenhaAction } from "@/server/actions/usuarios";
 /**
  * `trocaObrigatoria` vem de `precisaTrocarSenha` (senha gerada pelo sistema): depois
  * de trocar com sucesso, manda para uma tela que qualquer admin acessa (não só
- * super-admin), em vez de deixar a mensagem de sucesso parada aqui — a pessoa entrou
+ * super-admin), em vez de deixar a mensagem de sucesso parada aqui, a pessoa entrou
  * numa conta nova, ainda não tem motivo para ficar em "Minha conta".
  */
 export function TrocarSenhaForm({ trocaObrigatoria = false }: { trocaObrigatoria?: boolean }) {

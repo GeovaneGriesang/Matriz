@@ -50,7 +50,7 @@ export default async function DadosImportadosPage() {
 
   // Toda recarga (`npm run carregar`) apaga e recria as linhas da fase que está
   // sendo carregada, deixando a `FonteDados` antiga sem NENHUM registro apontando
-  // pra ela — ela continua existindo, só não é mais usada por nada. Mostrar só a
+  // pra ela, ela continua existindo, só não é mais usada por nada. Mostrar só a
   // que ainda tem registro é como enxergar "a versão em uso", sem precisar de um
   // campo "ativo" à parte: se nada aponta pra ela, ela já não alimenta o sistema.
   //

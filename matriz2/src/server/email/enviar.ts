@@ -5,7 +5,7 @@ import nodemailer, { type Transporter } from "nodemailer";
  * a recuperação de senha (decisão em 2026-09-05: código por e-mail, não
  * mais senha temporária mostrada na tela). `SMTP_USER`, `SMTP_PASS` (senha de app) e
  * `EMAIL_REMETENTE` ficam no `.env`; sem eles configurados, cada função lança um erro
- * claro em vez de falhar calada — quem chama decide o que fazer (ver
+ * claro em vez de falhar calada, quem chama decide o que fazer (ver
  * `criarUsuarioAction`, que ainda cria o usuário e o código mesmo se o e-mail falhar,
  * para não perder o cadastro por causa disso).
  *

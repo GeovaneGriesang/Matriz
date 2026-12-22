@@ -81,7 +81,7 @@ export function TelasPorPerfilPainel({ grupos, preConfiguracao, marcadasIniciais
       {botoes}
       <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
         <table className="w-full text-sm">
-          <thead className="text-left text-xs uppercase tracking-wide text-neutral-500">
+          <thead className="text-left text-xs text-neutral-500">
             <tr className="border-b border-neutral-200 dark:border-neutral-800">
               <th className="px-3 py-2">Tela</th>
               {PERFIS_CONFIGURAVEIS.map((p) => (

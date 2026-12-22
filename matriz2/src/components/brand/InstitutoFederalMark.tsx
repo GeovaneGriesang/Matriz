@@ -3,7 +3,7 @@
  * descrita no Manual de Aplicação da Marca IF (Setec/MEC nº 31/2015): módulo
  * x, espaçamento de 20% de x entre módulos, raio de arredondamento de 10% de
  * x, círculo 10% maior que x. Usa apenas as cores oficiais da rede (verde,
- * vermelho, preto) — nunca deve ser recolorido, distorcido ou rotacionado.
+ * vermelho, preto), nunca deve ser recolorido, distorcido ou rotacionado.
  */
 interface InstitutoFederalMarkProps {
   size?: number;
@@ -28,7 +28,7 @@ const GREEN_CELLS: Array<[number, number]> = [
   [1, 3],
 ];
 
-// A marca ocupa 3 colunas e 4 linhas — não é quadrada. O viewBox precisa
+// A marca ocupa 3 colunas e 4 linhas, não é quadrada. O viewBox precisa
 // cobrir as 4 linhas inteiras, senão a última linha fica cortada.
 const COLS = 3;
 const ROWS = 4;

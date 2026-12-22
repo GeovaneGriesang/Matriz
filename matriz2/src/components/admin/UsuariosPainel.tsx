@@ -40,8 +40,8 @@ const ROTULO_PAPEL: Record<Papel, string> = {
 /**
  * Painel de gestão de usuários: criar (manda e-mail de primeiro acesso), resetar
  * senha manualmente (reserva sem e-mail, gera senha temporária) e ativar/desativar.
- * A senha do reset manual só existe nesta resposta — não fica salva em lugar nenhum
- * — por isso fica destacada até quem a gerou fechar o aviso.
+ * A senha do reset manual só existe nesta resposta, não fica salva em lugar nenhum
+ * por isso fica destacada até quem a gerou fechar o aviso.
  */
 export function UsuariosPainel({
   usuarios,

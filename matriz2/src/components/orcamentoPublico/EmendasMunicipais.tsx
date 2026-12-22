@@ -85,7 +85,7 @@ export function EmendasMunicipais({ emendas }: { emendas: EmendaDaTela[] }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end gap-3 rounded-lg border border-neutral-200 bg-neutral-50 p-3 dark:border-neutral-800 dark:bg-neutral-900">
-        <label className="flex flex-col gap-1 text-xs font-medium uppercase tracking-wide text-neutral-500">
+        <label className="flex flex-col gap-1 text-xs font-medium text-neutral-500">
           Orçamento de
           <select
             value={ano}
@@ -103,7 +103,7 @@ export function EmendasMunicipais({ emendas }: { emendas: EmendaDaTela[] }) {
             ))}
           </select>
         </label>
-        <label className="flex flex-col gap-1 text-xs font-medium uppercase tracking-wide text-neutral-500">
+        <label className="flex flex-col gap-1 text-xs font-medium text-neutral-500">
           Tipo
           <select value={tipo} onChange={(e) => setTipo(e.target.value)} className={seletor}>
             <option value="">Todos</option>
@@ -111,7 +111,7 @@ export function EmendasMunicipais({ emendas }: { emendas: EmendaDaTela[] }) {
             <option value="Bancada">De bancada (do partido)</option>
           </select>
         </label>
-        <label className="flex flex-col gap-1 text-xs font-medium uppercase tracking-wide text-neutral-500">
+        <label className="flex flex-col gap-1 text-xs font-medium text-neutral-500">
           Secretaria
           <select value={secretaria} onChange={(e) => setSecretaria(e.target.value)} className={seletor}>
             <option value="">Todas</option>
@@ -120,7 +120,7 @@ export function EmendasMunicipais({ emendas }: { emendas: EmendaDaTela[] }) {
             ))}
           </select>
         </label>
-        <label className="flex flex-col gap-1 text-xs font-medium uppercase tracking-wide text-neutral-500">
+        <label className="flex flex-col gap-1 text-xs font-medium text-neutral-500">
           Procurar no texto
           <input value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="escola, APM, IFSul..." className={seletor} />
         </label>
@@ -338,7 +338,7 @@ function ListaDeEmendas({ emendas, compacta }: { emendas: EmendaDaTela[]; compac
 function Quadro({ titulo, valor, nota }: { titulo: string; valor: string; nota: string }) {
   return (
     <div className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
-      <div className="text-xs font-medium uppercase tracking-wide text-neutral-500">{titulo}</div>
+      <div className="text-xs font-medium text-neutral-500">{titulo}</div>
       <div className="mt-1 text-xl font-semibold tabular-nums text-neutral-900 dark:text-neutral-100">{valor}</div>
       <div className="mt-1 text-xs text-neutral-500">{nota}</div>
     </div>

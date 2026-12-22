@@ -55,7 +55,7 @@ export function FiltrosDoCenario({ filtros, onChange, resumo }: { filtros: Filtr
       <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-5">
         {GRUPOS.map((g) => (
           <fieldset key={g.chave} className="flex flex-col gap-1">
-            <legend className="mb-1 text-xs font-medium uppercase tracking-wide text-neutral-500">{g.titulo}</legend>
+            <legend className="mb-1 text-xs font-medium text-neutral-500">{g.titulo}</legend>
             {g.opcoes.map((o) => (
               <label key={o.valor} className="flex items-start gap-2 text-sm text-neutral-700 dark:text-neutral-300">
                 <input type="checkbox" checked={filtros[g.chave].includes(o.valor)} onChange={() => alternar(g.chave, o.valor)} className="mt-1 accent-if-green" />

@@ -93,7 +93,7 @@ export function CalculoAoVivo({ ciclos }: { ciclos: CicloResumoCalculo[] }) {
               ) : (
                 <>
                   Este ciclo já tem o valor de referência e o ajuste, mas a MDO ainda não homologou os blocos
-                  Funcionamento, Reitorias e Qualidade e Eficiência aqui — por isso a barra fica sem essa parte,
+                  Funcionamento, Reitorias e Qualidade e Eficiência aqui, por isso a barra fica sem essa parte,
                   em vez de mostrar um zero que não corresponde à realidade.
                 </>
               )}

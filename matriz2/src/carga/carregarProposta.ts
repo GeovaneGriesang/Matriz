@@ -107,16 +107,16 @@ const DB = {
 } as const;
 
 /**
- * DADOS BASE de 2026 tem outro layout — confirma o que o usuário já esperava
- * ("tivemos alterações na forma de gerar a matriz de 2026 para 2027"). Conferido em
+ * DADOS BASE de 2026 tem outro layout, o que confirma a mudança na forma de gerar a matriz
+ * de 2026 para 2027. Conferido em
  * 2026-09-05 contra a fonte alternativa de 2026 (ver `caminhos.ts`).
  *
  * Só três parâmetros têm célula própria aqui; os demais (funcionamentoTotal,
  * assistenciaTotal, pisoTotal, reitoriasTotal, qualidadeEficienciaTotal, valorIea,
- * valorRap, valorIapl, valorMatricula*) não existem preenchidos nesta planilha — as
+ * valorRap, valorIapl, valorMatricula*) não existem preenchidos nesta planilha, as
  * fórmulas de valor por câmpus em COMPLETO PROPOSTA (colunas V/W/X/Y e AO/AV) todas
  * multiplicam a matrícula ponderada pelo "valor por matrícula", que fica justamente
- * em I29/I33/I37/I41 no layout de 2027 — e essas quatro células estão vazias aqui.
+ * em I29/I33/I37/I41 no layout de 2027, e essas quatro células estão vazias aqui.
  * A MDO nunca calculou o valor final para esta versão do arquivo: o que ele traz são
  * os INSUMOS (matrícula, indicadores brutos), não o resultado distribuído. Por isso
  * ficam de fora deste mapa (a chave ausente é lida como "sem célula", nunca como uma
@@ -191,7 +191,7 @@ export async function carregarProposta(ano: number): Promise<ResultadoProposta> 
       abrangencia: "REDE",
       checksum: checksumArquivo(caminho),
       ressalva: layout2026
-        ? "Não é a exportação oficial do usuário na MDO (essa saiu com a matrícula por câmpus " +
+        ? "Não é a exportação oficial da MDO (essa saiu com a matrícula por câmpus " +
           "zerada): veio por outro canal, com matrícula e indicadores reais. Mas a MDO nunca " +
           "calculou, nesta versão, o valor final por matrícula (DADOS BASE não traz esse número), " +
           "então o Funcionamento e a Assistência Estudantil por câmpus ficam em zero aqui também, " +

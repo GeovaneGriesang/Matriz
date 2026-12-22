@@ -8,7 +8,7 @@ import { localizarArquivoOriginal } from "@/carga/caminhos";
  * Baixa o arquivo original que gerou uma `FonteDados`, pelo link em "Dados
  * importados" (pedido: conferir o dado direto na planilha da MDO, sem
  * pedir pra outra pessoa reenviar). Nunca serve o arquivo de uma fonte com dado
- * pessoal por aluno (LGPD) — essas ficam de fora mesmo que alguém chegue direto
+ * pessoal por aluno (LGPD), essas ficam de fora mesmo que alguém chegue direto
  * nesta URL sem passar pelo link da tela (a tela já esconde o link, mas a
  * proteção de verdade é aqui, não lá).
  */

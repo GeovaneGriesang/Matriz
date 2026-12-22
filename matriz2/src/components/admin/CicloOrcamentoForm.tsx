@@ -93,7 +93,7 @@ export function CicloOrcamentoForm({ ciclo, somenteLeitura = false }: { ciclo: C
   const [salvando, setSalvando] = useState(false);
   const [resultado, setResultado] = useState<{ tipo: "ok" | "erro"; texto: string } | null>(null);
   // Só o campo em edição no momento mostra o número puro; os demais (e este, antes de
-  // focar e depois de sair) mostram "R$ 30.777.157,70" — formatar todos ao mesmo
+  // focar e depois de sair) mostram "R$ 30.777.157,70", formatar todos ao mesmo
   // tempo exigiria uma máscara que reescreve o texto a cada tecla, e isso atropela o
   // cursor. Trocar a representação só ao focar/desfocar evita esse problema.
   const [campoFocado, setCampoFocado] = useState<string | null>(null);

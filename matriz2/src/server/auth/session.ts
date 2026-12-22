@@ -83,7 +83,7 @@ export interface UsuarioLogado {
 
 /**
  * Server Components/Layouts: o usuário da sessão válida, ou `null`. Sessões
- * expiradas não são apagadas aqui (só filtradas) — quem limpa é o próprio login,
+ * expiradas não são apagadas aqui (só filtradas), quem limpa é o próprio login,
  * que remove as expiradas do mesmo usuário antes de criar uma nova.
  */
 export async function getAdminSession(): Promise<UsuarioLogado | null> {
@@ -126,7 +126,7 @@ export async function getSessaoReal(): Promise<UsuarioLogado | null> {
   };
 }
 
-/** Apaga a sessão do banco (não só o cookie) — é o que torna o token inútil de imediato. */
+/** Apaga a sessão do banco (não só o cookie), é o que torna o token inútil de imediato. */
 export async function apagarSessaoAtual(): Promise<void> {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
@@ -147,7 +147,7 @@ export async function requireAdminSessionOrResponse(): Promise<NextResponse | nu
 /**
  * Layouts de páginas admin: redireciona para o login se não houver sessão válida.
  * Com sessão válida mas senha gerada (criação de conta ou reset por um super-admin),
- * força a ida para `/admin/conta` antes de deixar entrar em qualquer outra tela — a
+ * força a ida para `/admin/conta` antes de deixar entrar em qualquer outra tela, a
  * própria página de troca de senha é a única exceção, para não virar um loop.
  */
 export async function requireAdminOrRedirect(nextPath: string): Promise<UsuarioLogado> {
@@ -182,7 +182,7 @@ export async function requireGestorDeUsuariosOrRedirect(nextPath: string): Promi
 /**
  * Telas que vêm de dados da MDO (Consulta, Comparativo, Evasão, Simulador, Dados
  * importados, Correção manual): decisão de 2026-09-05, exigem admin ou super-admin.
- * Usuário `PADRAO` existe, mas por enquanto não enxerga nenhuma delas — ver
+ * Usuário `PADRAO` existe, mas por enquanto não enxerga nenhuma delas, ver
  * `/admin/inicio` e o comentário no topo de `schema.prisma`.
  */
 export async function requireAcessoPlenoOrRedirect(nextPath: string): Promise<UsuarioLogado> {

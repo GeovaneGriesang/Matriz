@@ -57,7 +57,7 @@ const OPCIONAIS = new Set([
  * QUAL campo foi corrigido, só de que o ciclo inteiro passou por uma mão humana
  * depois da última carga da MDO. A próxima vez que `npm run carregar` rodar para
  * este ano, a correção é apagada e o valor da MDO volta (o loader sempre faz
- * `deleteMany` antes de recriar, ver `carregarProposta.ts`) — o que é o
+ * `deleteMany` antes de recriar, ver `carregarProposta.ts`), o que é o
  * comportamento certo: a correção manual é uma ponte até a MDO publicar certo, não
  * uma decisão permanente que sobrevive a uma reimportação.
  */
@@ -105,7 +105,7 @@ export async function salvarCicloOrcamentoManualAction(formData: FormData): Prom
   }
 
   // A fonte da correção é opcional no formulário, mas sempre exibida ao lado do dado
-  // (ver comentário em `OrigemDados` no schema) — sem ela, "corrigido à mão" não diz
+  // (ver comentário em `OrigemDados` no schema), sem ela, "corrigido à mão" não diz
   // de onde o número realmente veio, só que alguém digitou.
   const fonteInformada = String(formData.get("fonte") ?? "").trim();
   const nomeArquivo = `Correção manual, ciclo ${ano}`;

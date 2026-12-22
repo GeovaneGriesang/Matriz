@@ -63,7 +63,7 @@ export default async function DistribuicaoPage({ searchParams }: { searchParams:
         role="status"
         className="flex flex-col gap-1 rounded-lg border-2 border-amber-500 bg-amber-50 px-4 py-3 text-amber-900 dark:border-amber-600 dark:bg-amber-950 dark:text-amber-200"
       >
-        <span className="text-sm font-bold uppercase tracking-wide">A proposta oficial da Reitoria para 2027</span>
+        <span className="text-sm font-bold">A proposta oficial da Reitoria para 2027</span>
         <span className="text-sm">
           A proposta da Reitoria (versão 01) é a oficial para 2027, e o total de cada câmpus nela está gravado como valor informado de 2027, em Valores recebidos.
         </span>
@@ -193,11 +193,11 @@ export default async function DistribuicaoPage({ searchParams }: { searchParams:
 
       <div className="flex flex-wrap items-end gap-4 rounded-lg border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-neutral-900">
         <div className="flex min-w-72 flex-1 flex-col gap-1">
-          <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Instituição</span>
+          <span className="text-xs font-medium text-neutral-500">Instituição</span>
           <SeletorInstituicao instituicoes={instituicoes} siglaEscolhida={instituicao.sigla} urlPorSigla={urlPorSigla} />
         </div>
         <div className="flex flex-col gap-1">
-          <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Primeiro ano da transição</span>
+          <span className="text-xs font-medium text-neutral-500">Primeiro ano da transição</span>
           <div className="flex gap-1">
             {[2026, 2027].map((a) => (
               <Link

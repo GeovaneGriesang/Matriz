@@ -84,7 +84,7 @@ function maisRecente(pasta: string, nomeBase: string): string | null {
  * A exportação oficial da MDO para 2026 saiu com a matrícula por câmpus zerada (ver
  * `carregarProposta.ts`), e o IFTM nunca corrigiu. Para 2026, e só para 2026, existe
  * uma fonte alternativa: um arquivo da mesma proposta, obtido por outro canal (não a
- * exportação oficial do usuário), com matrícula e indicadores de verdade — ainda que
+ * exportação oficial da MDO), com matrícula e indicadores de verdade, ainda que
  * sem o valor final por matrícula (ver ressalva gravada em `carregarProposta.ts`).
  * O nome do arquivo carrega "2025" porque é o ano em que a proposta foi GERADA
  * ("Gerado em 06/11/2025"), não o ciclo que ela propõe.
@@ -288,7 +288,7 @@ export function existe(caminho: string): boolean {
  * `fase` preenchida e vivem em "03 - Indicadores"; cada fase busca só dentro da sua
  * própria pasta para não confundir arquivos de mesmo nome em fases diferentes (ex.:
  * "Matriz Distribuição Orçamentária 2027.xlsx" existe tanto na 5ª fase quanto,
- * por engano da própria MDO, dentro da 2ª fase por aluno — ver
+ * por engano da própria MDO, dentro da 2ª fase por aluno, ver
  * `conferenciaExtracaoAluno`).
  */
 const PASTA_QUARTA_FASE = path.join(EXPORTADOS, "01 - Matriz orçamentária", "4a fase - Checagem de Matrículas Totais");
@@ -347,7 +347,7 @@ function buscarArquivoRecursivo(pasta: string, nomeArquivo: string): string | nu
 
 /**
  * Acha de volta, no disco, o arquivo original que gerou uma `FonteDados` já
- * carregada — para o link de baixar em "Dados importados". Busca pelo nome exato
+ * carregada, para o link de baixar em "Dados importados". Busca pelo nome exato
  * (`arquivo`) dentro da pasta da fase certa; `null` se não achar (arquivo movido,
  * apagado, ou `MATRIZ2_DADOS` apontando para outro lugar nesta máquina).
  */

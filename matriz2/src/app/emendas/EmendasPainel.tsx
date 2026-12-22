@@ -234,7 +234,7 @@ function Cartao({ titulo, valor, detalhe, destaque, children }: { titulo: string
         destaque ? "border-if-green/50 bg-if-green/5" : "border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-950"
       }`}
     >
-      <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">{titulo}</span>
+      <span className="text-xs font-medium text-neutral-500">{titulo}</span>
       <span className={`text-2xl font-semibold tabular-nums ${destaque ? "text-if-green" : "text-neutral-900 dark:text-neutral-100"}`}>{valor}</span>
       <span className="text-xs text-neutral-600 dark:text-neutral-400">{detalhe}</span>
       {children}
@@ -439,7 +439,7 @@ export function EmendasPainel({ emendas, exercicio }: { emendas: EmendaDoPainel[
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Quais emendas</span>
+        <span className="text-xs font-medium text-neutral-500">Quais emendas</span>
         {(
           [
             ["diretas", "Direto às instituições"],
@@ -455,7 +455,7 @@ export function EmendasPainel({ emendas, exercicio }: { emendas: EmendaDoPainel[
 
       <section className="flex flex-col gap-4 rounded-xl border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-neutral-900">
         <div className="flex flex-col gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Quem destinou</span>
+          <span className="text-xs font-semibold text-neutral-500">Quem destinou</span>
           <div className="flex flex-wrap gap-2">
             {TIPOS.map((t) => (
               <button
@@ -484,7 +484,7 @@ export function EmendasPainel({ emendas, exercicio }: { emendas: EmendaDoPainel[
           </div>
         </div>
         <div className="flex flex-col gap-2 border-t border-neutral-200 pt-3 dark:border-neutral-800">
-          <span className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Para onde vai</span>
+          <span className="text-xs font-semibold text-neutral-500">Para onde vai</span>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <Seletor rotulo="Instituição" valor={f.sigla} aoMudar={(v) => mudar("sigla", v)} opcoes={opcoes((e) => quemRecebe(e))} todos="Todas" />
             <Seletor rotulo="Região" valor={f.regiao} aoMudar={(v) => mudar("regiao", v)} opcoes={opcoes((e) => (e.uf ? (REGIAO[e.uf] ?? null) : null))} todos="Todas" />
@@ -681,7 +681,7 @@ export function EmendasPainel({ emendas, exercicio }: { emendas: EmendaDoPainel[
           </p>
           <div className="tabela-rolavel rounded-xl border border-neutral-200 dark:border-neutral-800">
             <table className="w-full text-left text-sm">
-              <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
+              <thead className="bg-neutral-50 text-xs text-neutral-500 dark:bg-neutral-900">
                 <tr>
                   <th className="px-3 py-2">Autor</th>
                   <th className="px-3 py-2">Tipo</th>
@@ -749,7 +749,7 @@ export function EmendasPainel({ emendas, exercicio }: { emendas: EmendaDoPainel[
           </p></ComoLerEstaTela>
           <div className="tabela-rolavel rounded-xl border border-neutral-200 dark:border-neutral-800">
             <table className="w-full text-left text-sm">
-              <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
+              <thead className="bg-neutral-50 text-xs text-neutral-500 dark:bg-neutral-900">
                 <tr>
                   <th className="px-3 py-2">Posição</th>
                   <th className="px-3 py-2">Instituição</th>
@@ -827,7 +827,7 @@ export function EmendasPainel({ emendas, exercicio }: { emendas: EmendaDoPainel[
           </p>
           <div className="tabela-rolavel rounded-xl border border-neutral-200 dark:border-neutral-800">
             <table className="w-full text-left text-sm">
-              <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
+              <thead className="bg-neutral-50 text-xs text-neutral-500 dark:bg-neutral-900">
                 <tr>
                   <th className="px-3 py-2">Emenda</th>
                   <th className="px-3 py-2">Autor</th>

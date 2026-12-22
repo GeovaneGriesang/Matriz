@@ -236,7 +236,7 @@ export default async function OrcamentoDaUniaoPage() {
         </p></ComoLerEstaTela>
         <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
           <table className="w-full text-left text-sm">
-            <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
+            <thead className="bg-neutral-50 text-xs text-neutral-500 dark:bg-neutral-900">
               <tr>
                 {COLUNAS_TOTAIS.map((c) => (
                   <th key={c.rotulo} className="px-3 py-2 text-right" title={fonteDe(c.documento, c.exercicio)}>
@@ -273,7 +273,7 @@ export default async function OrcamentoDaUniaoPage() {
         </p></ComoLerEstaTela>
         <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
           <table className="w-full text-left text-sm">
-            <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
+            <thead className="bg-neutral-50 text-xs text-neutral-500 dark:bg-neutral-900">
               <tr>
                 <th className="px-3 py-2">Ação</th>
                 {COLUNAS_ACOES.map((c) => (
@@ -342,7 +342,7 @@ export default async function OrcamentoDaUniaoPage() {
           </p></ComoLerEstaTela>
           <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
             <table className="w-full text-left text-sm">
-              <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
+              <thead className="bg-neutral-50 text-xs text-neutral-500 dark:bg-neutral-900">
                 <tr>
                   <th className="px-3 py-2">Ação</th>
                   <th className="px-3 py-2 text-right">Inicial</th>
@@ -386,7 +386,7 @@ export default async function OrcamentoDaUniaoPage() {
           </p>
           <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
             <table className="w-full text-left text-sm">
-              <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
+              <thead className="bg-neutral-50 text-xs text-neutral-500 dark:bg-neutral-900">
                 <tr>
                   <th className="px-3 py-2" rowSpan={2}>
                     Câmpus (UG)
@@ -476,7 +476,7 @@ export default async function OrcamentoDaUniaoPage() {
         ) : (
           <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
             <table className="w-full text-left text-sm">
-              <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
+              <thead className="bg-neutral-50 text-xs text-neutral-500 dark:bg-neutral-900">
                 <tr>
                   <th className="px-3 py-2">Exercício</th>
                   <th className="px-3 py-2">Ação</th>
@@ -552,7 +552,7 @@ export default async function OrcamentoDaUniaoPage() {
         </p></ComoLerEstaTela>
         <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
           <table className="w-full text-left text-sm">
-            <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
+            <thead className="bg-neutral-50 text-xs text-neutral-500 dark:bg-neutral-900">
               <tr>
                 <th className="px-3 py-2">Parcela (2026)</th>
                 <th className="px-3 py-2 text-right">Valor</th>

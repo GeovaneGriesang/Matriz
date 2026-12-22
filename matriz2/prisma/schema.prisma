@@ -29,7 +29,7 @@ generator client {
 // Decisão de 2026-09-05: Consulta, Comparativo, Evasão, Simulador, Dados importados
 // e a Correção manual exigem login (admin ou super-admin). Motivo: hoje 100% do que
 // essas telas mostram vem de exportações da MDO, obtidas com usuário e senha
-// PESSOAIS de quem administra o sistema — deixar isso público arrisca a MDO notar e
+// PESSOAIS de quem administra o sistema, deixar isso público arrisca a MDO notar e
 // cortar esse acesso. `OrigemDados.PNP` existe no enum de `FonteDados` para o dia em
 // que houver dado público de verdade (uma versão baseada só na PNP), mas nenhuma
 // tabela usa essa origem ainda. Só a tela de "primeiro acesso"/recuperação de senha
@@ -44,7 +44,7 @@ enum Papel {
   /// Acessa tudo que vem da MDO (Consulta, Comparativo, Evasão, Simulador, Dados
   /// importados, Correção manual). Não vê Usuários nem Auditoria.
   ADMIN
-  /// Por enquanto, só a própria conta — ver comentário acima.
+  /// Por enquanto, só a própria conta, ver comentário acima.
   PADRAO
 }
 
@@ -54,7 +54,7 @@ model Usuario {
   email              String    @unique
   nome               String
   /// Hash bcrypt. Nulo até a pessoa concluir o primeiro acesso (ver
-  /// `CodigoVerificacao`) — sem mais "senha temporária" mostrada na criação da
+  /// `CodigoVerificacao`), sem mais "senha temporária" mostrada na criação da
   /// conta. Só o reset manual do super-admin (a reserva sem e-mail) grava aqui uma
   /// senha temporária diretamente.
   senhaHash          String?
@@ -122,7 +122,7 @@ enum TipoCodigoVerificacao {
 
 /// Código de uso único enviado por e-mail (Resend), para primeiro acesso ou
 /// recuperação de senha. Mesmo padrão de `Sessao`: só o HASH do código fica
-/// gravado, nunca o valor em claro — quem tem o e-mail tem o código, não quem lê o
+/// gravado, nunca o valor em claro, quem tem o e-mail tem o código, não quem lê o
 /// banco.
 model CodigoVerificacao {
   id         Int                   @id @default(autoincrement())
@@ -142,7 +142,7 @@ model CodigoVerificacao {
 
 /// Uma sessão de login, guardada no banco (não só num cookie autocontido) para
 /// poder ser revogada e auditada. O cookie carrega um token opaco gerado na hora do
-/// login; aqui fica só o HASH desse token (SHA-256) — se o banco vazar, ninguém
+/// login; aqui fica só o HASH desse token (SHA-256), se o banco vazar, ninguém
 /// consegue logar com o que está nesta tabela, precisa do token original.
 model Sessao {
   id        Int      @id @default(autoincrement())
@@ -159,7 +159,7 @@ model Sessao {
 }
 
 /// Uma ação sensível registrada. Existe para o super-admin conseguir responder
-/// "quem mudou o quê, e quando" — a pergunta que a correção manual de dados
+/// "quem mudou o quê, e quando", a pergunta que a correção manual de dados
 /// (`CicloOrcamento`) torna real: ela sobrescreve o que a MDO publicou, então
 /// precisa ficar rastreável quem fez isso e quando.
 model RegistroAuditoria {
@@ -559,7 +559,7 @@ model DistribuicaoCampus {
 /// emenda parlamentar, ou qualquer outro motivo orçamentário fora da matriz. Por
 /// isso NÃO aponta para `FonteDados`: ao contrário de todo o resto do schema, este
 /// fato não vem de nenhum arquivo da MDO e não é apagado quando `npm run carregar`
-/// roda de novo para o ano — é um dado independente, que só muda quando alguém edita
+/// roda de novo para o ano, é um dado independente, que só muda quando alguém edita
 /// à mão em /admin/valores-recebidos.
 model ValorRecebidoCampus {
   id              Int      @id @default(autoincrement())
@@ -677,16 +677,16 @@ model ConferenciaExtracao {
 /// registro por matrícula de aluno. 206.700 linhas para o IFSul, em cada um dos dois
 /// ciclos.
 ///
-/// ATENÇÃO — NUNCA consultar este model a partir de uma rota, página ou API pública.
+/// ATENÇÃO, NUNCA consultar este model a partir de uma rota, página ou API pública.
 /// `matriculaAluno` é um identificador pseudonimizado (não é nome nem CPF), mas
 /// combinado com câmpus + curso + datas + faixa de renda pode reidentificar um aluno
-/// em turmas pequenas — é dado pessoal sob a LGPD. Decisão em 2026-09-03:
+/// em turmas pequenas, é dado pessoal sob a LGPD. Decisão em 2026-09-03:
 /// carregar para auditoria e conferência interna, nunca expor publicamente. Só é lido
 /// por scripts administrativos (`scripts/carregar.ts`), jamais por `src/app/**`.
 ///
 /// Ressalva da carga: a pasta de 2027 tem, por engano da própria MDO, um arquivo
 /// chamado "Matriz Distribuição Orçamentária 2027.xlsx" (nome de outro relatório,
-/// conteúdo certo — ver `caminhos.conferenciaExtracaoAluno`). E o conteúdo é
+/// conteúdo certo, ver `caminhos.conferenciaExtracaoAluno`). E o conteúdo é
 /// IDÊNTICO ao da pasta de 2026 (mesmas 206.700 linhas, mesmos valores): é o mesmo
 /// bug do seletor de ano que já afeta `ConferenciaExtracao` (agregada) e
 /// `ComparativoInstitucional`.

@@ -144,7 +144,7 @@ export function SimuladorDistribuicao({
         </div>
         <div className="tabela-rolavel">
           <table className="w-full text-sm">
-            <thead className="text-left text-xs uppercase tracking-wide text-neutral-500">
+            <thead className="text-left text-xs text-neutral-500">
               <tr>
                 <th className="py-2 pr-3">Ano</th>
                 <th className="px-3 py-2 text-right">Mantido do informado ({anoBase})</th>
@@ -191,7 +191,7 @@ export function SimuladorDistribuicao({
           <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">Quanto cada câmpus recebe</h2>
           <div className="tabela-rolavel">
             <table className="w-full text-sm">
-              <thead className="text-left text-xs uppercase tracking-wide text-neutral-500">
+              <thead className="text-left text-xs text-neutral-500">
                 <tr>
                   <th className="py-2 pr-3">Câmpus</th>
                   <th className="px-3 py-2 text-right">Informado {anoBase}</th>

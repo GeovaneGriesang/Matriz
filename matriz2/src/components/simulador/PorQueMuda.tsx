@@ -55,7 +55,7 @@ export function PorQueMuda({
       </p></ComoLerEstaTela>
       <div className="tabela-rolavel">
         <table className="w-full text-sm">
-          <thead className="text-left text-xs uppercase tracking-wide text-neutral-500">
+          <thead className="text-left text-xs text-neutral-500">
             <tr>
               <th className="px-3 py-2">De um ano para o outro</th>
               <th className="px-3 py-2 text-right">Ano anterior</th>

@@ -19,9 +19,9 @@ export interface ResultadoUsuario {
   errorMessage?: string;
   /** Presente com `ok: true` quando algo merece atenção mesmo com sucesso (ex.: e-mail não enviado). */
   aviso?: string;
-  /** Só no reset manual (a reserva sem e-mail) — mostrada uma única vez. */
+  /** Só no reset manual (a reserva sem e-mail), mostrada uma única vez. */
   senhaGerada?: string;
-  /** Só na criação de conta, e só se o e-mail falhar — para o super-admin repassar à mão. */
+  /** Só na criação de conta, e só se o e-mail falhar, para o super-admin repassar à mão. */
   codigoGerado?: string;
 }
 
@@ -36,11 +36,11 @@ function gerarSenhaTemporaria(): string {
  * primeiro acesso. Sem senha gerada: a conta fica sem `senhaHash` até a pessoa
  * concluir `/admin/definir-senha` com o código recebido (decisão em
  * 2026-09-05). Se o envio falhar (ex.: Resend ainda não configurado), o cadastro
- * não se perde — devolve o código para o super-admin repassar à mão.
+ * não se perde, devolve o código para o super-admin repassar à mão.
  *
  * O administrador só cria usuários de perfil padrão; só o super-admin cria administradores (ver `perfisQueMeuPapelCria`).
  * Nunca cria SUPER_ADMIN: ninguém precisa saber que esse papel
- * existe (decisão em 2026-09-05), então o app nunca oferece criá-lo — só
+ * existe (decisão em 2026-09-05), então o app nunca oferece criá-lo, só
  * nasce pelo script `seedSuperAdmin.ts`, fora da interface.
  */
 export async function criarUsuarioAction(formData: FormData): Promise<ResultadoUsuario> {
@@ -113,7 +113,7 @@ export async function resetarSenhaUsuarioAction(formData: FormData): Promise<Res
   const senhaHash = await bcrypt.hash(senha, CUSTO_BCRYPT);
 
   await prisma.usuario.update({ where: { id: usuarioAlvoId }, data: { senhaHash, precisaTrocarSenha: true } });
-  // Resetar a senha derruba todas as sessões abertas daquele usuário — se alguém
+  // Resetar a senha derruba todas as sessões abertas daquele usuário, se alguém
   // mais tinha acesso à conta, o reset também serve para tirá-lo.
   await prisma.sessao.deleteMany({ where: { usuarioId: usuarioAlvoId } });
   await registrarAuditoria(solicitante.id, "resetar_senha_usuario", { usuarioAlvoId, email: alvo.email });
@@ -249,7 +249,7 @@ export interface DefinirSenhaResult {
 /**
  * Server Action pública (sem sessão) que conclui o primeiro acesso ou uma
  * recuperação de senha: confere o código enviado por e-mail, valida a força da
- * senha nova e já loga a pessoa. Mesma ação para os dois casos — a diferença é só
+ * senha nova e já loga a pessoa. Mesma ação para os dois casos, a diferença é só
  * qual e-mail chegou antes (cadastro ou "esqueci minha senha").
  *
  * Mensagem de erro sempre genérica: não diz se o e-mail existe, se o código é que
@@ -300,7 +300,7 @@ export interface SolicitarRecuperacaoResult {
 
 /**
  * Server Action pública que inicia a recuperação de senha por e-mail. Sempre
- * responde sucesso, exista ou não a conta — quem chama mostra a mesma mensagem nos
+ * responde sucesso, exista ou não a conta, quem chama mostra a mesma mensagem nos
  * dois casos, para não revelar quais e-mails têm cadastro.
  */
 export async function solicitarRecuperacaoSenhaAction(formData: FormData): Promise<SolicitarRecuperacaoResult> {
@@ -315,7 +315,7 @@ export async function solicitarRecuperacaoSenhaAction(formData: FormData): Promi
   try {
     await enviarEmailRecuperacao({ email: usuario.email, nome: usuario.nome }, codigo);
   } catch {
-    // Falha de envio não muda a resposta (ver comentário acima) — fica só o código
+    // Falha de envio não muda a resposta (ver comentário acima), fica só o código
     // salvo (com hash) no banco; sem e-mail, essa recuperação específica não segue
     // adiante, mas o pedido em si não pode denunciar se a conta existe.
   }

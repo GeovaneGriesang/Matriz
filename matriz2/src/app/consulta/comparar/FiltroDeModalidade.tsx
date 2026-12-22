@@ -44,7 +44,7 @@ export function FiltroDeModalidade({
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Forma de ensino</span>
+        <span className="text-xs font-medium text-neutral-500">Forma de ensino</span>
         <Link href={href({ ensino: undefined })} scroll={false} className={chip(ensino === undefined)}>
           Todas
         </Link>

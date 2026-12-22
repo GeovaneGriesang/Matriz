@@ -7,7 +7,7 @@ const config: Config = {
     extend: {
       colors: {
         // Paleta oficial da marca Instituto Federal (Manual de Aplicação da
-        // Marca IF, Setec/MEC nº 31/2015 — usada pelos 38 Institutos Federais).
+        // Marca IF, Setec/MEC nº 31/2015, usada pelos 38 Institutos Federais).
         "if-green": "#2f9e41",
         "if-red": "#cd191e",
         "if-black": "#000000",

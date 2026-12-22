@@ -148,7 +148,7 @@ export default async function PnpOrcamentoPage({ searchParams }: { searchParams:
       <form method="get" className="grid gap-3 rounded-lg border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-neutral-900 sm:grid-cols-2 lg:grid-cols-6">
         <input type="hidden" name="mostrar" value="1" />
         <label className="flex flex-col gap-1 lg:col-span-2">
-          <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Tabela</span>
+          <span className="text-xs font-medium text-neutral-500">Tabela</span>
           <select name="subaba" defaultValue={subaba} className={selectClasse}>
             {subabas.map((s) => (
               <option key={s.rotulo} value={s.rotulo}>
@@ -158,7 +158,7 @@ export default async function PnpOrcamentoPage({ searchParams }: { searchParams:
           </select>
         </label>
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Detalhar por</span>
+          <span className="text-xs font-medium text-neutral-500">Detalhar por</span>
           <select name="dimensao" defaultValue={dimensao} className={selectClasse}>
             <option value="">Sem detalhamento</option>
             {dimensoes.filter(Boolean).map((d) => (
@@ -169,7 +169,7 @@ export default async function PnpOrcamentoPage({ searchParams }: { searchParams:
           </select>
         </label>
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Nível</span>
+          <span className="text-xs font-medium text-neutral-500">Nível</span>
           <select name="nivel" defaultValue={nivel} className={selectClasse}>
             {NIVEIS.map((n) => (
               <option key={n.valor} value={n.valor}>
@@ -179,7 +179,7 @@ export default async function PnpOrcamentoPage({ searchParams }: { searchParams:
           </select>
         </label>
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Instituição</span>
+          <span className="text-xs font-medium text-neutral-500">Instituição</span>
           <select name="instituicao" defaultValue={sigla} className={selectClasse}>
             <option value="TODAS">Todas</option>
             {instituicoes.map((i) => (
@@ -190,7 +190,7 @@ export default async function PnpOrcamentoPage({ searchParams }: { searchParams:
           </select>
         </label>
         <label className="flex flex-col gap-1" title="A PNP revisa os números a cada edição. A edição 2026 traz só o ano-base 2024, como publicado em 2026; a 2027 traz 2013 a 2025.">
-          <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Edição da PNP</span>
+          <span className="text-xs font-medium text-neutral-500">Edição da PNP</span>
           <select name="edicao" defaultValue={String(edicao)} className={selectClasse}>
             {edicoes.map((e) => (
               <option key={e} value={e}>
@@ -200,7 +200,7 @@ export default async function PnpOrcamentoPage({ searchParams }: { searchParams:
           </select>
         </label>
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Ano-base</span>
+          <span className="text-xs font-medium text-neutral-500">Ano-base</span>
           <select name="ano" defaultValue={String(ano)} className={selectClasse}>
             {anos.map((a) => (
               <option key={a} value={a}>
@@ -211,7 +211,7 @@ export default async function PnpOrcamentoPage({ searchParams }: { searchParams:
         </label>
         {orgaos.length > 0 && (
           <label className="flex flex-col gap-1 lg:col-span-2">
-            <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Relação do órgão</span>
+            <span className="text-xs font-medium text-neutral-500">Relação do órgão</span>
             <SeletorComExplicacao nome="orgao" opcoes={orgaos} valorInicial={orgao} explicacoes={DESCRICAO_RELACAO_ORGAO} classeDoSelect={selectClasse} />
           </label>
         )}
@@ -260,7 +260,7 @@ export default async function PnpOrcamentoPage({ searchParams }: { searchParams:
       ) : mostrar ? (
         <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
           <table className="w-full text-sm">
-            <thead className="bg-neutral-50 text-left text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
+            <thead className="bg-neutral-50 text-left text-xs text-neutral-500 dark:bg-neutral-900">
               <tr>
                 <th className="px-3 py-2">Estrutura</th>
                 {temMes && <th className="px-3 py-2">Mês</th>}

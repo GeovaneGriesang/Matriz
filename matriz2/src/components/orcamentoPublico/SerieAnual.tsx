@@ -178,7 +178,7 @@ export function BalancoDoAno({ balanco }: { balanco: Map<string, LinhaDoBalanco>
 export function Cartao({ titulo, valor, nota, destaque }: { titulo: string; valor: string; nota?: string; destaque?: "bom" | "ruim" }) {
   return (
     <div className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
-      <div className="text-xs font-medium uppercase tracking-wide text-neutral-500">{titulo}</div>
+      <div className="text-xs font-medium text-neutral-500">{titulo}</div>
       <div className={`mt-1 text-xl font-semibold tabular-nums ${destaque === "ruim" ? "text-if-red dark:text-red-400" : destaque === "bom" ? "text-if-green" : "text-neutral-900 dark:text-neutral-100"}`}>{valor}</div>
       {nota && <div className="mt-1 text-xs text-neutral-500">{nota}</div>}
     </div>

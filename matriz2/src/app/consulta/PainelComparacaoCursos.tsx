@@ -279,7 +279,7 @@ export function PainelComparacaoCursos({
                   <th key={c.id} className={`px-3 py-2 font-medium text-neutral-900 dark:text-neutral-100 ${ehPrincipal ? "border-b-2 border-if-green bg-if-green/15" : ""}`}>
                     <div className="flex items-start justify-between gap-2">
                       <span>
-                        {ehPrincipal && <span className="mb-1 block text-[10px] font-semibold uppercase tracking-wide text-if-green dark:text-green-400">principal</span>}
+                        {ehPrincipal && <span className="mb-1 block text-[10px] font-semibold text-if-green dark:text-green-400">principal</span>}
                         {c.curso}
                         {c.campus && (
                           <span className="block text-xs font-normal text-neutral-500">

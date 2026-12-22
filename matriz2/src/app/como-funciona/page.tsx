@@ -116,7 +116,7 @@ export default async function ComoFuncionaPage() {
 
         {ciclos.length > 0 && (
           <div className="mt-2 flex flex-col gap-1">
-            <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">
+            <span className="text-xs font-medium text-neutral-500">
               A conta acontecendo, com números reais
             </span>
             <CalculoAoVivo ciclos={ciclos} />
@@ -434,7 +434,7 @@ function Bloco({
     <div id={id} className="flex scroll-mt-8 flex-col gap-3 rounded-lg border border-neutral-200 p-5 dark:border-neutral-800">
       <div className="flex flex-col gap-1">
         <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">{titulo}</h2>
-        <p className="text-xs font-medium uppercase tracking-wide text-if-green">{fatia}</p>
+        <p className="text-xs font-medium text-if-green">{fatia}</p>
         <p className="text-sm text-neutral-600 dark:text-neutral-400">{resumo}</p>
       </div>
       <div className="flex flex-col gap-3 border-t border-neutral-100 pt-3 text-sm text-neutral-700 dark:border-neutral-800 dark:text-neutral-300">

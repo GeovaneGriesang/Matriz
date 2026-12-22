@@ -181,7 +181,7 @@ export default async function OportunidadesPage({ searchParams }: { searchParams
         </p></ComoLerEstaTela>
         <div className="flex flex-col gap-2 rounded-md border border-neutral-200 bg-neutral-50 p-3 dark:border-neutral-800 dark:bg-neutral-900">
           <div className="flex flex-wrap items-center gap-1">
-            <span className="mr-1 text-xs font-medium uppercase tracking-wide text-neutral-500">Modalidade</span>
+            <span className="mr-1 text-xs font-medium text-neutral-500">Modalidade</span>
             <Link href={hrefFiltro({ modalidade: undefined })} className={chip(!modalidade)}>
               Todas
             </Link>
@@ -192,7 +192,7 @@ export default async function OportunidadesPage({ searchParams }: { searchParams
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-1">
-            <span className="mr-1 text-xs font-medium uppercase tracking-wide text-neutral-500">Neste câmpus</span>
+            <span className="mr-1 text-xs font-medium text-neutral-500">Neste câmpus</span>
             <Link href={hrefFiltro({ oferta: undefined })} className={chip(!oferta)}>
               Todos
             </Link>
@@ -225,7 +225,7 @@ export default async function OportunidadesPage({ searchParams }: { searchParams
         </div>
         <div className="tabela-rolavel">
           <table className="w-full text-sm">
-            <thead className="text-left text-xs uppercase tracking-wide text-neutral-500">
+            <thead className="text-left text-xs text-neutral-500">
               <tr>
                 <th className="py-2 pr-3">Curso</th>
                 <th className="px-3 py-2">Tipo</th>
@@ -252,7 +252,7 @@ export default async function OportunidadesPage({ searchParams }: { searchParams
                   <td className="px-3 py-1.5 text-xs text-neutral-500">
                     {r.tipoCurso}
                     {ofertadosNoCampus.has(`${r.rotulo.replace(/ \(.*\)$/, "")}|${r.tipoOferta}`) && (
-                      <span className="ml-1 rounded bg-if-green/10 px-1 text-[10px] font-semibold uppercase text-if-green">já no câmpus</span>
+                      <span className="ml-1 rounded bg-if-green/10 px-1 text-[10px] font-semibold text-if-green">já no câmpus</span>
                     )}
                   </td>
                   <td className="px-3 py-1.5 text-right tabular-nums">{decimal.format(r.peso)}</td>
@@ -282,7 +282,7 @@ export default async function OportunidadesPage({ searchParams }: { searchParams
         {horasQueNaoRendem.length > 0 && (
           <div className="tabela-rolavel">
             <table className="w-full text-sm">
-              <thead className="text-left text-xs uppercase tracking-wide text-neutral-500">
+              <thead className="text-left text-xs text-neutral-500">
                 <tr>
                   <th className="py-2 pr-3">Curso</th>
                   <th className="px-3 py-2 text-right">CH do ciclo</th>

@@ -27,7 +27,7 @@ export interface InstituicaoQE {
   rapPonderadoOficial: number | null;
   rapPonderadoRecalc: number;
   /** Falso quando o ponderado oficial não bate com o que a fórmula de faixas
-   * (`faixaRap`/`pesoRap`) prevê para este RAP Presencial — sinal de que a
+   * (`faixaRap`/`pesoRap`) prevê para este RAP Presencial, sinal de que a
    * instituição tem uma regra própria que este sistema não reproduz (ex.: CPII,
    * ver comentário em `calcularQualidadeEficienciaRede`). Confiável por padrão
    * quando não há oficial para comparar. */
@@ -109,7 +109,7 @@ export async function calcularQualidadeEficienciaRede(ano: number): Promise<Qual
       const rapPonderadoRecalc = rapPresencial * pesoRap(faixaRapRecalc);
       // Confirmado contra a planilha oficial (2027): quase toda instituição bate
       // exato (ex.: 21,82 × peso 2 = 43,64), mas o CPII tem RAP Presencial 16,36
-      // (faixa <18, peso 0 aqui) com ponderado oficial 38,10 — não é arredondamento,
+      // (faixa <18, peso 0 aqui) com ponderado oficial 38,10, não é arredondamento,
       // é uma instituição com regra própria (não é um "Instituto Federal" padrão)
       // que este sistema não sabe reproduzir. Sem esse filtro, a fatia fantasma do
       // CPII inflava o denominador da equalização e distorcia o recálculo de TODAS

@@ -399,7 +399,7 @@ export default async function EvasaoPage({ searchParams }: { searchParams: Promi
 function Cartao({ rotulo, valor, destaque, nota }: { rotulo: string; valor: string; destaque?: string; nota?: string }) {
   return (
     <div className="rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-950">
-      <div className="text-xs font-medium uppercase tracking-wide text-neutral-500">{rotulo}</div>
+      <div className="text-xs font-medium text-neutral-500">{rotulo}</div>
       <div className={`mt-1 text-2xl font-semibold tabular-nums ${destaque ?? "text-neutral-900 dark:text-neutral-100"}`}>
         {valor}
       </div>

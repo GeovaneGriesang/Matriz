@@ -4,7 +4,7 @@
  * ação que grava uma senha nova (primeiro acesso, recuperação, troca voluntária).
  *
  * Devolve a mensagem do primeiro requisito que falhar, ou `null` se a senha atende
- * a todos — assim quem chama só precisa checar `if (erro) ...`, sem repetir a regra.
+ * a todos, assim quem chama só precisa checar `if (erro) ...`, sem repetir a regra.
  */
 export function validarForcaSenha(senha: string): string | null {
   if (senha.length < 8) return "A senha precisa de pelo menos 8 caracteres.";

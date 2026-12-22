@@ -8,7 +8,7 @@ interface Instituicao {
   nome: string;
 }
 
-const ROTULO = "text-xs font-medium uppercase tracking-wide text-neutral-500";
+const ROTULO = "text-xs font-medium text-neutral-500";
 
 /** O nome do câmpus sem a palavra "CAMPUS", como nas listas. */
 export const nomeCurtoDoCampus = (nome: string) => nome.replace(/^CAMPUS( AVANÇADO)? /, "");

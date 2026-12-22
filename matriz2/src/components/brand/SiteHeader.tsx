@@ -17,7 +17,7 @@ const LINK_CLASS = "text-sm text-neutral-600 hover:text-neutral-900 dark:text-ne
 
 /**
  * As telas de Consulta/Comparativo/Evasão/Simulador/Dados importados exigem login
- * desde 2026-09-05 (vêm de exportações da MDO, não podem ficar públicas — ver
+ * desde 2026-09-05 (vêm de exportações da MDO, não podem ficar públicas, ver
  * comentário no topo de `schema.prisma`). Por isso esta navegação só aparece para
  * quem tem acesso pleno (admin ou super-admin); anônimo e usuário `PADRAO` veem só
  * a marca e um convite para entrar, sem anunciar telas que não vão conseguir abrir.

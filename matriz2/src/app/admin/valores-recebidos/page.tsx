@@ -18,7 +18,7 @@ export default async function ValoresRecebidosPage({ searchParams }: { searchPar
 
   // União da 6ª fase com a 5ª fase: um valor recebido faz sentido informar mesmo
   // num ciclo que só tem 5ª fase carregada (2026 é assim, ver `carregarProposta.ts`)
-  // — sem essa união, o ano nem aparecia como opção aqui, embora os câmpus já
+  // sem essa união, o ano nem aparecia como opção aqui, embora os câmpus já
   // existissem para escolher.
   const [anosCiclo, anosCampus] = await Promise.all([
     prisma.distribuicaoCiclo.findMany({ distinct: ["ano"], select: { ano: true } }),

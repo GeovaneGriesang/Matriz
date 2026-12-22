@@ -810,11 +810,11 @@ export function ProjecaoCiclos({
 
       <section className="flex flex-wrap items-start gap-4 rounded-lg border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-neutral-900">
         <div className="flex min-w-64 flex-1 flex-col gap-1">
-          <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Instituição</span>
+          <span className="text-xs font-medium text-neutral-500">Instituição</span>
           {seletorInstituicao}
         </div>
         <label className="flex min-w-56 flex-1 flex-col gap-1">
-          <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Câmpus</span>
+          <span className="text-xs font-medium text-neutral-500">Câmpus</span>
           <select value={campusId ?? ""} onChange={(e) => setCampusId(e.target.value === "" ? null : Number(e.target.value))} className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100">
             <option value="">{instituicao} inteiro</option>
             {campi.map((c) => (
@@ -859,7 +859,7 @@ export function ProjecaoCiclos({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">Cenário ano a ano, {nomeDoRecorte}, em {nomeDaMedida}</h2>
           <div role="group" aria-label="Ver a tabela em" className="flex flex-wrap items-center gap-1 text-sm">
-            <span className="mr-1 text-xs font-medium uppercase tracking-wide text-neutral-500">Ver em</span>
+            <span className="mr-1 text-xs font-medium text-neutral-500">Ver em</span>
             {MEDIDAS.map((m) => (
               <button
                 key={m.valor}
@@ -875,7 +875,7 @@ export function ProjecaoCiclos({
         </div>
         <div className="tabela-rolavel">
           <table className="w-full text-sm">
-            <thead className="text-left text-xs uppercase tracking-wide text-neutral-500">
+            <thead className="text-left text-xs text-neutral-500">
               <tr>
                 <th className="px-3 py-2">Ano da matriz</th>
                 <th className="px-3 py-2">Dado da PNP de</th>
@@ -1002,7 +1002,7 @@ export function ProjecaoCiclos({
           <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">Total do cenário por câmpus, em {nomeDaMedida}</h2>
           <div className="tabela-rolavel">
             <table className="w-full text-sm">
-              <thead className="text-left text-xs uppercase tracking-wide text-neutral-500">
+              <thead className="text-left text-xs text-neutral-500">
                 <tr>
                   <th className="px-3 py-2">Câmpus</th>
                   {linhas.map((_, k) => (
@@ -1163,7 +1163,7 @@ export function ProjecaoCiclos({
         </div>
         <div className="tabela-rolavel">
           <table className="w-full text-sm">
-            <thead className="text-left text-xs uppercase tracking-wide text-neutral-500">
+            <thead className="text-left text-xs text-neutral-500">
               <tr>
                 <th className="px-3 py-2">Curso</th>
                 {campusId === null && <th className="px-3 py-2">Câmpus</th>}
@@ -1259,7 +1259,7 @@ export function ProjecaoCiclos({
         </p>
         <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
           <table className="w-full text-sm">
-            <thead className="text-left text-xs uppercase tracking-wide">
+            <thead className="text-left text-xs">
               <tr>
                 <th className="px-3 py-2">Câmpus</th>
                 <th className="min-w-56 px-3 py-2">Curso</th>
@@ -1795,7 +1795,7 @@ function DetalheDoAno({
       </p>
       <div className="tabela-rolavel">
         <table className="w-full">
-          <thead className="text-left uppercase tracking-wide text-neutral-500">
+          <thead className="text-left text-neutral-500">
             <tr>
               <th className="px-2 py-1">Curso</th>
               {comCampus && <th className="px-2 py-1">Câmpus</th>}
@@ -1865,7 +1865,7 @@ function DetalheDoAno({
 function Cartao({ titulo, valor, nota }: { titulo: string; valor: string; nota: string }) {
   return (
     <div className="flex flex-col gap-1 rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
-      <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">{titulo}</span>
+      <span className="text-xs font-medium text-neutral-500">{titulo}</span>
       <span className="text-2xl font-semibold tabular-nums text-neutral-900 dark:text-neutral-100">{valor}</span>
       <span className="text-xs text-neutral-600 dark:text-neutral-400">{nota}</span>
     </div>

@@ -52,7 +52,7 @@ export function FontesMonitoradas({ fontes, podeVerificar }: { fontes: FonteNaTe
       )}
       <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
         <table className="min-w-full text-sm">
-          <thead className="bg-neutral-50 text-left text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
+          <thead className="bg-neutral-50 text-left text-xs text-neutral-500 dark:bg-neutral-900">
             <tr>
               <th className="px-3 py-2">Fonte</th>
               <th className="px-3 py-2">O que alimenta</th>

@@ -35,7 +35,7 @@ const PERFIS: { papel: Papel; nome: string; acesso: string }[] = [
 
 function Ficha({ href, rotulo, ficha, exemplo }: { href: string; rotulo: string; ficha: FichaDaTela; exemplo?: string }) {
   const linha = "grid gap-x-4 gap-y-0.5 sm:grid-cols-[7rem_1fr]";
-  const titulo = "text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400 sm:pt-0.5";
+  const titulo = "text-xs font-semibold text-neutral-500 dark:text-neutral-400 sm:pt-0.5";
   return (
     <article id={idDaFicha(href)} className="flex scroll-mt-24 flex-col gap-2 rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-950">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
@@ -138,7 +138,7 @@ export default async function GuiaDasTelasPage() {
         <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">Por onde começar, conforme a pergunta</h2>
         <div className="overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
           <table className="w-full text-sm">
-            <thead className="bg-neutral-50 text-left text-xs uppercase text-neutral-500 dark:bg-neutral-900 dark:text-neutral-400">
+            <thead className="bg-neutral-50 text-left text-xs text-neutral-500 dark:bg-neutral-900 dark:text-neutral-400">
               <tr>
                 <th scope="col" className="px-4 py-2 font-medium">A pergunta</th>
                 <th scope="col" className="px-4 py-2 font-medium">A tela</th>
@@ -164,7 +164,7 @@ export default async function GuiaDasTelasPage() {
         <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">{perfis.length > 1 ? "Quem vê o quê" : "O que o seu perfil vê"}</h2>
         <div className="overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
           <table className="w-full text-sm">
-            <thead className="bg-neutral-50 text-left text-xs uppercase text-neutral-500 dark:bg-neutral-900 dark:text-neutral-400">
+            <thead className="bg-neutral-50 text-left text-xs text-neutral-500 dark:bg-neutral-900 dark:text-neutral-400">
               <tr>
                 <th scope="col" className="w-36 px-4 py-2 font-medium">Perfil</th>
                 <th scope="col" className="px-4 py-2 font-medium">Acesso</th>

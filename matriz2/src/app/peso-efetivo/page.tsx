@@ -147,7 +147,7 @@ export default async function PesoEfetivoPage({ searchParams }: { searchParams: 
 
       <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
         <table className="w-full text-left text-sm">
-          <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
+          <thead className="bg-neutral-50 text-xs text-neutral-500 dark:bg-neutral-900">
             <tr>
               <th className="px-3 py-2">Tipo de curso</th>
               <th className="px-3 py-2">Oferta</th>

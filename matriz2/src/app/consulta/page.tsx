@@ -418,7 +418,7 @@ export default async function ConsultaPage({ searchParams }: { searchParams: Pro
 function Cartao({ rotulo, valor, destaque }: { rotulo: string; valor: string; destaque?: string }) {
   return (
     <div className="rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-950">
-      <div className="text-xs font-medium uppercase tracking-wide text-neutral-500">{rotulo}</div>
+      <div className="text-xs font-medium text-neutral-500">{rotulo}</div>
       <div className={`mt-1 text-2xl font-semibold tabular-nums ${destaque ?? "text-neutral-900 dark:text-neutral-100"}`}>
         {valor}
       </div>
@@ -441,7 +441,7 @@ function QuadroDoTotalRecebido({ sigla, ano, campus, reitoria }: { sigla: string
       <dl className="grid gap-3 sm:grid-cols-3">
         {itens.map((i) => (
           <div key={i.rotulo} className="flex flex-col">
-            <dt className="text-xs font-medium uppercase tracking-wide text-neutral-500">{i.rotulo}</dt>
+            <dt className="text-xs font-medium text-neutral-500">{i.rotulo}</dt>
             <dd className="text-lg font-semibold tabular-nums text-neutral-900 dark:text-neutral-100">{i.valor}</dd>
             <dd className="text-xs tabular-nums text-neutral-500 dark:text-neutral-400">{i.detalhe}</dd>
           </div>

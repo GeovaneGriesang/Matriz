@@ -131,11 +131,11 @@ export default async function QuantoValeUmCursoPage({ searchParams }: { searchPa
       <form method="get" className="grid gap-3 rounded-lg border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-neutral-900 sm:grid-cols-2 lg:grid-cols-6">
         <input type="hidden" name="buscar" value="1" />
         <label className="flex flex-col gap-1 lg:col-span-2">
-          <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Nome do curso contém</span>
+          <span className="text-xs font-medium text-neutral-500">Nome do curso contém</span>
           <input name="q" defaultValue={params.q ?? ""} placeholder="ex.: informática, enfermagem" className={campo} />
         </label>
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Tipo de curso</span>
+          <span className="text-xs font-medium text-neutral-500">Tipo de curso</span>
           <select name="tipo" defaultValue={params.tipo ?? ""} className={campo}>
             <option value="">Todos</option>
             {tipos.map((t) => (
@@ -146,7 +146,7 @@ export default async function QuantoValeUmCursoPage({ searchParams }: { searchPa
           </select>
         </label>
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Oferta</span>
+          <span className="text-xs font-medium text-neutral-500">Oferta</span>
           <select name="oferta" defaultValue={params.oferta ?? ""} className={campo}>
             <option value="">Todas</option>
             {ofertas
@@ -159,7 +159,7 @@ export default async function QuantoValeUmCursoPage({ searchParams }: { searchPa
           </select>
         </label>
         <label className="flex flex-col gap-1 lg:col-span-2">
-          <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Modalidade</span>
+          <span className="text-xs font-medium text-neutral-500">Modalidade</span>
           <select name="modalidade" defaultValue={modalidade} className={campo}>
             {MODALIDADES.map((m) => (
               <option key={m.valor} value={m.valor}>
@@ -169,7 +169,7 @@ export default async function QuantoValeUmCursoPage({ searchParams }: { searchPa
           </select>
         </label>
         <label className="flex flex-col gap-1" title="Opcional. Com a duração, a tela também mostra quanto a MDO paga por aluno em cada ano.">
-          <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Duração (anos, opcional)</span>
+          <span className="text-xs font-medium text-neutral-500">Duração (anos, opcional)</span>
           <input name="anos" type="number" min={0.25} max={10} step={0.25} defaultValue={params.anos ?? ""} placeholder="ex.: 3" className={campo} />
         </label>
         <div className="flex items-end lg:col-span-1">
@@ -220,7 +220,7 @@ export default async function QuantoValeUmCursoPage({ searchParams }: { searchPa
           ) : (
             <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
               <table className="w-full text-left text-sm">
-                <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
+                <thead className="bg-neutral-50 text-xs text-neutral-500 dark:bg-neutral-900">
                   <tr>
                     <th className="px-3 py-2">Curso</th>
                     <th className="px-3 py-2">Tipo e oferta</th>

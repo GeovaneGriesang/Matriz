@@ -110,7 +110,7 @@ export function TabelaOrdenavel<T>({
   return (
     <table className={className ?? "w-full text-sm"}>
       <thead
-        className="bg-neutral-50 text-left text-xs uppercase text-neutral-500 dark:bg-neutral-900 dark:text-neutral-400"
+        className="bg-neutral-50 text-left text-xs text-neutral-500 dark:bg-neutral-900 dark:text-neutral-400"
       >
         <tr>
           {linhaExpandida && <th className="w-8 px-2 py-2.5" aria-hidden />}

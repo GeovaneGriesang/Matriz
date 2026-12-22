@@ -123,7 +123,7 @@ export function SeletorSlotCurso({
       }`}
     >
       <div className="flex items-center justify-between">
-        <span className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-neutral-500">
+        <span className="flex items-center gap-2 text-xs font-medium text-neutral-500">
           {ehPrincipal ? "Curso principal" : `Curso ${indice}`}
           {ehPrincipal && <span className="rounded-full bg-if-green px-2 py-0.5 text-[10px] font-semibold text-white">comparado aos outros</span>}
         </span>

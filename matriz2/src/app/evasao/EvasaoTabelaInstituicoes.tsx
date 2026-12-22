@@ -22,7 +22,7 @@ const doisDecimais = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, 
 
 /**
  * A rede inteira: uma linha por instituição, que abre os câmpus dela logo abaixo, pelo +. Client Component pelo mesmo motivo de
- * sempre — `TabelaOrdenavel` é "use client" e não aceita função vinda de fora.
+ * sempre, `TabelaOrdenavel` é "use client" e não aceita função vinda de fora.
  */
 export function EvasaoTabelaInstituicoes({
   linhas,

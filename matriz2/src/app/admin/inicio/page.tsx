@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 /**
  * Página de chegada do usuário `PADRAO`: por enquanto não há nenhum dado baseado em
  * PNP carregado (só a MDO alimenta o sistema hoje), então não há tela de conteúdo
- * para mostrar a esse papel — ver o comentário no topo de `schema.prisma`.
+ * para mostrar a esse papel, ver o comentário no topo de `schema.prisma`.
  */
 export default async function AdminInicioPage() {
   const usuario = await requireAdminOrRedirect("/admin/inicio");

@@ -212,7 +212,7 @@ export default async function SimuladorCursoPage({ searchParams }: { searchParam
 
       {seletorDeCampus(
         <div className="flex min-w-64 flex-1 flex-col gap-1">
-          <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Curso de partida</span>
+          <span className="text-xs font-medium text-neutral-500">Curso de partida</span>
           <span className="text-sm font-medium text-neutral-900 dark:text-neutral-100">{escolhido.rotulo}</span>
           <details className="text-xs">
             <summary className="text-if-green">turmas somadas neste curso ({l.length})</summary>

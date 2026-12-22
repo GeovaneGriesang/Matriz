@@ -121,7 +121,7 @@ async function carregarCiclo(ano: number, soProposta: boolean, soIfsul: boolean,
     for (const a of conf.avisos) console.log(`     AVISO: ${a}`);
   }
 
-  // 2ª fase, por aluno: dado pessoal (LGPD), nunca exposto em tela pública — só
+  // 2ª fase, por aluno: dado pessoal (LGPD), nunca exposto em tela pública, só
   // carregado para auditoria interna. O console mostra apenas contagens agregadas,
   // nunca uma linha individual.
   const confAluno = await carregarConferenciaAluno(ano, "IFSUL");

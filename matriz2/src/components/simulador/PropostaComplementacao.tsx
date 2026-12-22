@@ -58,7 +58,7 @@ export function PropostaComplementacao({ campi }: { campi: CampusDaComplementaca
       </div>
 
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Matriz 1</span>
+        <span className="text-xs font-medium text-neutral-500">Matriz 1</span>
         {(
           [
             ["documento", "A do documento (EaD reclassificado pela Proen)"],

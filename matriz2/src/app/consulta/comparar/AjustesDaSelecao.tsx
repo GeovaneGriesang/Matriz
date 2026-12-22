@@ -61,7 +61,7 @@ export function AjustesDaSelecao({ children }: { children: ReactNode }) {
   return (
     <div className="flex flex-col gap-3" style={estilo}>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-neutral-200 px-3 py-2 text-sm dark:border-neutral-800">
-        <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Tamanho da seleção</span>
+        <span className="text-xs font-medium text-neutral-500">Tamanho da seleção</span>
         <span className="flex items-center gap-1" title="Altura da lista de cursos">
           Altura
           <button type="button" className={botao} onClick={() => mudar({ altura: ajustes.altura - LIMITES.altura.passo })} disabled={ajustes.altura <= LIMITES.altura.min} aria-label="Diminuir a altura da lista">

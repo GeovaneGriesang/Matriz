@@ -188,7 +188,7 @@ export default async function NovoCursoPage({ searchParams }: { searchParams: Pr
         campus={{ escolhido: campus.id, opcoes: unidades.map((u) => ({ id: u.id, nome: u.nome, href: `/simulador/novo-curso?ano=${ano}&instituicao=${instituicao.sigla}&campus=${u.id}&curso=${encodeURIComponent(chaveEscolhida)}` })) }}
       >
         <div className="flex min-w-64 flex-1 flex-col gap-1">
-          <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Curso de referência</span>
+          <span className="text-xs font-medium text-neutral-500">Curso de referência</span>
           <span className="text-sm font-medium text-neutral-900 dark:text-neutral-100">{rotuloCurso}</span>
           <span className="text-xs text-neutral-500">
             {escolhido.tipoCurso}, peso {Number(escolhido.pesoEfetivo)}, CH mínima do MEC {escolhido.chMinimaMec} h

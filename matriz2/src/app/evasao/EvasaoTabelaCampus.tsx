@@ -45,7 +45,7 @@ function Barra({ taxa, referencia }: { taxa: number; referencia: number }) {
  * `TabelaOrdenavel` é "use client", e uma função não atravessa a fronteira de
  * Server para Client Component como prop. O link de cada câmpus é remontado aqui
  * a partir de `ano`/`sigla` (dados simples), em vez de receber a função `href` da
- * página — que também não atravessaria essa fronteira.
+ * página, que também não atravessaria essa fronteira.
  */
 export function EvasaoTabelaCampus({
   linhas,

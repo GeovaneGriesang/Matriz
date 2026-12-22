@@ -179,7 +179,7 @@ export function ComparadorAlternativas({
       </section>
 
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Adicionar</span>
+        <span className="text-xs font-medium text-neutral-500">Adicionar</span>
         <BotaoAdicionar onClick={() => setEscolhendoModalidade((v) => !v)}>Curso novo</BotaoAdicionar>
         <BotaoAdicionar onClick={adicionarIndicador}>Subir um indicador (RAP, IAPL)</BotaoAdicionar>
         <BotaoAdicionar onClick={adicionarEvasao}>Reduzir a evasão</BotaoAdicionar>
@@ -226,7 +226,7 @@ export function ComparadorAlternativas({
             <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">O que cada alternativa rende, da que mais rende para a que menos rende</h2>
             <div className="tabela-rolavel">
               <table className="w-full text-sm">
-                <thead className="text-left text-xs uppercase tracking-wide text-neutral-500">
+                <thead className="text-left text-xs text-neutral-500">
                   <tr>
                     <th className="py-2 pr-3">Alternativa</th>
                     <th className="px-3 py-2 text-right">Começa em</th>
@@ -270,7 +270,7 @@ export function ComparadorAlternativas({
             <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">Ano a ano: o ganho de cada alternativa</h2>
             <div className="tabela-rolavel">
               <table className="w-full text-sm">
-                <thead className="text-left text-xs uppercase tracking-wide text-neutral-500">
+                <thead className="text-left text-xs text-neutral-500">
                   <tr>
                     <th className="py-2 pr-3">Ano</th>
                     {resultados.map((r) => (
@@ -358,7 +358,7 @@ function Veredito({ maisRende, maisRapida, anos }: { maisRende: ResultadoAlterna
 
 function Etiqueta({ cor, children }: { cor: "verde" | "azul"; children: React.ReactNode }) {
   const classes = cor === "verde" ? "bg-if-green/15 text-if-green dark:text-green-400" : "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300";
-  return <span className={`ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${classes}`}>{children}</span>;
+  return <span className={`ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold ${classes}`}>{children}</span>;
 }
 
 function BotaoAdicionar({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
@@ -396,7 +396,7 @@ function CartaoAlternativa({
   return (
     <section className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
       <div className="flex items-center gap-2">
-        <span className="rounded bg-neutral-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">{ROTULO_TIPO[alt.tipo]}</span>
+        <span className="rounded bg-neutral-100 px-2 py-0.5 text-[10px] font-semibold text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">{ROTULO_TIPO[alt.tipo]}</span>
         <input
           value={alt.rotulo}
           onChange={(e) => onChange({ ...alt, rotulo: e.target.value })}

@@ -77,7 +77,7 @@ criar o primeiro usuário (super-admin), com senha gerada mostrada uma única ve
 terminal.
 
 `.env` também precisa de `SMTP_USER`, `SMTP_PASS` (senha de app), `EMAIL_REMETENTE` e
-`APP_URL` (ver "Área administrativa" abaixo) — sem eles, a criação de usuário continua
+`APP_URL` (ver "Área administrativa" abaixo), sem eles, a criação de usuário continua
 funcionando, mas o e-mail de primeiro acesso não sai, e a tela devolve o código para
 repassar à mão. `SMTP_HOST`/`SMTP_PORT` têm padrão `smtp.gmail.com`/`587`, cobrindo
 tanto Gmail pessoal quanto Google Workspace (caso de `va-matriz@ifsul.edu.br`).
@@ -107,7 +107,7 @@ uma carga sem avisar, use `SEM_AVISO=1`.
 **Consulta, Comparativo, Evasão, Simulador, Dados importados e a Correção manual
 exigem login** (papel admin ou super-admin) desde 2026-09-05. Motivo: hoje 100% do
 que essas telas mostram vem de exportações da MDO, obtidas com usuário e senha
-*pessoais* de quem administra o sistema — deixar isso público arrisca a MDO notar e
+*pessoais* de quem administra o sistema, deixar isso público arrisca a MDO notar e
 cortar esse acesso. `OrigemDados.PNP` existe no schema para o dia em que houver uma
 versão pública baseada só em dados da PNP; nenhuma tabela usa essa origem ainda.
 
@@ -117,7 +117,7 @@ Três papéis (`Usuario.papel`):
 |---|---|
 | `SUPER_ADMIN` | Tudo, incluindo Usuários e Auditoria |
 | `ADMIN` | Todas as telas de dados e a Correção manual; não vê Usuários nem Auditoria |
-| `PADRAO` | Só a própria conta, por enquanto — nada de MDO. Existe para quando houver conteúdo público baseado em PNP |
+| `PADRAO` | Só a própria conta, por enquanto, nada de MDO. Existe para quando houver conteúdo público baseado em PNP |
 
 ## Área administrativa
 
@@ -149,7 +149,7 @@ quando a MDO ainda não publicou algo ou publicou algo que já se sabe estar err
 Salvar sobrescreve o ciclo inteiro e cria uma `FonteDados` com origem
 `ADMINISTRADOR`; não há rastro de qual campo mudou, só de que o ciclo passou por
 uma correção humana. A próxima carga (`npm run carregar`) daquele ano apaga a
-correção e traz o valor da MDO de volta — de propósito: é uma ponte, não uma
+correção e traz o valor da MDO de volta, de propósito: é uma ponte, não uma
 decisão permanente.
 
 O sistema controla os ciclos orçamentários a partir de **2026** (`ANO_MINIMO_SISTEMA`

@@ -256,7 +256,7 @@ export default async function ValorDoAlunoPage({ searchParams }: { searchParams:
 
       <div className="tabela-rolavel rounded-lg border border-neutral-200 dark:border-neutral-800">
         <table className="w-full text-sm">
-          <thead className="bg-neutral-50 text-left text-xs uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
+          <thead className="bg-neutral-50 text-left text-xs text-neutral-500 dark:bg-neutral-900">
             <tr>
               <th className="px-3 py-2">Curso</th>
               <th className="px-3 py-2 text-right">Alunos</th>
@@ -287,7 +287,7 @@ export default async function ValorDoAlunoPage({ searchParams }: { searchParams:
                     <div className="flex min-w-0 flex-col">
                     <div className="tabela-rolavel rounded-md border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-950">
                       <table className="w-full text-xs font-normal">
-                        <thead className="bg-neutral-50 text-left uppercase tracking-wide text-neutral-500 dark:bg-neutral-900">
+                        <thead className="bg-neutral-50 text-left text-neutral-500 dark:bg-neutral-900">
                           <tr>
                             <th className="px-2 py-1.5">Turma</th>
                             <th className="px-2 py-1.5 text-right">Alunos</th>
@@ -409,7 +409,7 @@ function ContasDasTurmas({ turmas, totalCampus, ano }: { turmas: { id: number; c
   if (comConta.length === 0) return null;
   return (
     <div className="flex flex-col gap-1.5 text-xs font-normal">
-      <span className="font-medium uppercase tracking-wide text-neutral-500">A conta de cada turma, com os números reais</span>
+      <span className="font-medium text-neutral-500">A conta de cada turma, com os números reais</span>
       {comConta.map((t, i) => {
         const d = t.analise!.decomposicao;
         const porAluno = t.valor / t.alunos;
@@ -471,7 +471,7 @@ function ContasDasTurmas({ turmas, totalCampus, ano }: { turmas: { id: number; c
 function Total({ rotulo, valor, nota, destaque }: { rotulo: string; valor: string; nota?: string; destaque?: boolean }) {
   return (
     <div className="flex flex-col">
-      <span className="uppercase tracking-wide text-neutral-500">{rotulo}</span>
+      <span className="text-neutral-500">{rotulo}</span>
       <span className={`tabular-nums text-sm text-neutral-900 dark:text-neutral-100 ${destaque ? "font-semibold" : ""}`}>{valor}</span>
       {nota && <span className="text-neutral-500">{nota}</span>}
     </div>
@@ -481,7 +481,7 @@ function Total({ rotulo, valor, nota, destaque }: { rotulo: string; valor: strin
 function Cartao({ rotulo, valor, nota }: { rotulo: string; valor: string; nota?: string }) {
   return (
     <div className="rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-950">
-      <div className="text-xs font-medium uppercase tracking-wide text-neutral-500">{rotulo}</div>
+      <div className="text-xs font-medium text-neutral-500">{rotulo}</div>
       <div className="mt-1 text-2xl font-semibold tabular-nums text-neutral-900 dark:text-neutral-100">{valor}</div>
       {nota && <div className="mt-0.5 text-xs text-neutral-500">{nota}</div>}
     </div>
