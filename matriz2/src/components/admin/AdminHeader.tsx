@@ -19,9 +19,9 @@ export function AdminHeader({ usuario, atual }: { usuario: UsuarioLogado; atual:
   ];
 
   return (
-    <div className="flex flex-col gap-3 border-b border-neutral-200 pb-4 dark:border-neutral-800">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <nav className="flex flex-wrap items-center gap-1">
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800">
+        <nav aria-label="Administração" className="flex flex-wrap items-center gap-x-1">
           {links
             .filter((l) => RANQUE[usuario.papel] >= RANQUE[l.minimo])
             .map((l) => (
@@ -29,10 +29,10 @@ export function AdminHeader({ usuario, atual }: { usuario: UsuarioLogado; atual:
                 key={l.href}
                 href={l.href}
                 aria-current={atual === l.href ? "page" : undefined}
-                className={`rounded-md px-3 py-1.5 text-sm font-medium ${
+                className={`-mb-px border-b-[3px] px-3 py-1.5 text-sm ${
                   atual === l.href
-                    ? "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900"
-                    : "text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800"
+                    ? "border-if-green font-semibold text-neutral-900 dark:text-neutral-100"
+                    : "border-transparent text-neutral-600 hover:border-neutral-300 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
                 }`}
               >
                 {l.rotulo}
@@ -42,7 +42,7 @@ export function AdminHeader({ usuario, atual }: { usuario: UsuarioLogado; atual:
         {/* Nome e "Sair" já aparecem no cabeçalho principal (`SiteHeader`, em toda
             página, não só nas administrativas): repetir aqui era duplicado. Só
             "Minha conta" fica, por ser um link que não existe lá em cima. */}
-        <Link href="/admin/conta" className="text-sm text-neutral-600 underline hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100">
+        <Link href="/admin/conta" className="pb-1.5 text-sm text-neutral-600 underline hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100">
           Minha conta
         </Link>
       </div>

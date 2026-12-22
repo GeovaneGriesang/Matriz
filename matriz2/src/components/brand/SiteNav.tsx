@@ -45,7 +45,7 @@ export function SiteAbas({ papel, ajustes, campus }: Perfil) {
   const area = gruposVisiveis(papel, ajustes, campus).find((g) => g.itens.some((i) => i.href === ativo?.href));
   if (!area || area.itens.length < 2) return null;
   return (
-    <nav aria-label={area.rotulo} className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+    <nav aria-label={area.rotulo} className="flex flex-wrap gap-x-1 border-b border-neutral-200 text-sm dark:border-neutral-800">
       {area.itens.map((item) => {
         const esta = item.href === ativo?.href;
         return (
@@ -54,7 +54,7 @@ export function SiteAbas({ papel, ajustes, campus }: Perfil) {
             href={item.href}
             title={item.descricao}
             aria-current={esta ? "page" : undefined}
-            className={`border-b-2 py-1 ${esta ? "border-if-green font-semibold text-neutral-900 dark:text-neutral-100" : "border-transparent text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100"}`}
+            className={`-mb-px border-b-[3px] px-3 py-1.5 ${esta ? "border-if-green font-semibold text-neutral-900 dark:text-neutral-100" : "border-transparent text-neutral-600 hover:border-neutral-300 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"}`}
           >
             {item.curto ?? item.rotulo}
             {item.marca && <Selo marca={item.marca} />}
