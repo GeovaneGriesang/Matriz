@@ -264,6 +264,9 @@ export function ProjecaoCiclos({
   const [evEad, setEvEad] = useState(Math.round(taxasPadrao.ead * 1000) / 10);
   const [reporExistentes, setReporExistentes] = useState(true);
   const [encerramentos, setEncerramentos] = useState<Record<string, number>>({});
+  // O curso cujo ano de parada está sendo alterado (o formulário abre logo abaixo da linha) e o ano digitado.
+  const [paradaAberta, setParadaAberta] = useState<string | null>(null);
+  const [anoDaParada, setAnoDaParada] = useState("");
   const [novos, setNovos] = useState<NovoCursoUI[]>([]);
   const [filtroCurso, setFiltroCurso] = useState("");
   const [verTodosOsCursos, setVerTodosOsCursos] = useState(false);
@@ -747,7 +750,22 @@ export function ProjecaoCiclos({
       return novo;
     });
   }
+  function alterarParada(chave: string) {
+    if (paradaAberta === chave) {
+      setParadaAberta(null);
+      return;
+    }
+    setAnoDaParada(encerramentos[chave] !== undefined ? String(encerramentos[chave]) : "");
+    setParadaAberta(chave);
+  }
+  function salvarParada(chave: string) {
+    const ano = anoDaParada.trim() === "" ? null : Number(anoDaParada);
+    if (ano !== null && (!Number.isInteger(ano) || ano < anoBase0 + 1 || ano > anoBase0 + MAX_ANOS)) return;
+    definirParada(chave, ano);
+    setParadaAberta(null);
+  }
   function limparCenario() {
+    setParadaAberta(null);
     setEncerramentos({});
     setNovos([]);
     setFormulario(null);
@@ -1145,7 +1163,7 @@ export function ProjecaoCiclos({
         <summary className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">Cursos que deixam de ser ofertados ({Object.keys(encerramentos).length})</summary>
         <div className="mt-3 flex flex-col gap-3">
         <p className="text-sm text-neutral-600 dark:text-neutral-400">
-          Escolha, para cada curso, o ano a partir do qual não entram turmas novas. As turmas que já estão em andamento terminam o curso normalmente (e entram na conta). Deixe em
+          Use Alterar na linha do curso para escolher o ano a partir do qual não entram turmas novas (o formulário abre logo abaixo da linha) e Excluir para voltar a ofertar. As turmas que já estão em andamento terminam o curso normalmente (e entram na conta). Deixe em
           branco o curso que continua sendo ofertado.
         </p>
         <label className="flex items-center gap-2 text-sm text-neutral-700 dark:text-neutral-300">
@@ -1171,6 +1189,7 @@ export function ProjecaoCiclos({
                 <th className="px-3 py-2 text-right">Alunos hoje</th>
                 <th className="px-3 py-2 text-right">Termina em</th>
                 <th className="px-3 py-2 text-right">Sem turmas novas a partir de</th>
+                <th className="px-3 py-2"></th>
                 {linhas.slice(0, Math.min(anos, 6)).map((_, k) => (
                   <th key={k} className="px-3 py-2 text-right" title="Só os matriculados de hoje">
                     {anoCiclo + k}
@@ -1195,21 +1214,39 @@ export function ProjecaoCiclos({
                   <td className="px-3 py-2 text-right tabular-nums">{c.ciclos}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{inteiro.format(Math.round(c.alunos))}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{c.anoTermino > 0 ? c.anoTermino : <span className="text-xs text-neutral-500">atrasado</span>}</td>
-                  <td className="px-3 py-2 text-right">
-                    <input
-                      type="number"
-                      min={anoBase0 + 1}
-                      max={anoBase0 + MAX_ANOS}
-                      placeholder="continua"
-                      value={encerramentos[c.chave] ?? ""}
-                      onChange={(e) => definirParada(c.chave, e.target.value === "" ? null : Number(e.target.value))}
-                      className="w-28 rounded border border-neutral-300 bg-white px-2 py-1 text-right text-sm tabular-nums dark:border-neutral-700 dark:bg-neutral-900"
-                      aria-label={`Parar de ofertar ${c.curso}`}
-                    />
+                  <td className="px-3 py-2 text-right tabular-nums">
+                    {encerramentos[c.chave] !== undefined ? encerramentos[c.chave] : <span className="text-neutral-500">continua</span>}
                     {substituidoPor.get(c.chave) && (
                       <span className="mt-1 block text-xs text-violet-700 dark:text-violet-300">
                         currículo novo a partir de {substituidoPor.get(c.chave)!.anoInicio}
                       </span>
+                    )}
+                  </td>
+                  <td className="whitespace-nowrap px-3 py-2 text-right">
+                    <button
+                      type="button"
+                      className="rounded border border-neutral-300 px-2 py-1 text-xs hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                      onClick={() => alterarParada(c.chave)}
+                      aria-expanded={paradaAberta === c.chave}
+                      aria-label={`Alterar quando para de ofertar ${c.curso}`}
+                    >
+                      {paradaAberta === c.chave ? "Fechar" : "Alterar"}
+                    </button>
+                    {encerramentos[c.chave] !== undefined && (
+                      <>
+                        {" "}
+                        <button
+                          type="button"
+                          className="rounded border border-neutral-300 px-2 py-1 text-xs text-if-red hover:bg-if-red/10 dark:border-neutral-700"
+                          onClick={() => {
+                            definirParada(c.chave, null);
+                            if (paradaAberta === c.chave) setParadaAberta(null);
+                          }}
+                          aria-label={`Excluir a parada de ${c.curso}`}
+                        >
+                          Excluir
+                        </button>
+                      </>
                     )}
                   </td>
                   {c.valores.slice(0, Math.min(anos, 6)).map((v, k) => (
@@ -1218,6 +1255,42 @@ export function ProjecaoCiclos({
                     </td>
                   ))}
                 </tr>
+                {paradaAberta === c.chave && (
+                  <tr data-detalhe="1">
+                    <td colSpan={99} className="bg-neutral-50 px-3 py-3 dark:bg-neutral-900/60">
+                      <form
+                        className="flex flex-wrap items-end gap-3"
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          salvarParada(c.chave);
+                        }}
+                      >
+                        <label className="flex flex-col gap-1 text-xs font-medium text-neutral-600 dark:text-neutral-400">
+                          Sem turmas novas a partir de (deixe em branco para o curso continuar)
+                          <input
+                            type="number"
+                            min={anoBase0 + 1}
+                            max={anoBase0 + MAX_ANOS}
+                            value={anoDaParada}
+                            onChange={(e) => setAnoDaParada(e.target.value)}
+                            placeholder="continua"
+                            autoFocus
+                            className="w-40 rounded border border-neutral-300 bg-white px-2 py-1 text-sm tabular-nums dark:border-neutral-700 dark:bg-neutral-900"
+                          />
+                        </label>
+                        <button type="submit" className="rounded bg-if-green px-3 py-1.5 text-sm font-medium text-white hover:opacity-90">
+                          Salvar
+                        </button>
+                        <button type="button" className="rounded border border-neutral-300 px-3 py-1.5 text-sm dark:border-neutral-700" onClick={() => setParadaAberta(null)}>
+                          Cancelar
+                        </button>
+                        <span className="text-xs text-neutral-500">
+                          Vale de {anoBase0 + 1} a {anoBase0 + MAX_ANOS}. As turmas em andamento terminam normalmente.
+                        </span>
+                      </form>
+                    </td>
+                  </tr>
+                )}
                 {cursosAbertos.has(c.chave) && (
                   <tr data-detalhe="1">
                     <td colSpan={99} className="bg-neutral-50 px-3 py-2 dark:bg-neutral-900">
