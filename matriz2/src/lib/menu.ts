@@ -142,6 +142,7 @@ const GRUPOS: GrupoMenu[] = [
         curto: "União",
         descricao: "O IFSul na LOA e no PLOA, ação por ação, as emendas e a execução por câmpus.",
         somenteAdmin: true,
+        marca: "interno",
       },
       {
         href: "/orcamento-do-estado",
@@ -311,7 +312,7 @@ export const GRUPO_ADMINISTRACAO: GrupoMenu = {
   foraDoInicio: true,
   itens: [
     { href: "/admin/orcamento", rotulo: "Correção manual", descricao: "Corrigir um parâmetro do ciclo que a MDO não publicou ou publicou errado.", somenteAdmin: true },
-    { href: "/admin/valores-recebidos", rotulo: "Valores recebidos", curto: "Valores recebidos", descricao: "O valor que cada câmpus recebeu de fato.", somenteAdmin: true },
+    { href: "/admin/valores-recebidos", rotulo: "Valores recebidos", curto: "Valores recebidos", descricao: "O valor que cada câmpus recebeu de fato.", somenteAdmin: true, marca: "interno" },
     { href: "/admin/usuarios", rotulo: "Usuários", descricao: "Quem tem acesso ao sistema e com qual perfil.", somenteAdmin: true },
     { href: "/admin/telas-por-perfil", rotulo: "Telas por perfil", descricao: "Quais telas cada perfil vê no menu.", somenteSuperAdmin: true },
     { href: "/admin/auditoria", rotulo: "Auditoria", descricao: "Quem fez o quê, e quando.", somenteSuperAdmin: true },

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AvisoDaMarca } from "@/components/Marcacoes";
 import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { prisma } from "@/server/db/prisma";
 import { PROSE_LINK, TABLE_MAX_WIDTH } from "@/lib/layoutWidths";
@@ -212,6 +213,7 @@ export default async function OrcamentoDaUniaoPage() {
       <ContextoDaTela texto={textoParaOChat} />
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Orçamento da União do IFSul (LOA, PLOA e emendas)</h1>
+        <AvisoDaMarca marca="interno">Só o IFSul: o valor que o instituto tem na lei orçamentária, ação por ação. As outras instituições não aparecem aqui.</AvisoDaMarca>
         <ComoLerEstaTela>
         <p className="text-neutral-600 dark:text-neutral-400">
           A matriz distribui um valor que o Congresso já aprovou na Lei Orçamentária Anual (LOA). Aqui está esse valor para o IFSul, ação por ação, como o

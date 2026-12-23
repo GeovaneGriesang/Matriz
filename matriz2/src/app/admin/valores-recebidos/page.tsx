@@ -1,4 +1,5 @@
 import { prisma } from "@/server/db/prisma";
+import { AvisoDaMarca } from "@/components/Marcacoes";
 import { requireInformarValoresOrRedirect } from "@/server/auth/session";
 import { podeInformarValores } from "@/lib/permissoes";
 import { TABLE_MAX_WIDTH } from "@/lib/layoutWidths";
@@ -65,6 +66,7 @@ export default async function ValoresRecebidosPage({ searchParams }: { searchPar
     <main className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-col gap-6 px-6 py-12 lg:px-12`}>
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Valores recebidos</h1>
+        <AvisoDaMarca marca="interno">Só o IFSul: o cadastro do que cada câmpus do instituto recebeu de fato. As outras instituições não têm esse cadastro.</AvisoDaMarca>
         <p className="text-neutral-600 dark:text-neutral-400">
           O que a matriz da MDO gera para um câmpus (coluna &quot;Gerado pela matriz&quot; na Consulta) é o
           valor de referência, mas nem sempre é o que o Tesouro efetivamente deposita: contingenciamento,
