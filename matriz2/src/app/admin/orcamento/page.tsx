@@ -2,7 +2,6 @@ import Link from "next/link";
 import { prisma } from "@/server/db/prisma";
 import { requireInformarValoresOrRedirect } from "@/server/auth/session";
 import { podeInformarValores } from "@/lib/permissoes";
-import { AdminHeader } from "@/components/admin/AdminHeader";
 import { CicloOrcamentoForm } from "@/components/admin/CicloOrcamentoForm";
 import { TABLE_MAX_WIDTH } from "@/lib/layoutWidths";
 
@@ -26,8 +25,6 @@ export default async function AdminOrcamentoPage({
 
   return (
     <main className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-col gap-6 px-6 py-12 lg:px-12`}>
-      <AdminHeader usuario={usuario} atual="/admin/orcamento" />
-
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Correção manual</h1>
         <p className="text-neutral-600 dark:text-neutral-400">

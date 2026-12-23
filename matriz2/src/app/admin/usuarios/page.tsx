@@ -1,7 +1,6 @@
 import { prisma } from "@/server/db/prisma";
 import { requireGestorDeUsuariosOrRedirect } from "@/server/auth/session";
 import { perfisQueMeuPapelCria } from "@/lib/permissoes";
-import { AdminHeader } from "@/components/admin/AdminHeader";
 import { UsuariosPainel } from "@/components/admin/UsuariosPainel";
 import { PedidosAcessoPainel } from "@/components/admin/PedidosAcessoPainel";
 import { TABLE_MAX_WIDTH } from "@/lib/layoutWidths";
@@ -37,8 +36,6 @@ export default async function AdminUsuariosPage() {
 
   return (
     <main className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-col gap-6 px-6 py-12 lg:px-12`}>
-      <AdminHeader usuario={usuario} atual="/admin/usuarios" />
-
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Usuários</h1>
         <p className="text-neutral-600 dark:text-neutral-400">

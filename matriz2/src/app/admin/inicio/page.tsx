@@ -1,5 +1,4 @@
 import { requireAdminOrRedirect } from "@/server/auth/session";
-import { AdminHeader } from "@/components/admin/AdminHeader";
 import { FORM_MAX_WIDTH } from "@/lib/layoutWidths";
 
 export const dynamic = "force-dynamic";
@@ -14,8 +13,6 @@ export default async function AdminInicioPage() {
 
   return (
     <main className={`mx-auto flex ${FORM_MAX_WIDTH} flex-col gap-6 px-6 py-12`}>
-      <AdminHeader usuario={usuario} atual="/admin/inicio" />
-
       <div className="flex flex-col gap-3">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Olá, {usuario.nome}</h1>
         <p className="text-neutral-600 dark:text-neutral-400">

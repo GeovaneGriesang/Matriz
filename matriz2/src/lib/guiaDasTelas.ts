@@ -161,7 +161,7 @@ export const FICHAS_DAS_TELAS: Record<string, FichaDaTela> = {
   },
 };
 
-/** As telas de administração não estão no menu principal: têm o próprio cabeçalho. */
+/** As telas de administração ficam na área Administração do cabeçalho, fora do Guia por área: as fichas ficam aqui. */
 export const TELAS_DE_ADMINISTRACAO: { href: string; rotulo: string; somenteSuperAdmin?: boolean; ficha: FichaDaTela }[] = [
   {
     href: "/admin/orcamento",

@@ -298,6 +298,40 @@ export function ajustesDasMarcacoes(marcadas: Iterable<string>): AjusteDeTela[] 
   );
 }
 
+/**
+ * A área Administração: fica fora de GRUPOS_MENU de propósito, porque não é uma pergunta sobre os números (não entra na página
+ * inicial, no Guia das telas nem na escolha de telas por perfil, que tem ficha própria em TELAS_DE_ADMINISTRACAO). Só o cabeçalho a lê.
+ * Quem pode abrir cada tela continua sendo decidido pela própria tela; aqui só se decide o que aparece no menu.
+ */
+export const GRUPO_ADMINISTRACAO: GrupoMenu = {
+  id: "administracao",
+  rotulo: "Administração",
+  entrada: "/admin/orcamento",
+  pergunta: "Contas, parâmetros do ciclo, valores recebidos e registros do sistema.",
+  foraDoInicio: true,
+  itens: [
+    { href: "/admin/orcamento", rotulo: "Correção manual", descricao: "Corrigir um parâmetro do ciclo que a MDO não publicou ou publicou errado.", somenteAdmin: true },
+    { href: "/admin/valores-recebidos", rotulo: "Valores recebidos", curto: "Valores recebidos", descricao: "O valor que cada câmpus recebeu de fato.", somenteAdmin: true },
+    { href: "/admin/usuarios", rotulo: "Usuários", descricao: "Quem tem acesso ao sistema e com qual perfil.", somenteAdmin: true },
+    { href: "/admin/telas-por-perfil", rotulo: "Telas por perfil", descricao: "Quais telas cada perfil vê no menu.", somenteSuperAdmin: true },
+    { href: "/admin/auditoria", rotulo: "Auditoria", descricao: "Quem fez o quê, e quando.", somenteSuperAdmin: true },
+    { href: "/admin/conta", rotulo: "Minha conta", descricao: "Trocar a própria senha.", somenteAdmin: true },
+  ],
+};
+
+/** A área Administração para o perfil: o super-admin vê tudo; o administrador, as telas que não são só do super-admin; os demais, nada. */
+export function administracaoVisivel(papel: Papel | null | undefined): GrupoMenu | null {
+  if (papel !== "ADMIN" && papel !== "SUPER_ADMIN") return null;
+  const itens = GRUPO_ADMINISTRACAO.itens.filter((i) => papel === "SUPER_ADMIN" || !i.somenteSuperAdmin);
+  return { ...GRUPO_ADMINISTRACAO, itens };
+}
+
+/** Todas as áreas que o cabeçalho mostra para o perfil: as do menu e, no fim, a Administração. */
+export function areasDoCabecalho(papel: Papel | null | undefined, ajustes: AjusteDeTela[] = [], campus?: string | null): GrupoMenu[] {
+  const admin = administracaoVisivel(papel);
+  return admin ? [...gruposVisiveis(papel, ajustes, campus), admin] : gruposVisiveis(papel, ajustes, campus);
+}
+
 export const ITEM_INICIO: ItemMenu = { href: "/", rotulo: "Início", descricao: "A visão geral dos anos carregados." };
 
 /** Todos os itens, achatados, para saber qual tela está aberta. */
@@ -310,7 +344,7 @@ export const TODOS_OS_ITENS: ItemMenu[] = [ITEM_INICIO, ...GRUPOS_MENU.flatMap((
 export function itemAtivo(pathname: string): ItemMenu | null {
   let melhor: ItemMenu | null = null;
   let tamanho = -1;
-  for (const item of TODOS_OS_ITENS) {
+  for (const item of [...TODOS_OS_ITENS, ...GRUPO_ADMINISTRACAO.itens]) {
     // As abas valem pelo endereço exato (a aba "/simulador" não pode marcar "/simulador/curso").
     if (item.abas?.includes(pathname) && pathname.length > tamanho) {
       melhor = item;

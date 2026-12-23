@@ -4,7 +4,7 @@ import { Selo } from "@/components/Marcacoes";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Papel } from "@prisma/client";
-import { ITEM_INICIO, gruposVisiveis, itemAtivo, type AjusteDeTela } from "@/lib/menu";
+import { ITEM_INICIO, areasDoCabecalho, itemAtivo, type AjusteDeTela } from "@/lib/menu";
 
 interface Perfil {
   papel: Papel;
@@ -26,7 +26,7 @@ export function SiteNav({ papel, ajustes, campus }: Perfil) {
       <Link href={ITEM_INICIO.href} aria-current={ativo?.href === "/" ? "page" : undefined} className={areaClasse(ativo?.href === "/")}>
         {ITEM_INICIO.rotulo}
       </Link>
-      {gruposVisiveis(papel, ajustes, campus).map((g) => {
+      {areasDoCabecalho(papel, ajustes, campus).map((g) => {
         const destino = g.itens.find((i) => i.href === g.entrada) ?? g.itens[0]!;
         const aberta = g.itens.some((i) => i.href === ativo?.href);
         return (
@@ -42,7 +42,7 @@ export function SiteNav({ papel, ajustes, campus }: Perfil) {
 /** As telas da área aberta. Área com uma tela só não mostra abas. */
 export function SiteAbas({ papel, ajustes, campus }: Perfil) {
   const ativo = itemAtivo(usePathname());
-  const area = gruposVisiveis(papel, ajustes, campus).find((g) => g.itens.some((i) => i.href === ativo?.href));
+  const area = areasDoCabecalho(papel, ajustes, campus).find((g) => g.itens.some((i) => i.href === ativo?.href));
   if (!area || area.itens.length < 2) return null;
   return (
     <nav aria-label={area.rotulo} className="flex flex-wrap gap-x-1 border-b border-neutral-200 text-sm dark:border-neutral-800">

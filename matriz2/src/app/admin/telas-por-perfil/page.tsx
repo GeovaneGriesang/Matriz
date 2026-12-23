@@ -1,4 +1,3 @@
-import { AdminHeader } from "@/components/admin/AdminHeader";
 import { TelasPorPerfilPainel } from "@/components/admin/TelasPorPerfilPainel";
 import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { TABLE_MAX_WIDTH } from "@/lib/layoutWidths";
@@ -23,8 +22,6 @@ export default async function TelasPorPerfilPage() {
 
   return (
     <main data-sem-ferramentas className={`mx-auto flex w-full ${TABLE_MAX_WIDTH} flex-col gap-6 px-6 py-12 lg:px-12`}>
-      <AdminHeader usuario={usuario} atual="/admin/telas-por-perfil" />
-
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Telas por perfil</h1>
         <p className="text-neutral-600 dark:text-neutral-400">Marque as telas que cada perfil vê no menu e clique em Salvar. A pré-configuração é a que o sistema já usava.</p>

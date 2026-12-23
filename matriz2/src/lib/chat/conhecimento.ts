@@ -103,7 +103,7 @@ Perfis de usuário:
 - Padrão: vê os dados e faz as simulações; não vê Correção manual nem Valores recebidos; usa o chat com o modelo do próprio servidor.
 - Todos alteram os dados da própria conta (senha) em Minha conta.
 
-O menu tem as áreas Quanto recebemos, Cursos, Simular, Distribuição, Outros orçamentos, Dados e conferência e Ajuda, e as telas de cada área aparecem como abas no alto. A barra de salvar, imprimir e CSV fica no cabeçalho, sempre à vista. Parte das telas costuma ser só para administradores, e cada perfil vê no menu as telas definidas para ele.
+O menu tem as áreas Quanto recebemos, Cursos, Simular, Distribuição, Outros orçamentos, Dados e conferência e Ajuda (administradores veem ainda a área Administração, com Correção manual, Valores recebidos, Usuários e Minha conta, e o super-admin também Telas por perfil e Auditoria), e as telas de cada área aparecem como abas no alto. A barra de salvar, imprimir e CSV fica no cabeçalho, sempre à vista. Parte das telas costuma ser só para administradores, e cada perfil vê no menu as telas definidas para ele.
 
 Telas e o que respondem:
 - Quanto recebemos > Valor por instituição, câmpus e curso: o Funcionamento gerado pela matriz (5ª fase, já com o Piso Mínimo), a matrícula e a perda por evasão. Cada tabela tem "Como ler esta tabela" com a conta de cada coluna.

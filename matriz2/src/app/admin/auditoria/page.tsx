@@ -1,6 +1,5 @@
 import { prisma } from "@/server/db/prisma";
 import { requireSuperAdminOrRedirect } from "@/server/auth/session";
-import { AdminHeader } from "@/components/admin/AdminHeader";
 import { AuditoriaTabela } from "./AuditoriaTabela";
 import { TABLE_MAX_WIDTH } from "@/lib/layoutWidths";
 
@@ -39,8 +38,6 @@ export default async function AdminAuditoriaPage({
 
   return (
     <main className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-col gap-6 px-6 py-12 lg:px-12`}>
-      <AdminHeader usuario={usuario} atual="/admin/auditoria" />
-
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Auditoria</h1>
         <p className="text-neutral-600 dark:text-neutral-400">
