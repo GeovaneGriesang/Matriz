@@ -5,7 +5,6 @@ import { prisma } from "@/server/db/prisma";
 import { PROSE_LINK, TABLE_MAX_WIDTH } from "@/lib/layoutWidths";
 import { requireTelaDoCampusOrRedirect } from "@/server/auth/session";
 import { CAMPUS_VENANCIO_AIRES } from "@/lib/campusDoUsuario";
-import { ContextoDaTela } from "@/components/chat/ChatDaTela";
 import { DOCUMENTOS_VENANCIO_AIRES } from "@/lib/orcamento/documentosOficiais";
 import { DESPESA_EXECUTIVO_LEGISLATIVO, EMENDAS_IMPOSITIVAS_PREVISTAS_2027, INVESTIMENTOS_2027, PREVIDENCIA_2027, PROJETO_2027 } from "@/lib/orcamento/propostaVenancioAires2027";
 import { balancoDoAno, funcoesDoAno, serieDoEnte } from "@/server/queries/orcamentoPublico";
@@ -87,16 +86,8 @@ export default async function OrcamentoMunicipalPage() {
   const emendas2027 = emendas.filter((e) => e.exercicio === 2027);
 
   const diferenca2027 = PROJETO_2027.receitaEstimada - PROJETO_2027.despesaFixada;
-  const textoParaOChat = [
-    "Orçamento do município de Venâncio Aires.",
-    `Projeto de 2027 (${PROJETO_2027.numero}): receita ${reais.format(PROJETO_2027.receitaEstimada)}, despesa ${reais.format(PROJETO_2027.despesaFixada)}.`,
-    ...serie.map((r) => `${r.exercicio} (até o ${r.periodo}º bimestre): receita ${reais.format(r.receita.realizado)}, despesa empenhada ${reais.format(r.despesa.empenhado)}, educação ${reais.format(r.educacao.empenhado)}, saúde ${reais.format(r.saude.empenhado)}.`),
-    ...porAnoDeEmenda.map((p) => `Emendas impositivas no orçamento de ${p.ano}: ${p.quantidade}, ${reais.format(p.valor)}.`),
-  ].join("\n");
-
   return (
     <main className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-col gap-8 px-6 py-12 lg:px-12`}>
-      <ContextoDaTela texto={textoParaOChat} />
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Orçamento do município de Venâncio Aires</h1>
         <AvisoDaMarca marca="municipal">O orçamento da Prefeitura de Venâncio Aires, aberto só para quem é do câmpus Venâncio Aires.</AvisoDaMarca>

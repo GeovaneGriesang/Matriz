@@ -9,14 +9,9 @@ export const PADRAO_VE_E_SIMULA = true;
 
 type Papel = "SUPER_ADMIN" | "ADMIN" | "PADRAO";
 
-/** Telas de dados (Consulta, Comparativo, PNP, Simulador...), chat, simulações salvas. */
+/** Telas de dados (Consulta, Comparativo, PNP, Simulador...) e simulações salvas. */
 export function temAcessoPleno(papel: Papel): boolean {
   return PADRAO_VE_E_SIMULA || papel !== "PADRAO";
-}
-
-/** Chat com o Gemini (Google): administrador e super-admin. O perfil padrão usa o chat com o modelo do próprio servidor, sem enviar nada ao Google. */
-export function podeUsarGemini(papel: Papel): boolean {
-  return papel === "ADMIN" || papel === "SUPER_ADMIN";
 }
 
 /** Ver as telas Valores recebidos e Correção manual (sem alterar). */

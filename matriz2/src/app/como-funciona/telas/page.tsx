@@ -181,7 +181,7 @@ export default async function GuiaDasTelasPage() {
           </table>
         </div>
         <p className="text-sm text-neutral-600 dark:text-neutral-400">
-          Em quase todas as telas há botões para imprimir, gerar PDF e exportar CSV. O sistema também tem um assistente de chat para dúvidas. Ele é uma ajuda para encontrar informações, e os números de referência continuam sendo os das telas.
+          Em quase todas as telas há botões para imprimir, gerar PDF e exportar CSV.
         </p>
       </section>
 

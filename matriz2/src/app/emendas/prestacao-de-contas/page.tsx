@@ -3,7 +3,6 @@ import { prisma } from "@/server/db/prisma";
 import { PROSE_LINK, TABLE_MAX_WIDTH } from "@/lib/layoutWidths";
 import { requireAcessoPlenoOrRedirect } from "@/server/auth/session";
 import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
-import { ContextoDaTela } from "@/components/chat/ChatDaTela";
 import { PrestacaoDeContas, type LinhaExecutada } from "./PrestacaoDeContas";
 
 export const dynamic = "force-dynamic";
@@ -46,9 +45,6 @@ export default async function PrestacaoDeContasPage() {
 
   return (
     <main className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-col gap-6 px-6 py-12 lg:px-12`}>
-      <ContextoDaTela
-        texto={`Prestação de contas das emendas parlamentares executadas pelo IFSul, por câmpus, de ${anos[0] ?? "-"} a ${anos[anos.length - 1] ?? "-"}, do Portal da Transparência. Total pago (no ano e em restos a pagar): ${reais.format(total)}.`}
-      />
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Emendas no IFSul: para onde foi cada uma</h1>
         <ComoLerEstaTela>

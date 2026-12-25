@@ -3,7 +3,6 @@ import { prisma } from "@/server/db/prisma";
 import { PROSE_LINK, TABLE_MAX_WIDTH } from "@/lib/layoutWidths";
 import { requireAcessoPlenoOrRedirect } from "@/server/auth/session";
 import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
-import { ContextoDaTela } from "@/components/chat/ChatDaTela";
 import { ehInstituicaoDestaque } from "@/lib/destaque";
 import { EmendasPainel, type EmendaDoPainel } from "./EmendasPainel";
 
@@ -59,18 +58,8 @@ export default async function EmendasPage({ searchParams }: { searchParams: Prom
   const fonte = linhas[0]?.fonte ?? "";
 
   const doIfsul = emendas.filter((e) => e.sigla && ehInstituicaoDestaque(e.sigla));
-  const textoParaOChat = [
-    `Emendas de despesa apresentadas ao PLOA ${exercicio} para a Rede Federal (proposta dos parlamentares, antes do parecer).`,
-    `Diretas às instituições: ${emendas.filter((e) => e.uoCodigo !== "26101").length} emendas, ${reais.format(emendas.filter((e) => e.uoCodigo !== "26101").reduce((s, e) => s + e.total, 0))}.`,
-    `Pelo MEC, sem instituição definida: ${emendas.filter((e) => e.uoCodigo === "26101").length} emendas, ${reais.format(emendas.filter((e) => e.uoCodigo === "26101").reduce((s, e) => s + e.total, 0))}.`,
-    `IFSul: ${doIfsul.length} emendas, ${reais.format(doIfsul.reduce((s, e) => s + e.total, 0))}: ` +
-      doIfsul.map((e) => `${e.autor} ${reais.format(e.total)} na ${e.acao}`).join("; ") +
-      ".",
-  ].join("\n");
-
   return (
     <main className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-col gap-6 px-6 py-12 lg:px-12`}>
-      <ContextoDaTela texto={textoParaOChat} />
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Emendas ao orçamento de {exercicio} na Rede Federal</h1>
         <p className="text-sm">

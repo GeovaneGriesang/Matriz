@@ -2,7 +2,6 @@
 
 import { ComoLerEstaTela } from "@/components/ComoLerEstaTela";
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
-import { ContextoDaTela } from "@/components/chat/ChatDaTela";
 import { useConfiguracaoSalvavel } from "@/components/configuracoes/ConfiguracoesSalvas";
 import { CH_REFERENCIA_ANUAL, PESO_REPASSE_PADRAO, type Repasse } from "@/lib/mdo/matriculaTotal";
 import { VAGAS_POR_ANO_PADRAO } from "@/lib/mdo/padroesCurso";
@@ -799,20 +798,8 @@ export function ProjecaoCiclos({
   const turmasSemFatorDaPnp = ciclosDoRecorte.filter((c) => !c.fatorDaPnp).length;
   const quantosParados = Object.keys(encerramentos).filter((k) => campusId === null || k.startsWith(`${campusId}|`)).length;
 
-  const textoParaOChat = [
-    `Cenário de ${nomeDoRecorte}, matrizes de ${anoCiclo} a ${anoCiclo + anos - 1}. ${resumoDoFiltro} Tabela em ${nomeDaMedida}.`,
-    `Evasão anual: ${decimal.format(evPresencial)}% presencial e ${decimal.format(evEad)}% a distância. Repor as turmas dos cursos existentes: ${reporExistentes ? "sim" : "não"}. Cursos que deixam de ser ofertados: ${quantosParados}. Cursos novos: ${novosDoRecorte.length}.`,
-    ...linhasEmReais.map(
-      (l, k) =>
-        `${anoCiclo + k}: matriculados hoje ${reais.format(l.matric)}, reposição ${reais.format(l.repos)}, cursos novos ${reais.format(l.novos)}, total ${reais.format(l.matric + l.repos + l.novos)}.`,
-    ),
-    ...(medida === "reais" ? [] : linhas.map((l, k) => `${anoCiclo + k}, em ${nomeDaMedida}: ${formatar(l.matric + l.repos + l.novos)}.`)),
-    `Total do cenário: ${reais.format(totalCenario)}; manter tudo como está: ${reais.format(totalManter)}; diferença ${comSinal(diferenca)}. Para os matriculados terminarem: ${reais.format(totalMatric)}.`,
-  ].join("\n");
-
   return (
     <div className="flex flex-col gap-6">
-      <ContextoDaTela texto={textoParaOChat} />
 
       {rascunho !== null && !restaurado && (
         <div className="flex flex-wrap items-center gap-2 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-950 ring-1 ring-inset ring-amber-200 print:hidden dark:bg-amber-950/40 dark:text-amber-100 dark:ring-amber-800">

@@ -4,7 +4,6 @@ import { AvisoDaMarca } from "@/components/Marcacoes";
 import { prisma } from "@/server/db/prisma";
 import { PROSE_LINK, TABLE_MAX_WIDTH } from "@/lib/layoutWidths";
 import { requireAcessoPlenoOrRedirect } from "@/server/auth/session";
-import { ContextoDaTela } from "@/components/chat/ChatDaTela";
 import { FUNCOES_DE_GOVERNO } from "@/lib/orcamento/siconfi";
 import { DOCUMENTOS_RS } from "@/lib/orcamento/documentosOficiais";
 import { balancoDoAno, funcoesDoAno, serieDoEnte } from "@/server/queries/orcamentoPublico";
@@ -169,15 +168,8 @@ export default async function OrcamentoDoEstadoPage() {
   ];
 
   const documentos = DOCUMENTOS_RS;
-  const textoParaOChat = [
-    "Orçamento do Estado do Rio Grande do Sul.",
-    `Projeto de 2027: despesa ${reais.format(despesaTotal)}, receita ${reais.format(receitaTotal)}, intraorçamentárias ${reais.format(intra)}; educação ${reais.format(educacaoTotal)}; parte dos municípios nos impostos ${reais.format(paraMunicipios)}.`,
-    ...serie.map((r) => `${r.exercicio} (até o ${r.periodo}º bimestre): receita arrecadada ${reais.format(r.receita.realizado)}, despesa empenhada ${reais.format(r.despesa.empenhado)}, educação ${reais.format(r.educacao.empenhado)}, saúde ${reais.format(r.saude.empenhado)}.`),
-  ].join("\n");
-
   return (
     <main className={`mx-auto flex ${TABLE_MAX_WIDTH} flex-col gap-8 px-6 py-12 lg:px-12`}>
-      <ContextoDaTela texto={textoParaOChat} />
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Orçamento do Estado do Rio Grande do Sul</h1>
         <AvisoDaMarca marca="estadual">O orçamento do Estado do RS, não o da Rede Federal: o IFSul não recebe dele.</AvisoDaMarca>
