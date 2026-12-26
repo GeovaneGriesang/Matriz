@@ -3,10 +3,10 @@
  * da Reitoria: "Proposta de distribuição orçamentária, versão 01" (PDF apresentado no CODIR de 03 e 04/11/2026, em São
  * Leopoldo), pág. 6, coluna "Total proposto 2027 (R$)". Confirmado em 2026-11-08 que é a proposta oficial.
  *
- * São Leopoldo fica fora do rateio no documento e recebe à parte R$ 700.000,00 (o mesmo valor da matriz de 2027 da 5ª fase; o documento não diz de onde vem). A Reitoria recebe a linha
+ * São Leopoldo fica fora do rateio no documento e recebe à parte o piso de R$ 950.000,00 (valor informado em 2026-12-26). A Reitoria recebe a linha
  * "Custeio Reitoria, fomento para ações de pesquisa, extensão, ensino, internacionalização, mostra, jogos, câmpus em
  * implantação, auxílio aos câmpus, capacitação dos servidores", R$ 9.940.689,89 (pedido em 2026-11-08).
- * Total do documento: 40.408.356,11 + 700.000,00 + 9.940.689,89 = 51.049.046,00.
+ * Total do documento: 40.408.356,11 + 950.000,00 + 9.940.689,89 = 51.299.046,00.
  *
  * Uso: npx tsx scripts/carregarDistribuicao2027Ifsul.ts
  *
@@ -18,7 +18,7 @@ import { prisma } from "../src/server/db/prisma";
 const ANO = 2027;
 const OBSERVACAO = "Proposta oficial da Reitoria para 2027 (Proposta de distribuição orçamentária, versão 01, CODIR de 03 e 04/11/2026), pág. 6, Total proposto 2027.";
 const OBSERVACAO_REITORIA = "Proposta oficial da Reitoria para 2027 (versão 01, CODIR de 03 e 04/11/2026), pág. 6: custeio da Reitoria, fomento a pesquisa, extensão, ensino e internacionalização, mostra, jogos, câmpus em implantação, auxílio aos câmpus e capacitação dos servidores.";
-const OBSERVACAO_SAO_LEOPOLDO = "Proposta oficial da Reitoria para 2027 (versão 01, CODIR de 03 e 04/11/2026), pág. 6: fora do rateio; valor igual ao da matriz de 2027 da MDO.";
+const OBSERVACAO_SAO_LEOPOLDO = "Proposta oficial da Reitoria para 2027 (versão 01, CODIR de 03 e 04/11/2026), pág. 6: fora do rateio; piso de R$ 950 mil.";
 
 const VALORES: Record<string, number> = {
   "CAMPUS BAGÉ": 2180644.29,
@@ -35,7 +35,7 @@ const VALORES: Record<string, number> = {
   "CAMPUS SAPIRANGA": 1417090.19,
   "CAMPUS SAPUCAIA DO SUL": 3508364.34,
   "CAMPUS VENÂNCIO AIRES": 1946728.63,
-  "CAMPUS SÃO LEOPOLDO": 700000,
+  "CAMPUS SÃO LEOPOLDO": 950000,
   REITORIA: 9940689.89,
 };
 const FORA_DO_RATEIO = new Set(["CAMPUS SÃO LEOPOLDO", "REITORIA"]);
