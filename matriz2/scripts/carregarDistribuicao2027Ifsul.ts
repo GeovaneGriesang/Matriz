@@ -44,7 +44,7 @@ async function main() {
   const soma = Object.entries(VALORES).reduce((s, [n, v]) => (FORA_DO_RATEIO.has(n) ? s : s + v), 0);
   if (Math.abs(soma - 40408356.11) > 0.01) throw new Error(`A soma dos câmpus deveria ser 40.408.356,11 e deu ${soma}.`);
   const total = Object.values(VALORES).reduce((t, v) => t + v, 0);
-  if (Math.abs(total - 51049046) > 0.01) throw new Error(`O total do documento deveria ser 51.049.046,00 e deu ${total}.`);
+  if (Math.abs(total - 51299046) > 0.01) throw new Error(`O total deveria ser 51.299.046,00 (documento com o piso de São Leopoldo em R$ 950 mil) e deu ${total}.`);
 
   const admin = await prisma.usuario.findFirst({ where: { papel: "SUPER_ADMIN" }, orderBy: { id: "asc" }, select: { id: true } });
   if (!admin) throw new Error("Nenhum super-admin para registrar como autor.");
