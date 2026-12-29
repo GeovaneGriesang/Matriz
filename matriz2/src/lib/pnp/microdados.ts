@@ -36,7 +36,7 @@ export interface CicloMicrodado {
   /** Carga horária do ciclo (CHC) e mínima regulamentada (CHMR); a PNP entrega as duas por matrícula. */
   cargaHoraria: number | null;
   cargaHorariaMinima: number | null;
-  /** Fator de Esforço do Curso (Portaria Setec 146/2021). Não é o "peso do curso" da MDO. */
+  /** Fator de Esforço do Curso (Anexo II da Portaria Setec 146/2021, revogada pela 72/2026). Não é o "peso do curso" da MDO. */
   fatorEsforco: number | null;
   inicio: string | null;
   fimPrevisto: string | null;
